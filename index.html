@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="抗阻打卡">
+<title>抗阻训练打卡 · 一年计划</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>document.documentElement.dataset.theme=localStorage.getItem('rt_theme')||'dark';</script>
+<style>
+:root{
+  --bg:#0b1220; --card:#111b30; --card2:#0e1626; --chip:#141f38;
+  --line:rgba(148,163,184,.16); --line2:rgba(148,163,184,.28);
+  --ink:#f1f5f9; --sub:#8ba0bd; --faint:#5b6e8c;
+  --acc:#34d399; --acc-ink:#052e1c; --acc-soft:rgba(52,211,153,.14); --acc-line:rgba(52,211,153,.35);
+  --info:#38bdf8; --violet:#818cf8; --warn:#fbbf24; --danger:#f87171;
+  --pill-idle:#2b3b58;
+}
+html[data-theme=light]{
+  --bg:#f6f8fb; --card:#ffffff; --card2:#f0f4f9; --chip:#f0f4f9;
+  --line:#e7edf4; --line2:#d3dce7;
+  --ink:#0f172a; --sub:#5f7189; --faint:#93a3b8;
+  --acc:#059669; --acc-ink:#ffffff; --acc-soft:#d1fae5; --acc-line:#a7f3d0;
+  --info:#0284c7; --violet:#6366f1; --warn:#b45309; --danger:#dc2626;
+  --pill-idle:#cbd5e1;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,sans-serif;
+  background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom));transition:background .25s,color .25s}
+#wrap{max-width:560px;margin:0 auto;padding:0 14px}
+header{padding:18px 2px 10px}
+.hd-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.hd-row h1{margin:0;font-size:21px;font-weight:700;letter-spacing:.3px}
+.hd-sub{color:var(--sub);font-size:12.5px;margin-top:3px}
+.iconbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  color:var(--sub);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.iconbtn svg{width:19px;height:19px}
+.badge{background:var(--acc-soft);color:var(--acc);border:1px solid var(--acc-line);
+  font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+h2.sec{font-size:15px;font-weight:700;margin:18px 2px 2px;display:flex;align-items:center;gap:7px}
+h2.sec svg{width:16px;height:16px;color:var(--acc)}
+.muted{color:var(--sub);font-size:12.5px}
+.tiny{color:var(--faint);font-size:11.5px}
+.hero{display:flex;align-items:center;gap:16px}
+.hero .num{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:var(--chip);border:1px solid var(--line);color:var(--sub);
+  font-size:11.5px;padding:3px 9px;border-radius:8px}
+.chip b{color:var(--ink);font-weight:600}
+.timerchip{background:var(--acc-soft);color:var(--acc);font-size:12px;font-weight:700;
+  padding:4px 10px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin:10px 0}
+.ex.done-all{border-color:var(--acc-line)}
+.ex-head{display:flex;gap:10px;align-items:flex-start}
+.ex-ico{width:40px;height:40px;border-radius:12px;background:var(--acc-soft);color:var(--acc);
+  display:flex;align-items:center;justify-content:center;flex:none}
+.ex-ico svg{width:22px;height:22px}
+.ex-title{font-size:15px;font-weight:700}
+.ex-en{font-size:11px;color:var(--faint);font-weight:400;margin-left:5px}
+.ex-meta{color:var(--sub);font-size:12px;margin-top:2px}
+.rx{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.rxtag{font-size:12px;padding:3px 9px;border-radius:8px;font-weight:600;font-variant-numeric:tabular-nums}
+.rxtag.p{background:var(--acc-soft);color:var(--acc)}
+.rxtag.l{background:var(--chip);color:var(--sub);border:1px solid var(--line)}
+.sets{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.set{flex:1 1 70px;min-width:70px;text-align:center;padding:10px 0;border-radius:10px;
+  border:1.5px dashed var(--pill-idle);color:var(--sub);font-size:12.5px;font-weight:600;
+  cursor:pointer;user-select:none;transition:all .18s;background:transparent}
+.set.done{background:var(--acc);border:1.5px solid var(--acc);color:var(--acc-ink)}
+details{margin-top:9px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;color:var(--info);font-size:12.5px;font-weight:600;list-style:none;display:flex;align-items:center;gap:5px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"▾";color:var(--faint)}
+details[open] summary:after{content:"▴"}
+details ol{margin:8px 0 4px;padding-left:19px;font-size:13px}
+details li{margin:4px 0}
+.howto-note{font-size:12.5px;color:var(--sub)}
+.line-br{font-size:12.5px;color:var(--info);margin-top:6px}
+.line-ca{font-size:12.5px;color:var(--warn);margin-top:4px}
+.inrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0}
+.inrow label{font-size:12px;color:var(--sub)}
+.inrow input{width:100%;padding:9px;border:1px solid var(--line2);border-radius:10px;
+  background:var(--card2);color:var(--ink);font-size:14px;margin-top:4px;font-variant-numeric:tabular-nums}
+.inrow input:focus{outline:none;border-color:var(--acc)}
+.fullw{grid-column:1/-1}
+.btn{background:var(--acc);color:var(--acc-ink);border:none;border-radius:12px;padding:13px;
+  font-size:15px;font-weight:700;cursor:pointer;width:100%;margin-top:4px}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.btn.sm{padding:9px;font-size:13px;width:auto}
+.okmsg{text-align:center;color:var(--acc);font-size:13px;font-weight:600;min-height:20px;margin-top:8px}
+.banner{background:var(--acc-soft);border:1px solid var(--acc-line);color:var(--acc);
+  border-radius:12px;padding:10px 12px;font-size:12.5px;margin:10px 0;font-weight:500}
+.warnbox{background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.3);color:var(--warn);
+  border-radius:12px;padding:10px 12px;font-size:12.5px;margin:10px 0}
+html[data-theme=light] .warnbox{background:#fef3c7;border-color:#fde68a}
+.infobox{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--sub);margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--card2);color:var(--sub);font-weight:600;font-size:12px}
+td b{color:var(--ink)}
+ul.tight{margin:6px 0;padding-left:18px;font-size:13px}
+ul.tight li{margin:4px 0}
+nav#tabbar{position:fixed;bottom:0;left:0;right:0;z-index:50;display:flex;justify-content:space-around;
+  background:var(--card);border-top:1px solid var(--line);
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+nav#tabbar button{background:none;border:none;color:var(--faint);font-size:10.5px;font-weight:600;
+  display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:2px 12px;border-radius:10px}
+nav#tabbar button svg{width:21px;height:21px}
+nav#tabbar button.on{color:var(--acc)}
+section{display:none}
+section.on{display:block;animation:fade .22s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#restbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));
+  z-index:60;background:var(--card);border:1px solid var(--acc-line);border-radius:14px;
+  padding:10px 14px;display:none;align-items:center;gap:12px;box-shadow:0 8px 30px rgba(0,0,0,.35);min-width:230px}
+#restbar.show{display:flex}
+#restbar .rt{font-size:20px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums;min-width:64px}
+#restbar .rlabel{font-size:11.5px;color:var(--sub)}
+#restbar .bar{height:4px;background:var(--chip);border-radius:4px;overflow:hidden;margin-top:5px}
+#restbar .bar i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .25s linear}
+#restbar .rbx{background:none;border:none;color:var(--faint);font-size:17px;cursor:pointer;padding:4px}
+#restbar .rplus{background:var(--acc-soft);border:none;color:var(--acc);border-radius:8px;font-size:11px;padding:5px 8px;cursor:pointer;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.kpi{background:var(--card2);border-radius:12px;padding:9px 6px;text-align:center}
+.kpi b{display:block;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi span{font-size:10.5px;color:var(--sub)}
+.daycard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.daycard .dh{display:flex;justify-content:space-between;align-items:baseline}
+.daycard .dh b{font-size:14px}
+.daycard .dh span{font-size:11.5px;color:var(--acc);font-weight:700}
+.daycard .dl{font-size:12.5px;color:var(--sub);margin-top:3px}
+footer{text-align:center;color:var(--faint);font-size:11px;padding:18px 0 8px}
+#print-area{display:none}
+@media print{
+  body{background:#fff;color:#000;padding:0}
+  #wrap,nav#tabbar,#restbar,footer{display:none!important}
+  #print-area{display:block!important}
+  #print-area table{font-size:11px}
+  #print-area th,#print-area td{border:1px solid #888;padding:4px 5px}
+  #print-area .ph{font-size:16px;font-weight:700;margin:0 0 4px}
+  #print-area .ps{font-size:11px;color:#444;margin-bottom:10px}
+  #print-area .pbox{display:inline-block;width:13px;height:13px;border:1.3px solid #555;border-radius:3px;margin:0 3px 0 8px;vertical-align:middle}
+}
+</style>
+</head>
+<body>
+<div id="wrap">
+<header>
+  <div class="hd-row">
+    <div>
+      <h1 id="hdTitle">今日</h1>
+      <div class="hd-sub" id="hdSub"></div>
+    </div>
+    <button class="iconbtn" id="themeBtn" title="切换主题"></button>
+  </div>
+</header>
+
+<!-- ===== 今日 ===== -->
+<section id="s-today" class="on">
+  <div id="preBanner"></div>
+  <div class="card hero">
+    <svg id="ring" width="86" height="86" viewBox="0 0 86 86"></svg>
+    <div style="flex:1">
+      <div class="num" id="ringTxt">0 / 0 组</div>
+      <div class="muted" id="ringSub">—</div>
+      <div class="chiprow" id="heroChips"></div>
+    </div>
+  </div>
+  <div class="card">
+    <details>
+      <summary>热身流程（每次训练前 · 约 8 分钟）</summary>
+      <ol class="howto-note">
+        <li>原地踏步 / 低冲击开合（不跳，出脚+摆臂）· 1 分钟</li>
+        <li>关节环绕：颈 → 肩 → 髋 → 膝 → 踝 · 各 30 秒</li>
+        <li>猫牛式 · 8 次（慢）</li>
+        <li>徒手慢速深蹲 · 8 次</li>
+        <li>当日第 1 个动作：空负荷或一半重量 · 8 次</li>
+      </ol>
+      <div class="line-ca">冬季（11–3月）热身延长到 10–12 分钟，室温低时先活动到身体微热再上器械。</div>
+    </details>
+  </div>
+  <div id="exList"></div>
+  <div class="card">
+    <div class="muted">🚶 <b>减脂收尾（可选，强烈建议）</b>：抗阻训练结束后追加 <b>10–15 分钟快走</b>（微喘但能说话的节奏）。你的脂肪集中在上肢和腹部（内脏脂肪型），对这种低强度有氧反应最快——这是全天性价比最高的"减腹"时间。冬季户外冷可改室内原地踏步。</div>
+  </div>
+  <div class="card">
+    <h2 class="sec">今日指标</h2>
+    <div class="inrow">
+      <label>体重（kg，晨起空腹）<input id="mWeight" type="number" inputmode="decimal"></label>
+      <label>血压（收缩/舒张）<input id="mSys" type="number" inputmode="numeric" placeholder="如 128"></label>
+      <label>舒张压<input id="mDia" type="number" inputmode="numeric" placeholder="如 95"></label>
+      <label>饮水（杯 · 250ml/杯）<input id="mWater" type="number" inputmode="numeric"></label>
+      <label class="fullw">备注（睡眠/疲劳/不适）<input id="mNote" type="text"></label>
+    </div>
+    <button class="btn" id="saveBtn">保存今日打卡</button>
+    <div class="okmsg" id="saveMsg"></div>
+  </div>
+  <div class="card">
+    <details>
+      <summary>冷身拉伸（训练后 · 约 5 分钟，每个 30 秒 × 2 次）</summary>
+      <ul class="howto-note">
+        <li>股四头肌：站姿扶墙，手拉同侧脚跟贴臀</li>
+        <li>腘绳肌：坐姿体前屈，膝微屈</li>
+        <li>胸肩：双手扶门框，身体前压</li>
+        <li>背部：婴儿式，臀部坐向脚跟</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- ===== 计划 ===== -->
+<section id="s-plan">
+  <h2 class="sec">你的目标 · 预期节奏（先读这个）</h2>
+  <div class="card">
+    <ul class="tight">
+      <li><b>身体现状</b>：173cm / 75kg（BMI≈25.1）· 体脂 25.7% · 脂肪集中在上肢、胸腹——"内脏脂肪型"体质，与你的血脂/尿酸/脂肪肝指标同源。</li>
+      <li><b>核心目标</b>：减胸腹脂肪、显腹肌线条。第一年体重目标 75 → 67–70kg。</li>
+      <li><b>科学事实：脂肪不能局部减</b>。没有"只瘦肚子"的动作——胸腹脂肪靠整体热量缺口消除；胸/腹训练让该部位收紧、线条提前显现。好消息：内脏脂肪对"饮食+训练"反应最快，<b>腰围通常最先缩</b>。</li>
+      <li><b>训练结构</b>：抗阻为主（每周 5 天）。中期起按 RPE 标准渐进加重 = 力量进阶期；长期力量巩固。</li>
+      <li><b>预期节奏</b>：0–3 月腰围明显下降 → 3–6 月上腹线条初现（体脂≈20%）→ 12 月体脂≈16–18%、腹肌基本可见 → 完全清晰的六块（体脂 12–14%）大概率需要进入第二年——这是健康速度，快了必反弹。</li>
+    </ul>
+  </div>
+
+  <h2 class="sec" id="h-split">每周分化（周一 → 周五）</h2>
+  <div id="planSplit"></div>
+
+  <h2 class="sec">一年分期 · 各阶段器械重量标准</h2>
+  <div class="card">
+    <table>
+      <tr><th style="width:34%">阶段</th><th>器械重量（按 RPE 标准调整）</th></tr>
+      <tr><td><b>短期·适应期</b><br><span class="tiny">第1–12周</span></td>
+        <td>壶铃 6–8kg（摆荡）；哑铃 上肢3–5kg / 下肢5–8kg；弹力带·轻；瑜伽垫</td></tr>
+      <tr><td><b>中期·进阶期</b><br><span class="tiny">第13–34周</span></td>
+        <td>壶铃 10–12kg；哑铃 上肢5–8kg / 下肢8–12kg；弹力带·中</td></tr>
+      <tr><td><b>长期·强化期</b><br><span class="tiny">第35–52周</span></td>
+        <td>壶铃 12–16kg；哑铃 上肢6–8kg / 下肢12–16kg；弹力带·中重</td></tr>
+    </table>
+    <div class="infobox">🛒 起步购置：可调哑铃（或 3kg+5kg 各一对）+ 弹力带套装（轻/中/重）+ 瑜伽垫，约 150–300 元；壶铃可先用哑铃代替。所有重量均为参考值，<b>必须按下方 RPE 标准调整，宁可轻勿重</b>。</div>
+  </div>
+
+  <h2 class="sec">加重标准（RPE 自觉用力程度）</h2>
+  <div class="card">
+    <ul class="tight">
+      <li><b>RPE 1–10 分</b>：1=极轻松，10=力竭。你的目标 <b>RPE 7–8</b>：动作不变形、还能再做 2–3 次的程度。</li>
+      <li><b>加重信号</b>：连续 2 次训练都能标准完成全部组×次，且最后一组 RPE ≤ 7 → 下次<b>上肢动作 +1–2kg，下肢动作 +2.5kg</b>。</li>
+      <li><b>减重信号</b>：RPE ≥ 9、动作变形、第二天关节疼痛 → 退回上一重量。</li>
+      <li><b>铁律：绝不做到力竭</b>（护血压、护关节、保证第二天能继续练）。</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">安全红线与复查</h2>
+  <div class="card">
+    <ul class="tight">
+      <li><b>立即停止训练</b>：胸闷/胸痛、头晕、心悸、关节锐痛。</li>
+      <li><b>改轻量或休息</b>：极度疲劳、睡眠不足、感冒发烧等急性期。</li>
+      <li><b>复查节点</b>：第 3 / 6 / 12 个月复查血脂、尿酸、肝功能+肝脏B超、血压。若舒张压持续 ≥ 100 或血压 ≥ 140/90，请就医评估。</li>
+      <li><b>呼吸铁律</b>：发力呼气（撅嘴慢呼）、下落吸气，任何动作绝不憋气——这是你舒张压 97 最重要的保护。</li>
+    </ul>
+    <div class="warnbox">⚠️ 医学免责：你有多项代谢异常+1级高血压，开始前建议心内科/内分泌科评估并获运动许可。本应用是健身辅助工具，不替代医嘱。</div>
+  </div>
+
+  <h2 class="sec">北京季节适配</h2>
+  <div class="card">
+    <ul class="tight">
+      <li><b>秋（8/31–10月）</b>：仍热，训练避开午间，晨/晚练。</li>
+      <li><b>冬（11–3月）</b>：干冷+暖气，室内训练；<b>重点防脱水升尿酸：每日 2.5–3L 水</b>；热身延长。</li>
+      <li><b>春（3–5月）</b>：风沙/PM2.5，户外步行改室内原地踏步。</li>
+      <li><b>夏（6–8月）</b>：湿热，通风降温、补电解质，避免正午，饮水 +0.5L/训练日。</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">动作库（怎么做 / 呼吸 / 器械 / 防受伤）</h2>
+  <div id="libList"></div>
+</section>
+
+<!-- ===== 饮食 ===== -->
+<section id="s-diet">
+  <h2 class="sec">热量缺口计算（Mifflin 公式）</h2>
+  <div class="card">
+    <div class="muted">填入身高体重，缺口取 500kcal/日（渐进减重，避免暴瘦反弹性升尿酸）。</div>
+    <div class="inrow" style="margin-top:8px">
+      <label>身高（cm）<input id="hH" type="number" inputmode="numeric" value="173"></label>
+      <label>当前体重（kg）<input id="hW" type="number" inputmode="decimal" value="75"></label>
+      <label class="fullw">活动系数
+        <select id="hAct" style="width:100%;padding:9px;border:1px solid var(--line2);border-radius:10px;background:var(--card2);color:var(--ink);font-size:14px;margin-top:4px">
+          <option value="1.2">久坐 1.2</option>
+          <option value="1.375" selected>轻活动（每周练5天）1.375</option>
+          <option value="1.55">中活动 1.55</option>
+        </select></label>
+    </div>
+    <button class="btn" onclick="calcDiet()">计算每日目标</button>
+    <div id="dietOut" style="margin-top:10px"></div>
+  </div>
+
+  <h2 class="sec">高蛋白 · 不喝蛋白粉怎么够（目标 135g/日）</h2>
+  <div class="card">
+    <table>
+      <tr><th>餐次</th><th>食物</th><th>蛋白质</th></tr>
+      <tr><td>早餐</td><td>全蛋 2 个 + 蛋清 2 个 + 脱脂奶 300ml</td><td>≈29g</td></tr>
+      <tr><td>午餐</td><td>鸡胸肉 150g</td><td>≈33g</td></tr>
+      <tr><td>下午加餐</td><td>无糖酸奶 1 杯</td><td>≈10g</td></tr>
+      <tr><td>晚餐</td><td>深海鱼 150g + 豆腐 100g</td><td>≈38g</td></tr>
+      <tr><td>睡前（可选）</td><td>脱脂奶 250ml</td><td>≈8g</td></tr>
+      <tr><td><b>合计</b></td><td><b>食物即可达标，无需蛋白粉</b></td><td><b>≈118g+</b></td></tr>
+    </table>
+    <div class="infobox">缺口用<b>蛋清、脱脂奶</b>补——这两样恰好是高尿酸人群最友好的蛋白来源（研究显示乳蛋白有助降尿酸），比蛋白粉更适合你。<b>蛋白粉不是必须品</b>：仅当某天蛋白 &lt;110g 且没时间备餐时，一勺乳清（≈25g）是最省事的补救，可选项。蛋白粉没有"燃脂"魔力，它只是便携的蛋白质。</div>
+    <div class="warnbox">高尿酸饮食技巧：肉类/鱼肉先焯水或水煮再烹调，可显著减少嘌呤；浓肉汤、火锅汤底、海鲜内脏、啤酒——不碰。烹饪少油（蒸煮烤为主），每日食用油 ≤25g。</div>
+  </div>
+
+  <h2 class="sec">7 天食谱模板</h2>
+  <div class="card">
+    <div class="infobox">每餐结构：<b>半盘蔬菜 + 1/4 优质蛋白 + 1/4 杂粮</b>；每周 ≥2 次深海鱼（降TG）；低脂奶/樱桃（助尿酸）；咖啡适量；戒甜饮零食；盐 &lt;5g/日；饮水 2.5–3L（晨起与训练前后重点补水）。</div>
+    <div style="overflow-x:auto">
+      <table id="menu"></table>
+    </div>
+    <div class="warnbox"><b>放纵餐与饮酒规则</b>：每周仅 <b>周六晚餐</b> 为放纵餐。啤酒禁（嘌呤+糖双重升尿酸/TG）；如饮酒仅限该餐，红酒/清酒/烈酒 ≤1–2 杯，且前 2 个月不喝、待指标回落再开。痛风急性期绝对禁酒禁海鲜内脏。</div>
+  </div>
+</section>
+
+<!-- ===== 数据 ===== -->
+<section id="s-data">
+  <h2 class="sec">体重趋势</h2>
+  <div class="card"><div id="chartBox"></div></div>
+  <h2 class="sec">打卡历史</h2>
+  <div class="card">
+    <div style="overflow-x:auto"><table id="histTable"></table></div>
+    <div style="display:flex;gap:10px;margin-top:12px">
+      <button class="btn ghost sm" style="flex:1" onclick="exportData()">导出 JSON</button>
+      <button class="btn ghost sm" style="flex:1;border-color:var(--danger);color:var(--danger)" onclick="clearData()">清空记录</button>
+    </div>
+  </div>
+  <h2 class="sec">装到手机（PWA）</h2>
+  <div class="card">
+    <div class="infobox">已托管后：<b>iPhone</b> Safari 打开链接 → 分享 → 添加到主屏幕；<b>安卓</b> Chrome 打开 → 菜单 → 添加到主屏幕。之后离线也能打开。</div>
+    <details>
+      <summary>部署到 GitHub Pages（一次性 · 约 5 分钟）</summary>
+      <ol class="howto-note">
+        <li>github.com → New repository → 命名 resistance-training-pwa → Public → 勾选 Add a README → Create</li>
+        <li>Add file → Upload files，拖入 <b>index.html / manifest.json / sw.js / icon-192.png / icon-512.png / apple-touch-icon.png</b> → Commit</li>
+        <li>Settings → Pages → Branch 选 main、目录 /root → Save</li>
+        <li>约 1 分钟后访问 <b>https://用户名.github.io/resistance-training-pwa/</b></li>
+      </ol>
+      <div class="line-br">不想注册 GitHub：Cloudflare Pages 同样免费 HTTPS 免审核，控制台直接拖本目录上传即可。</div>
+    </details>
+  </div>
+</section>
+
+<footer>个人自用 · 数据仅存本地浏览器 · 起点 2026-08-31（周一）</footer>
+<div id="print-area"></div>
+</div>
+
+<nav id="tabbar"></nav>
+<div id="restbar">
+  <div><div class="rt" id="restTime">1:00</div><div class="rlabel">组间休息</div></div>
+  <div style="flex:1"><div class="bar"><i id="restFill" style="width:100%"></i></div></div>
+  <button class="rplus" onclick="restAdd(15)">+15s</button>
+  <button class="rbx" onclick="restCancel()">✕</button>
+</div>
+
+<script>
+/* ================= 常量与数据 ================= */
+var START = new Date(2026,7,31);
+var WD = ['周日','周一','周二','周三','周四','周五','周六'];
+var ORDER = ['mon','tue','wed','thu','fri'];
+
+var ICONS = {
+squat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.9"/><path d="M12 6.4v3.1"/><path d="M6.5 9.5v4a5.5 5.5 0 0 0 11 0v-4"/></svg>',
+hinge:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="6" r="1.9"/><path d="M15.8 7.6 10 13"/><path d="M10 13l-1 6"/><path d="M14.8 8.8l-2.4 3.2"/><circle cx="12" cy="13.4" r="1.5"/></svg>',
+push:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V8"/><path d="M8 11.5 12 7.5l4 4"/><path d="M6 20h12"/></svg>',
+pull:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16"/><path d="M9 12h9"/><path d="M15 8.5 18.5 12 15 15.5"/></svg>',
+core:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h15"/><path d="M7.5 12v6"/><path d="M17 12v6"/><circle cx="3.4" cy="10.6" r="1.4"/></svg>',
+calf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 16 12 8l3.5 8"/><path d="M6 19h12"/></svg>',
+cardio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19C7.5 15.5 5 12.8 6.2 9.9 7.2 7.6 10.4 7.4 12 9.6c1.6-2.2 4.8-2 5.8.3C19 12.8 16.5 15.5 12 19Z"/></svg>'
+};
+var TABS = [
+{id:'s-today',t:'今日',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.4 2.4 4.6-5"/></svg>'},
+{id:'s-plan',t:'计划',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16" rx="2.5"/><path d="M9 9.5h6M9 13h6M9 16.5h4"/></svg>'},
+{id:'s-diet',t:'饮食',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 17.5C6.5 10.5 12 6 18.5 5.5c-.3 7-4.5 12-12 12Z"/><path d="M6.5 17.5 10 14"/></svg>'},
+{id:'s-data',t:'数据',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19h14"/><path d="M7.5 19v-5"/><path d="M12 19V9"/><path d="M16.5 19v-7"/></svg>'}
+];
+var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8 8 0 1 1 10.5 4 6.5 6.5 0 0 0 20 13.5Z"/></svg>';
+var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>';
+
+var DATA = {
+mon:{theme:'全身激活',focus:'唤醒全身 · 建立动作质量',ex:[
+{id:'swing',name:'壶铃/哑铃摆荡',en:'Kettlebell Swing',icon:'hinge',target:'臀 · 腘绳 · 核心 · 心肺',
+ load:{s:'壶铃 6–8kg（零基础 6kg）',m:'壶铃 10–12kg',l:'壶铃 12–16kg'},
+ howto:['双脚与肩同宽或略宽，脚尖微外展约 15°，膝盖微屈对准脚尖方向','屈髋（臀部向后坐）俯身，背部挺直中立，双手握壶铃把手，铃垂于两腿之间','发力：臀部猛然向前顶、伸髋伸膝，靠髋的惯性把铃"甩"至胸口高度——力量来自髋部，不是手臂','铃回落时顺势屈髋缓冲，摆回两腿间，紧接着下一次','全程脚跟踩实、核心收紧、目光看前方地面'],
+ breathing:'回落蓄力时吸气，顶髋摆起时撅嘴慢呼气；绝不憋气',
+ caution:['腰椎全程中立、不圆背——发力感应在臀部不在腰','铃摆不到胸口没关系，先掌握"髋发力"节奏再求高度','下背有伤史者减小幅度，或用臀桥替代'],
+ sets:{s:4,m:4,l:5},presc:{s:'3–4 组 × 12–15 次 · 休 75 秒',m:'4 组 × 15 次 · 休 60 秒',l:'4–5 组 × 15–20 次 · 休 60 秒'},rest:{s:75,m:60,l:60}},
+{id:'wallsit',name:'靠墙静蹲',en:'Wall Sit',icon:'squat',target:'股四头 · 膝关节稳定',
+ load:{s:'徒手',m:'徒手（可膝上放 5kg 哑铃）',l:'膝上放 8–10kg 哑铃'},
+ howto:['背部完全贴墙，双脚向前移约一脚半','缓慢下滑至大腿接近平行地面（初期下滑到 45° 即可）','膝盖弯曲方向对准脚尖、绝不内扣','重心放在脚跟，保持姿势计时'],
+ breathing:'自然均匀呼吸，不屏息',
+ caution:['膝盖前方出现刺痛：立即减小角度或停止','高血压者尤其注意保持呼吸，不憋气发力'],
+ sets:{s:3,m:3,l:3},presc:{s:'3 组 × 30–45 秒 · 休 60 秒',m:'3 组 × 45–60 秒 · 休 60 秒',l:'3 组 × 60–90 秒 · 休 60 秒'},rest:{s:60,m:60,l:60}},
+{id:'kneepush',name:'跪姿俯卧撑',en:'Knee Push-up',icon:'push',target:'胸 · 肩前 · 三头 · 核心',
+ load:{s:'徒手 · 跪姿',m:'跪姿（脚垫高增加难度）',l:'过渡到标准俯卧撑'},
+ howto:['四点跪姿，双手撑地略宽于肩','从头到膝盖保持一条直线，核心收紧不塌腰','屈肘缓慢下落至胸口离地约一拳距离','胸部发力推起，肘不完全锁死'],
+ breathing:'下落吸气，推起呼气',
+ caution:['腰塌下去 = 核心力竭，立刻结束该组','手腕不适：改握拳指节撑地','肩前部疼痛者减小下落幅度至无痛范围'],
+ sets:{s:4,m:4,l:5},presc:{s:'3–4 组 × 8–12 次 · 休 75 秒',m:'4 组 × 12–15 次 · 休 60 秒',l:'4–5 组 × 10–15 次（标准式）· 休 60 秒'},rest:{s:75,m:60,l:60}},
+{id:'birddog',name:'鸟狗式',en:'Bird-Dog',icon:'core',target:'核心抗旋 · 腰背稳定',
+ load:{s:'徒手',m:'徒手',l:'徒手（可加 1–2kg 哑铃）'},
+ howto:['四点跪姿：手在肩正下方、膝在髋正下方','同时伸出右臂和左腿，至与躯干成一条直线','顶端停 2 秒，感受核心对抗旋转','缓慢收回，换对侧'],
+ breathing:'伸展时呼气，回收时吸气',
+ caution:['骨盆不晃不旋、腰不下塌——稳比高重要','颈部中立，眼睛看地面','腰痛友好动作，出现舒适拉伸感属正常'],
+ sets:{s:3,m:3,l:4},presc:{s:'3 组 × 10 次/侧 · 休 45 秒',m:'3 组 × 12 次/侧 · 休 45 秒',l:'4 组 × 12–15 次/侧 · 休 45 秒'},rest:{s:45,m:45,l:45}},
+{id:'bandrow',name:'弹力带划船',en:'Band Row',icon:'pull',target:'背阔 · 中背 · 姿势肌',
+ load:{s:'弹力带 · 轻阻力',m:'弹力带 · 中阻力',l:'弹力带 · 中/重阻力'},
+ howto:['弹力带固定于与腹同高的牢固位置（门锚/柱子）','双手握带后退至带微微绷紧，膝盖微屈','肘部贴身后拉至腹侧，肩胛骨向脊柱中间夹紧','缓慢回放 2 秒，抵抗带的回弹'],
+ breathing:'后拉呼气，回放吸气',
+ caution:['沉肩，避免耸肩代偿','固定点必须牢固，防止回弹伤面部','回放要慢——离心阶段才是划船的精华'],
+ sets:{s:4,m:4,l:5},presc:{s:'3–4 组 × 12–15 次 · 休 75 秒',m:'4 组 × 15 次 · 休 60 秒',l:'4–5 组 × 15 次 · 休 60 秒'},rest:{s:75,m:60,l:60}},
+{id:'abs_crunch',name:'收尾 · 仰卧卷腹',en:'Crunch',icon:'core',target:'腹直肌（腹部线条）',
+ load:{s:'徒手',m:'徒手（可抱 2–4kg 哑铃片于胸前）',l:'徒手负重或脚垫高'},
+ howto:['仰卧屈膝踩地，双手轻扶头侧（只托不扳头）','呼气，上腹部发力卷起——肩胛骨离地即可，不是仰卧起坐','顶端停 1 秒，挤压腹部','缓慢下落，肩膀不完全落地，保持腹部持续张力','下巴与胸口保持一拳距离，脖子全程放松'],
+ breathing:'卷起呼气，下落吸气',
+ caution:['脖子绝不发力——手只是轻轻托着','幅度小、质量高，不追求坐起','腹肌"显形"主要靠整体减脂（热量缺口），这个动作是让腹肌变厚、线条变清晰'],
+ sets:{s:3,m:3,l:4},presc:{s:'3 组 × 15–20 次 · 休 45 秒',m:'3 组 × 15–20 次 · 休 45 秒',l:'4 组 × 20 次 · 休 45 秒'},rest:{s:45,m:45,l:45}}
+]},
+tue:{theme:'臀腿',focus:'下肢肌力 · 护膝低冲击',ex:[
+{id:'goblet',name:'高脚杯深蹲',en:'Goblet Squat',icon:'squat',target:'股四 · 臀 · 核心',
+ load:{s:'哑铃/壶铃 5–8kg',m:'8–12kg',l:'12–16kg'},
+ howto:['双手托铃贴于胸前，肘部位于铃下方','站距与肩同宽，脚尖微外展','屈髋屈膝下蹲至大腿至少与地面平行（初期到舒适深度即可）','膝盖全程对准脚尖方向，不内扣','脚跟发力站起，顶端夹臀'],
+ breathing:'下蹲吸气，站起呼气',
+ caution:['膝盖内扣是大忌——想象把地面向两侧"摊开"','下背保持中立，起身不弓腰','蹲不到平行没关系，深度随髋关节灵活性渐进'],
+ sets:{s:4,m:4,l:5},presc:{s:'3–4 组 × 10–12 次 · 休 90 秒',m:'4 组 × 12 次 · 休 75 秒',l:'4–5 组 × 8–12 次 · 休 75 秒'},rest:{s:90,m:75,l:75}},
+{id:'rdl',name:'哑铃罗马尼亚硬拉',en:'DB RDL',icon:'hinge',target:'腘绳 · 臀 · 下背',
+ load:{s:'哑铃一对 · 各 4–5kg',m:'各 8kg',l:'各 10–12kg'},
+ howto:['站直，膝盖微屈不锁死，双手哑铃贴大腿前侧','臀部向后推，哑铃沿大腿滑至小腿中段——背挺直、肩胛微收','感受大腿后侧的强烈拉伸','臀发力站直，顶端夹臀 1 秒'],
+ breathing:'下放吸气，站起呼气',
+ caution:['全程背部锁死挺直——一旦圆背立即停止并减重','这是"推臀"不是"弯腰"，发力感在大腿后侧和臀部','膝盖保持微屈，不锁死不屈深'],
+ sets:{s:4,m:4,l:5},presc:{s:'3–4 组 × 10–12 次 · 休 90 秒',m:'4 组 × 12 次 · 休 75 秒',l:'4–5 组 × 8–12 次 · 休 75 秒'},rest:{s:90,m:75,l:75}},
+{id:'revlunge',name:'后撤箭步蹲',en:'Reverse Lunge',icon:'squat',target:'臀 · 股四 · 平衡',
+ load:{s:'徒手',m:'哑铃 各 3–5kg',l:'各 5–8kg'},
+ howto:['站立，核心收紧','一脚向后撤一大步，下蹲至前膝约 90°、后膝接近地面','前膝不超过脚尖，躯干保持正直','前脚脚跟发力站起，回到起始位，换腿'],
+ breathing:'下蹲吸气，站起呼气',
+ caution:['后撤比前跨更护膝——膝盖不适优先用此版本','身体不前倾，可扶椅保持平衡','初期动作幅度小一点，稳定后再加深'],
+ sets:{s:3,m:3,l:4},presc:{s:'3 组 × 10 次/腿 · 休 75 秒',m:'3–4 组 × 12 次/腿 · 休 60 秒',l:'4 组 × 10–12 次/腿 · 休 60 秒'},rest:{s:75,m:60,l:60}},
+{id:'glutebridge',name:'臀桥',en:'Glute Bridge',icon:'hinge',target:'臀 · 腘绳 · 核心',
+ load:{s:'徒手',m:'哑铃 8kg 置于髋部',l:'哑铃 12kg 置于髋部'},
+ howto:['仰卧屈膝踩地，脚跟离臀部约一掌距离','臀部发力顶起，至肩-髋-膝一条直线','顶端夹紧臀部 1 秒','缓慢下落，臀部轻触地即开始下一次'],
+ breathing:'顶起呼气，下落吸气',
+ caution:['顶起时肋骨下沉，不要过度反弓腰','发力感在臀部，若腰部酸胀说明幅度过大','颈部放松，看向天花板'],
+ sets:{s:4,m:4,l:5},presc:{s:'3–4 组 × 12–15 次 · 休 75 秒',m:'4 组 × 15 次 · 休 60 秒',l:'4–5 组 × 15–20 次 · 休 60 秒'},rest:{s:75,m:60,l:60}},
+{id:'calf',name:'站姿提踵',en:'Calf Raise',icon:'calf',target:'小腿三头肌',
+ load:{s:'徒手',m:'哑铃 各 5kg',l:'各 8–10kg'},
+ howto:['前脚掌踩在台阶边缘，脚跟悬空','缓慢踮起至最高点，停 1 秒','缓慢下放至小腿有拉伸感'],
+ breathing:'起踵呼气，下落吸气',
+ caution:['扶墙保持平衡','慢起慢落，不借助弹震','踝关节有旧伤者改平地做'],
+ sets:{s:4,m:4,l:5},presc:{s:'3–4 组 × 15–20 次 · 休 45 秒',m:'4 组 × 20 次 · 休 45 秒',l:'4–5 组 × 20–25 次 · 休 45 秒'},rest:{s:45,m:45,l:45}}
+]},
+wed:{theme:'胸肩背',focus:'胸背平衡 · 上肢推拉 + 体态',ex:[
+{id:'floorpress',name:'哑铃地板卧推',en:'DB Floor Press',icon:'push',target:'胸大肌 · 三头',
+ load:{s:'哑铃 各 3–4kg',m:'各 6–8kg',l:'各 8–12kg'},
+ howto:['仰卧在瑜伽垫上，屈膝踩地，全身贴实地面','双手持哑铃于胸口两侧，上臂与躯干约 45°，掌心朝脚的方向','胸肌发力，把哑铃上推至手臂伸直（肘部不锁死）','缓慢下放，直到上臂轻触地面即止，胸肌保持张力'],
+ breathing:'上推呼气，下放吸气',
+ caution:['地板卧推幅度天然受限——这是优点，护肩护肘，比长凳更适合居家','肘部与身体保持约 45°，不要完全外展 90°','手腕保持中立不后翻，哑铃压在掌根','胸口有拉伸感是正常的，肩前侧刺痛则减幅'],
+ sets:{s:4,m:4,l:5},presc:{s:'3–4 组 × 10–12 次 · 休 75 秒',m:'4 组 × 10–12 次 · 休 60 秒',l:'4–5 组 × 8–12 次 · 休 60 秒'},rest:{s:75,m:60,l:60}},
+{id:'dbpress',name:'哑铃肩上推举',en:'DB Shoulder Press',icon:'push',target:'三角肌 · 三头',
+ load:{s:'哑铃 各 3kg',m:'各 5kg',l:'各 6–8kg'},
+ howto:['坐姿（有靠背更稳），哑铃举至肩侧，掌心向前','核心收紧、腰不弓','垂直上推至头顶，肘部不锁死','缓慢下放至耳朵高度'],
+ breathing:'上推呼气，下放吸气——绝不憋气（护血压）',
+ caution:['举到某个角度肩部刺痛（肩峰撞击）：减小幅度','躯干不后仰借力','宁轻勿重，肩关节很娇贵'],
+ sets:{s:4,m:4,l:5},presc:{s:'3–4 组 × 10–12 次 · 休 75 秒',m:'4 组 × 12 次 · 休 60 秒',l:'4–5 组 × 8–12 次 · 休 60 秒'},rest:{s:75,m:60,l:60}},
+{id:'dbrow',name:'哑铃单臂划船',en:'DB Row',icon:'pull',target:'背阔 · 中背',
+ load:{s:'哑铃 6–8kg',m:'10–12kg',l:'12–16kg'},
+ howto:['一手同侧膝撑在凳/床沿上，另一脚踩地，背放平与地面近平行','外侧手垂直握哑铃自然下垂','肘贴身后拉至髋侧，肩胛向脊柱收','缓慢下放到底，充分拉伸'],
+ breathing:'后拉呼气，下放吸气',
+ caution:['躯干不旋转，拉的轨迹贴着身体','发力感在中背和背阔，不是手臂','下放到底比拉得高更重要'],
+ sets:{s:4,m:4,l:5},presc:{s:'3–4 组 × 10–12 次/侧 · 休 75 秒',m:'4 组 × 12 次/侧 · 休 60 秒',l:'4–5 组 × 10–12 次/侧 · 休 60 秒'},rest:{s:75,m:60,l:60}},
+{id:'bandpull',name:'弹力带高位下拉',en:'Band Pulldown',icon:'pull',target:'背阔 · 手臂',
+ load:{s:'弹力带 · 轻阻力',m:'弹力带 · 中阻力',l:'弹力带 · 中/重阻力'},
+ howto:['弹力带绕过头顶固定点（牢固的门框上沿）','跪姿或站姿，双手过头握带','下拉至锁骨位置，肘尖指向地面','顶端肩胛上提、充分伸展，缓放 2 秒'],
+ breathing:'下拉呼气，回放吸气',
+ caution:['不猛拉，离心阶段控制 2 秒','避免耸肩，用背发力不用手','固定点必须承重可靠'],
+ sets:{s:4,m:4,l:5},presc:{s:'3–4 组 × 12–15 次 · 休 75 秒',m:'4 组 × 15 次 · 休 60 秒',l:'4–5 组 × 12–15 次 · 休 60 秒'},rest:{s:75,m:60,l:60}},
+{id:'revfly',name:'反向飞鸟',en:'Reverse Fly',icon:'pull',target:'三角肌后束 · 姿态肌',
+ load:{s:'哑铃 各 2kg 或轻阻力带',m:'各 3kg',l:'各 4–5kg'},
+ howto:['俯身约 45°，背部平直','双臂微屈肘，向两侧打开至与背部齐平','想象用肘部画弧，顶端停 1 秒','缓慢回合'],
+ breathing:'外展呼气，回合吸气',
+ caution:['重量务必轻——这是小肌群','不耸肩，肩胛自然放松','俯身时背部保持平直不弓'],
+ sets:{s:3,m:3,l:4},presc:{s:'3 组 × 12–15 次 · 休 45 秒',m:'3 组 × 15 次 · 休 45 秒',l:'4 组 × 15 次 · 休 45 秒'},rest:{s:45,m:45,l:45}}
+]},
+thu:{theme:'核心 + 有氧',focus:'核心稳定 · 降脂有氧',ex:[
+{id:'plank',name:'平板支撑',en:'Plank',icon:'core',target:'核心前链',
+ load:{s:'徒手',m:'徒手',l:'徒手（可背上放轻物）'},
+ howto:['前臂撑地，肘部在肩正下方','身体从头到脚踝一条直线','腹部臀部收紧，目视地面','保持计时，质量优先于时长'],
+ breathing:'自然均匀呼吸，绝不屏息',
+ caution:['塌腰或撅臀 = 已力竭，立即停止','高血压者全程保持自然呼吸','手腕肘部不适可用前臂版本（本式即前臂版）'],
+ sets:{s:3,m:3,l:3},presc:{s:'3 组 × 30–45 秒 · 休 60 秒',m:'3 组 × 45–60 秒 · 休 60 秒',l:'3 组 × 60–90 秒 · 休 60 秒'},rest:{s:60,m:60,l:60}},
+{id:'deadbug',name:'死虫式',en:'Dead Bug',icon:'core',target:'深层核心',
+ load:{s:'徒手',m:'徒手',l:'徒手（可手持 1–2kg）'},
+ howto:['仰卧，双臂指向天花板，双腿抬起屈膝 90°','腰部贴紧地面','对侧手和脚缓慢伸直，至离地约一拳高度','缓慢收回，换边'],
+ breathing:'伸展呼气，回收吸气',
+ caution:['腰部任何时候不离开地面——离地就减小幅度','动作放慢：2 秒伸、2 秒收','颈部放松贴地'],
+ sets:{s:3,m:3,l:4},presc:{s:'3 组 × 10 次/侧 · 休 45 秒',m:'3 组 × 12 次/侧 · 休 45 秒',l:'4 组 × 12 次/侧 · 休 45 秒'},rest:{s:45,m:45,l:45}},
+{id:'sideplank',name:'侧平板支撑',en:'Side Plank',icon:'core',target:'侧腹 · 腰方肌',
+ load:{s:'徒手',m:'徒手',l:'徒手（可上举哑铃）'},
+ howto:['侧卧，肘部在肩正下方撑起','髋部抬离地面，至肩-髋-踝一条直线','上方手叉腰或指向天花板','难度大可屈膝，用膝支撑'],
+ breathing:'自然呼吸',
+ caution:['髋部下沉即力竭，停止该组','肩痛者改用手掌直臂撑或跪姿版','头颈保持中立'],
+ sets:{s:2,m:2,l:3},presc:{s:'2 组 × 20–30 秒/侧 · 休 45 秒',m:'2 组 × 30–45 秒/侧 · 休 45 秒',l:'3 组 × 45–60 秒/侧 · 休 45 秒'},rest:{s:45,m:45,l:45}},
+{id:'mtclimber',name:'慢速登山者',en:'Slow Mountain Climber',icon:'core',target:'核心 · 心肺',
+ load:{s:'徒手',m:'徒手',l:'徒手'},
+ howto:['直臂平板位，肩在手腕正上方','一侧膝盖缓慢提向胸口（用 2 秒）','回位，换边','臀部保持不高不翘，躯干稳定'],
+ breathing:'提膝呼气，回位吸气',
+ caution:['慢速控制，不拼速度','心率过高或血压不稳时改做死虫式','手腕不适者改前臂版'],
+ sets:{s:3,m:3,l:4},presc:{s:'3 组 × 20 次 · 休 45 秒',m:'3 组 × 24 次 · 休 45 秒',l:'4 组 × 24 次 · 休 45 秒'},rest:{s:45,m:45,l:45}},
+{id:'zone2',name:'Zone 2 步行',en:'Zone 2 Walk',icon:'cardio',target:'心肺 · 脂代谢 · 降TG',
+ load:{s:'缓震运动鞋',m:'缓震运动鞋',l:'缓震运动鞋'},
+ howto:['步速达到"微微气喘但能说完整句子"（心率约 110–130）','持续 20–30 分钟','户外 / 跑步机 / 室内原地踏步均可','饭后 1 小时进行效果最佳'],
+ breathing:'鼻子吸气、嘴巴呼气，保持平稳',
+ caution:['这是降甘油三酯和脂肪肝的关键一环——不可省','PM2.5>150 或大风沙天改室内','穿缓震鞋保护膝踝'],
+ sets:{s:1,m:1,l:1},presc:{s:'20–30 分钟 · 1 次',m:'25–30 分钟 · 1 次',l:'30 分钟 · 1 次'},rest:{s:0,m:0,l:0}}
+]},
+fri:{theme:'全身循环代谢',focus:'轻负荷循环 · 燃脂效率',circuit:true,
+ rounds:{s:3,m:3,l:4},circuitRest:{s:90,m:90,l:75},
+ presc:{s:'3 轮 · 轮间休 90 秒',m:'3–4 轮 · 轮间休 90 秒',l:'4 轮 · 轮间休 75 秒'},ex:[
+{id:'thruster',name:'深蹲推举',en:'Thruster',icon:'push',roundRx:'10–12 次/轮',
+ load:{s:'哑铃 各 3kg',m:'各 5kg',l:'各 6–8kg'},
+ howto:['哑铃举至肩前（前架位）','做一次深蹲（至大腿平行）','站起时借势把哑铃推过头顶','连贯完成，一气呵成'],
+ breathing:'下蹲吸气，站起推举呼气',
+ caution:['循环日重量取轻（RPE ≤ 7）','血压高者尤其注意不憋气','动作变形立即停止该轮'],
+ sets:{s:3,m:3,l:4},presc:{s:'',m:'',l:''},rest:{s:90,m:90,l:75}},
+{id:'circ_row',name:'弹力带划船',en:'Band Row',icon:'pull',roundRx:'12–15 次/轮',
+ load:{s:'轻阻力带',m:'中阻力带',l:'中阻力带'},
+ howto:['肘贴身后拉至腹侧','肩胛夹紧','缓放 2 秒'],
+ breathing:'后拉呼气，回放吸气',
+ caution:['沉肩不耸肩','固定点牢固'],
+ sets:{s:3,m:3,l:4},presc:{s:'',m:'',l:''},rest:{s:90,m:90,l:75}},
+{id:'circ_bird',name:'鸟狗式',en:'Bird-Dog',icon:'core',roundRx:'8 次/侧/轮',
+ load:{s:'徒手',m:'徒手',l:'徒手'},
+ howto:['四点跪姿，伸对侧手脚','顶端停 2 秒','缓慢收回换边'],
+ breathing:'伸展呼气，回收吸气',
+ caution:['骨盆稳定不晃'],
+ sets:{s:3,m:3,l:4},presc:{s:'',m:'',l:''},rest:{s:90,m:90,l:75}},
+{id:'circ_calf',name:'站姿提踵',en:'Calf Raise',icon:'calf',roundRx:'15–20 次/轮',
+ load:{s:'徒手',m:'徒手',l:'徒手'},
+ howto:['慢起至最高点停 1 秒','缓慢下放'],
+ breathing:'起踵呼气，下落吸气',
+ caution:['扶墙保持平衡'],
+ sets:{s:3,m:3,l:4},presc:{s:'',m:'',l:''},rest:{s:90,m:90,l:75}},
+{id:'crunch',name:'卷腹',en:'Crunch',icon:'core',roundRx:'15 次/轮',
+ load:{s:'徒手',m:'徒手',l:'徒手'},
+ howto:['仰卧屈膝，双手轻扶头侧','上腹部发力卷起，肩胛离地即可','缓慢下落'],
+ breathing:'卷起呼气，下落吸气',
+ caution:['脖子不发力，手不扳头','幅度小而质量高'],
+ sets:{s:3,m:3,l:4},presc:{s:'',m:'',l:''},rest:{s:90,m:90,l:75}}
+]}
+};
+
+var MENU=[
+['周一','燕麦+蛋+脱脂奶','苹果','杂粮饭+鸡胸+西兰花','无糖酸奶','杂粮+深海鱼+菠菜'],
+['周二','全麦面包+蛋+奶','樱桃（助尿酸）','糙米+瘦牛肉适量+青菜','坚果一小把','杂粮+豆腐+海带'],
+['周三','燕麦+蛋+奶','蓝莓','杂粮+三文鱼（深海鱼）+芦笋','无糖酸奶','杂粮+鸡胸+番茄'],
+['周四','杂粮粥+蛋+奶','梨','糙米+虾适量+油麦菜','坚果一小把','杂粮+豆腐+芹菜'],
+['周五','全麦+蛋+奶','草莓','杂粮+去皮鸡腿肉+西兰花','无糖酸奶','杂粮+鱼+冬瓜'],
+['周六','燕麦+蛋+奶','樱桃','杂粮+瘦猪肉适量+青菜','坚果一小把','【放纵餐】自由选（禁啤酒；酒仅此餐、红酒/烈酒≤1–2杯、前2月不喝）'],
+['周日','全麦+蛋+奶','苹果','杂粮+鱼+蔬菜','无糖酸奶','杂粮+豆腐+绿叶菜（回归清淡）']
+];
+
+/* ================= 工具 ================= */
+function iso(d){var p=function(n){return String(n).padStart(2,'0')};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function phaseOf(d){var wk=Math.floor((d-START)/86400000/7);return wk<12?'s':(wk<34?'m':'l');}
+var PH_TXT={s:'适应期',m:'进阶期',l:'强化期'};
+var PH_FULL={s:'短期·适应期（第1–12周）',m:'中期·进阶期（第13–34周）',l:'长期·强化期（第35–52周）'};
+function dayKey(d){var wd=d.getDay();return (wd>=1&&wd<=5)?ORDER[wd-1]:null;}
+function loadToday(){try{return JSON.parse(localStorage.getItem('rt_'+iso(new Date()))||'null')}catch(e){return null}}
+function isActive(d){var o;try{o=JSON.parse(localStorage.getItem('rt_'+iso(d))||'null')}catch(e){return false}
+  if(!o)return false;var dn=false;Object.values(o.done||{}).forEach(function(a){(a||[]).forEach(function(v){if(v)dn=true})});
+  return dn||(o.metrics&&o.metrics.weight);}
+function calcStreak(){var n=0,d=new Date();if(!isActive(d))d.setDate(d.getDate()-1);while(isActive(d)){n++;d.setDate(d.getDate()-1)}return n;}
+function weekDone(){var d=new Date();var mon=new Date(d);mon.setDate(d.getDate()-((d.getDay()+6)%7));var n=0;
+  for(var i=0;i<5;i++){var t=new Date(mon);t.setDate(mon.getDate()+i);if(isActive(t))n++;}return n;}
+
+/* ================= 主题 ================= */
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('rt_theme',t);
+  document.getElementById('themeBtn').innerHTML=(t==='dark')?MOON:SUN;}
+document.getElementById('themeBtn').onclick=function(){setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')};
+setTheme(document.documentElement.dataset.theme||'dark');
+
+/* ================= Tab ================= */
+var tabbar=document.getElementById('tabbar');
+TABS.forEach(function(t){
+  var b=document.createElement('button');b.innerHTML=t.i+'<span>'+t.t+'</span>';
+  b.onclick=function(){show(t.id)};b.dataset.s=t.id;tabbar.appendChild(b);});
+function show(id){
+  document.querySelectorAll('section').forEach(function(s){s.classList.remove('on')});
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('#tabbar button').forEach(function(b){b.classList.toggle('on',b.dataset.s===id)});
+  if(id==='s-data')renderData();
+  var ph=phaseOf(new Date());
+  if(id==='s-today'){
+    var k=dayKey(new Date());
+    if(k){document.getElementById('hdTitle').textContent=WD[new Date().getDay()]+' · '+DATA[k].theme;}
+    else{document.getElementById('hdTitle').textContent='今日休息 · 主动恢复';}
+    document.getElementById('hdSub').textContent=new Date().getFullYear()+'年'+(new Date().getMonth()+1)+'月'+new Date().getDate()+'日 · '+WD[new Date().getDay()]+' · '+PH_FULL[ph];
+  } else if(id==='s-plan'){
+    document.getElementById('hdTitle').textContent='一年计划';
+    document.getElementById('hdSub').textContent=PH_FULL[ph]+' · 起点 2026-08-31（周一）';
+  } else if(id==='s-diet'){
+    document.getElementById('hdTitle').textContent='饮食方案';
+    document.getElementById('hdSub').textContent='热量缺口 · 7 天食谱 · 放纵餐规则';
+  } else if(id==='s-data'){
+    document.getElementById('hdTitle').textContent='数据 · 设置';
+    document.getElementById('hdSub').textContent='体重趋势 · 打卡历史 · 部署到手机';
+  }
+  window.scrollTo(0,0);}
+
+/* ================= 休息计时器 ================= */
+var rInt=null,rEnd=0,rTotal=0;
+function startRest(sec){rTotal=sec;rEnd=Date.now()+sec*1000;clearInterval(rInt);
+  document.getElementById('restbar').classList.add('show');rInt=setInterval(rTick,250);}
+function rTick(){var left=Math.max(0,rEnd-Date.now());var s=Math.ceil(left/1000);
+  document.getElementById('restTime').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  document.getElementById('restFill').style.width=(left/(rTotal*1000)*100)+'%';
+  if(left<=0){clearInterval(rInt);document.getElementById('restbar').classList.remove('show');
+    if(navigator.vibrate)navigator.vibrate([200,100,200]);beep();}}
+function restAdd(s){rEnd+=s*1000;rTotal+=s;}
+function restCancel(){clearInterval(rInt);document.getElementById('restbar').classList.remove('show');}
+function beep(){try{var ctx=new (window.AudioContext||window.webkitAudioContext)();
+  [0,0.18,0.36].forEach(function(t){var o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.value=880;o.connect(g);g.connect(ctx.destination);
+    g.gain.setValueAtTime(0.001,ctx.currentTime+t);
+    g.gain.exponentialRampToValueAtTime(0.25,ctx.currentTime+t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+t+0.16);
+    o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+0.17);});}catch(e){}}
+
+/* ================= 今日 ================= */
+function todayData(){var k=dayKey(new Date());return k?DATA[k]:null;}
+function ringSvg(done,total){var r=34,c=2*Math.PI*r,pct=total?done/total:0;
+  var acc=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#34d399';
+  var tr=getComputedStyle(document.documentElement).getPropertyValue('--line').trim();
+  return '<circle cx="43" cy="43" r="'+r+'" fill="none" stroke="'+tr+'" stroke-width="9"></circle>'+
+  '<circle cx="43" cy="43" r="'+r+'" fill="none" stroke="'+acc+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+(c*(1-pct))+'" transform="rotate(-90 43 43)"></circle>'+
+  '<text x="43" y="48" text-anchor="middle" font-size="15" font-weight="800" fill="'+getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()+'">'+Math.round(pct*100)+'%</text>';}
+function exDetail(ex){
+  return '<details><summary>怎么做 · 呼吸 · 防受伤</summary><ol>'+
+  ex.howto.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol>'+
+  '<div class="line-br">呼吸：'+ex.breathing+'</div>'+
+  (ex.caution||[]).map(function(c){return '<div class="line-ca">注意：'+c+'</div>'}).join('')+
+  '</details>';}
+function renderToday(){
+  var now=new Date(),ph=phaseOf(now),k=dayKey(now),saved=loadToday()||{done:{},metrics:{}};
+  var left=Math.ceil((START-now)/86400000);
+  document.getElementById('preBanner').innerHTML=left>0?
+    '<div class="banner">计划始于 <b>2026-08-31（周一）</b>，还有 '+left+' 天。当前展示周一模板供预览，从起点日起每日自动匹配。</div>':'';
+  var hd=document.querySelector('.hd-row h1');
+  document.getElementById('hdSub').textContent=now.getFullYear()+'年'+(now.getMonth()+1)+'月'+now.getDate()+'日 · '+WD[now.getDay()]+' · '+PH_FULL[ph];
+  var t=k?DATA[k]:null;
+  if(!t){
+    hd.textContent='今日休息 · 主动恢复';
+    document.getElementById('exList').innerHTML='<div class="card"><div class="muted">今天不安排抗阻训练。建议：散步 20–30 分钟 + 冷身拉伸全套 + 泡沫轴放松。周六晚是每周唯一放纵餐。</div></div>';
+    updateRing(saved);return;
+  }
+  hd.textContent=WD[now.getDay()]+' · '+t.theme;
+  var html='';
+  if(t.circuit){
+    var rounds=t.rounds[ph];
+    var rdone=(saved.done['__round__']||[]);
+    var rpills='';
+    for(var i=0;i<rounds;i++){rpills+='<div class="set '+(rdone[i]?'done':'')+'" data-ex="__round__" data-i="'+i+'">第'+(i+1)+'轮</div>';}
+    html+='<div class="ex"><div class="ex-head"><div class="ex-ico">'+ICONS.core+'</div><div style="flex:1">'+
+      '<div class="ex-title">循环轮次<span class="ex-en">Circuit Rounds</span></div>'+
+      '<div class="ex-meta">'+t.focus+' · 5 个动作连续完成为 1 轮</div></div></div>'+
+      '<div class="rx"><span class="rxtag p">'+t.presc[ph]+'</span><span class="rxtag l">动作间不休息</span></div>'+
+      '<div class="sets">'+rpills+'</div>'+
+      '<div class="line-ca" style="margin-top:6px">循环日重量取轻（RPE≤7），心率过高兴奋度超 8 分就放慢节奏。</div></div>';
+  }
+  (t.ex||[]).forEach(function(ex){
+    var sets=ex.sets[ph],done=(saved.done[ex.id]||[]);
+    var pills='';
+    if(t.circuit){pills='';}
+    else{for(var j=0;j<sets;j++){pills+='<div class="set '+(done[j]?'done':'')+'" data-ex="'+ex.id+'" data-i="'+j+'">第'+(j+1)+'组</div>';}}
+    html+='<div class="ex"><div class="ex-head"><div class="ex-ico">'+(ICONS[ex.icon]||ICONS.core)+'</div><div style="flex:1">'+
+      '<div class="ex-title">'+ex.name+'<span class="ex-en">'+ex.en+'</span></div>'+
+      '<div class="ex-meta">'+ex.target+'</div></div></div>'+
+      '<div class="rx"><span class="rxtag p">'+(t.circuit?ex.roundRx:ex.presc[ph])+'</span>'+
+      '<span class="rxtag l">'+ex.load[ph]+'</span></div>'+
+      (pills?'<div class="sets">'+pills+'</div>':'')+
+      exDetail(ex)+'</div>';
+  });
+  document.getElementById('exList').innerHTML=html;
+  document.querySelectorAll('#exList .set').forEach(function(el){
+    el.onclick=function(){el.classList.toggle('done');
+      var ex=null,k2=dayKey(new Date());if(k2){ex=DATA[k2].ex.find(function(e){return e.id===el.dataset.ex})||null;}
+      if(el.classList.contains('done')){
+        var rest=0;
+        if(el.dataset.ex==='__round__'&&k2){rest=DATA[k2].circuitRest[phaseOf(new Date())];}
+        else if(ex){rest=ex.rest[phaseOf(new Date())]||60;}
+        if(rest>0)startRest(rest);
+      }
+      updateRing(collectDone());};
+  });
+  if(saved.metrics){['mWeight','mSys','mDia','mWater','mNote'].forEach(function(id){
+    var m={mWeight:'weight',mSys:'sys',mDia:'dia',mWater:'water',mNote:'note'}[id];
+    document.getElementById(id).value=saved.metrics[m]||'';});}
+  updateRing(collectDone());
+}
+function collectDone(){var o={done:{},metrics:null};
+  document.querySelectorAll('#exList .set').forEach(function(el){
+    o.done[el.dataset.ex]=o.done[el.dataset.ex]||[];o.done[el.dataset.ex][+el.dataset.i]=el.classList.contains('done');});
+  return o;}
+function updateRing(state){
+  var now=new Date(),ph=phaseOf(now),k=dayKey(now);
+  var total=0,done=0;
+  if(k){var t=DATA[k];
+    if(t.circuit){total=t.rounds[ph];}
+    else{t.ex.forEach(function(e){total+=e.sets[ph]});}
+  }
+  if(state&&state.done){Object.values(state.done).forEach(function(a){(a||[]).forEach(function(v){if(v)done++})})}
+  document.getElementById('ring').innerHTML=ringSvg(done,total);
+  document.getElementById('ringTxt').textContent=done+' / '+total+' 组';
+  document.getElementById('ringSub').textContent=PH_FULL[ph];
+  document.getElementById('heroChips').innerHTML=
+    '<span class="chip">本周 <b>'+weekDone()+'/5</b> 天</span>'+
+    '<span class="chip">连续打卡 <b>'+calcStreak()+'</b> 天</span>'+
+    '<span class="chip">阶段 <b>'+PH_TXT[ph]+'</b></span>';
+}
+function saveToday(){
+  var key='rt_'+iso(new Date());
+  var saved=loadToday()||{done:{},metrics:{}};
+  var cur=collectDone();
+  saved.done=Object.assign(saved.done||{},cur.done);
+  saved.metrics=saved.metrics||{};
+  saved.metrics.weight=document.getElementById('mWeight').value;
+  saved.metrics.sys=document.getElementById('mSys').value;
+  saved.metrics.dia=document.getElementById('mDia').value;
+  saved.metrics.water=document.getElementById('mWater').value;
+  saved.metrics.note=document.getElementById('mNote').value;
+  localStorage.setItem(key,JSON.stringify(saved));
+  updateRing(saved);
+  document.getElementById('saveMsg').textContent='已保存 '+iso(new Date())+' 的记录';
+  setTimeout(function(){document.getElementById('saveMsg').textContent=''},2500);}
+document.getElementById('saveBtn').onclick=saveToday;
+
+/* ================= 计划页 ================= */
+function renderPlan(){
+  var DAYSHORT={mon:'6 个动作（含收腹）',tue:'5 个动作',wed:'5 个动作',thu:'核心 + 步行',fri:'循环 3–4 轮'};
+  var html='';
+  ORDER.forEach(function(k,i){
+    var d=DATA[k];
+    var names=(d.ex||[]).map(function(e){return e.name}).join(' · ');
+    html+='<div class="daycard"><div class="dh"><b>'+WD[i+1]+' · '+d.theme+'</b><span>'+DAYSHORT[k]+'</span></div>'+
+      '<div class="dl">'+names+'</div></div>';
+  });
+  document.getElementById('planSplit').innerHTML=html;
+  var lib='';
+  ORDER.forEach(function(k,i){
+    var d=DATA[k];
+    lib+='<h2 class="sec" style="margin-top:20px">'+WD[i+1]+' · '+d.theme+'</h2>';
+    (d.ex||[]).forEach(function(ex){
+      lib+='<div class="ex"><div class="ex-head"><div class="ex-ico">'+(ICONS[ex.icon]||ICONS.core)+'</div><div style="flex:1">'+
+        '<div class="ex-title">'+ex.name+'<span class="ex-en">'+ex.en+'</span></div>'+
+        '<div class="ex-meta">'+ex.target+'</div></div></div>'+
+        '<div class="rx">'+
+        '<span class="rxtag p">适应期 '+(ex.presc.s||ex.roundRx)+'</span>'+
+        '<span class="rxtag p">进阶期 '+(ex.presc.m||ex.roundRx)+'</span>'+
+        '<span class="rxtag p">强化期 '+(ex.presc.l||ex.roundRx)+'</span></div>'+
+        '<div class="rx"><span class="rxtag l">器械·适应期 '+ex.load.s+'</span>'+
+        '<span class="rxtag l">进阶期 '+ex.load.m+'</span>'+
+        '<span class="rxtag l">强化期 '+ex.load.l+'</span></div>'+
+        exDetail(ex)+'</div>';
+    });
+  });
+  document.getElementById('libList').innerHTML=lib;
+}
+
+/* ================= 饮食页 ================= */
+function renderMenu(){var rows='';
+  MENU.forEach(function(r){rows+='<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td></tr>'});
+  document.getElementById('menu').innerHTML='<tr><th>星期</th><th>早餐</th><th>上午加</th><th>午餐</th><th>下午加</th><th>晚餐</th></tr>'+rows;}
+function calcDiet(){
+  var h=+document.getElementById('hH').value,w=+document.getElementById('hW').value,act=+document.getElementById('hAct').value;
+  var out=document.getElementById('dietOut');
+  if(!h||!w){out.innerHTML='<div class="line-ca">请先填写身高和体重</div>';return;}
+  var bmr=10*w+6.25*h-5*34+5,tdee=bmr*act,target=tdee-500;
+  var protein=1.8*w,fat=target*0.25/9,carb=Math.max(0,(target-protein*4-target*0.25)/4);
+  out.innerHTML='<div class="kpis">'+
+    '<div class="kpi"><b>'+Math.round(bmr)+'</b><span>基础代谢 kcal</span></div>'+
+    '<div class="kpi"><b>'+Math.round(tdee)+'</b><span>总消耗 kcal</span></div>'+
+    '<div class="kpi"><b>'+Math.round(target)+'</b><span>目标摄入 kcal</span></div></div>'+
+    '<div class="infobox">三大营养素：蛋白 <b>'+Math.round(protein)+'g</b>（≈1.8g/kg体重）· 脂肪 <b>'+Math.round(fat)+'g</b> · 碳水 <b>'+Math.round(carb)+'g</b>。三餐分配约 25% / 40% / 35%。</div>'+
+    '<div class="warnbox">切勿低于 1200kcal 极端节食——会反弹性升高尿酸并丢失肌肉。渐进缺口 + 抗阻训练才是保肌肉降体脂的正解。</div>';}
+
+/* ================= 数据页 ================= */
+function renderData(){
+  var entries=[];
+  Object.keys(localStorage).filter(function(k){return k.indexOf('rt_')===0&&k.length===13}).forEach(function(k){
+    try{var o=JSON.parse(localStorage.getItem(k));if(o&&o.metrics&&o.metrics.weight)entries.push({d:k.slice(3),w:+o.metrics.weight});}catch(e){}});
+  entries.sort(function(a,b){return a.d<b.d?-1:1});
+  var box=document.getElementById('chartBox');
+  if(entries.length<2){box.innerHTML='<div class="muted">记录 2 天以上体重后这里会出现趋势图。</div>';}
+  else{
+    var ws=entries.map(function(e){return e.w}),mn=Math.min.apply(null,ws),mx=Math.max.apply(null,ws);
+    if(mx-mn<1){mx=mn+1;}
+    var W=300,H=110,pad=8;
+    var pts=entries.map(function(e,i){
+      var x=pad+i*(W-2*pad)/(entries.length-1);
+      var y=H-pad-(e.w-mn)/(mx-mn)*(H-2*pad);
+      return x.toFixed(1)+','+y.toFixed(1);}).join(' ');
+    var acc=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim();
+    var sub=getComputedStyle(document.documentElement).getPropertyValue('--sub').trim();
+    box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;display:block">'+
+      '<polyline points="'+pts+'" fill="none" stroke="'+acc+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline>'+
+      entries.map(function(e,i){var x=pad+i*(W-2*pad)/(entries.length-1),y=H-pad-(e.w-mn)/(mx-mn)*(H-2*pad);
+        return '<circle cx="'+x+'" cy="'+y+'" r="3" fill="'+acc+'"/>';}).join('')+
+      '<text x="'+pad+'" y="12" font-size="10" fill="'+sub+'">'+mx.toFixed(1)+'kg</text>'+
+      '<text x="'+pad+'" y="'+(H-2)+'" font-size="10" fill="'+sub+'">'+mn.toFixed(1)+'kg</text></svg>'+
+      '<div class="muted">最新 <b>'+entries[entries.length-1].w+'kg</b> · 共 '+entries.length+' 条记录 · 首条 '+entries[0].d+'</div>';
+  }
+  var keys=Object.keys(localStorage).filter(function(k){return k.indexOf('rt_')===0&&k.length===13}).sort().reverse();
+  var rows='';
+  keys.slice(0,20).forEach(function(k){
+    var o;try{o=JSON.parse(localStorage.getItem(k))}catch(e){return}
+    var m=o.metrics||{};var done=0,total=0;
+    Object.values(o.done||{}).forEach(function(a){(a||[]).forEach(function(v){total++;if(v)done++})});
+    rows+='<tr><td>'+k.slice(3)+'</td><td>'+(m.weight||'-')+'</td><td>'+(m.sys?m.sys+'/'+(m.dia||'-'):'-')+'</td><td>'+(m.water||'-')+'</td><td>'+done+'/'+total+'</td></tr>';});
+  document.getElementById('histTable').innerHTML=rows?'<tr><th>日期</th><th>体重</th><th>血压</th><th>饮水</th><th>完成</th></tr>'+rows:'<tr><td class="muted">还没有记录</td></tr>';
+}
+function exportData(){var out={};
+  Object.keys(localStorage).filter(function(k){return k.indexOf('rt_')===0}).forEach(function(k){out[k]=JSON.parse(localStorage.getItem(k))});
+  var blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='抗阻打卡导出.json';a.click();}
+function clearData(){if(!confirm('确定清空全部本地记录？不可恢复。'))return;
+  Object.keys(localStorage).filter(function(k){return k.indexOf('rt_')===0&&k!=='rt_theme'}).forEach(function(k){localStorage.removeItem(k)});
+  renderData();renderToday();}
+
+/* ================= 打印周表 ================= */
+function printWeek(){
+  var ph=phaseOf(new Date());
+  var html='<div class="ph">抗阻训练周打卡表 · '+PH_FULL[ph]+'</div>'+
+  '<div class="ps">周一→周五 · 每次训练前热身 8 分钟、训练后拉伸 5 分钟 · RPE 7–8（还能做 2–3 次的吃力程度，绝不做到力竭）</div><table>';
+  ORDER.forEach(function(k,i){
+    var d=DATA[k];
+    html+='<tr><th style="width:70px">'+WD[i+1]+'<br>'+d.theme+'</th><td>';
+    if(d.circuit){
+      html+='<div><b>'+d.presc[ph]+'</b>（5 个动作连续为 1 轮）</div>';
+      (d.ex||[]).forEach(function(e){html+='<div style="margin:3px 0"><b>'+e.name+'</b> '+e.roundRx+' · '+e.load[ph]+'<span class="pbox"></span><span class="pbox"></span><span class="pbox"></span></div>'});
+      html+='<div>轮次：<span class="pbox"></span><span class="pbox"></span><span class="pbox"></span><span class="pbox"></span></div>';
+    }else{
+      (d.ex||[]).forEach(function(e){
+        var n=e.sets[ph];var boxes='';
+        for(var b=0;b<n;b++)boxes+='<span class="pbox"></span>';
+        html+='<div style="margin:3px 0"><b>'+e.name+'</b> '+e.presc[ph]+' · '+e.load[ph]+boxes+'</div>';});
+    }
+    html+='</td></tr>';
+  });
+  html+='</table><div class="ps" style="margin-top:8px">呼吸铁律：发力呼气、下落吸气、绝不憋气。安全红线：胸闷/头晕/关节锐痛立即停止。</div>';
+  document.getElementById('print-area').innerHTML=html;
+  window.print();}
+
+/* ================= 初始化 ================= */
+renderToday();renderPlan();renderMenu();calcDiet();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(e){})});}
+</script>
+</body>
+</html>

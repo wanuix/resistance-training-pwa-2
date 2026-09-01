@@ -101,6 +101,8 @@ html[data-theme=light] .btag.pm{background:#e0f2fe}
   border:1.5px dashed var(--pill-idle);color:var(--sub);font-size:12px;font-weight:600;
   cursor:pointer;user-select:none;transition:all .18s;background:transparent}
 .set.done{background:var(--acc);border:1.5px solid var(--acc);color:var(--acc-ink)}
+.ex.flow{border-style:dashed}
+.flowgap{margin:12px 0 0;font-size:11px;color:var(--faint);text-align:center;letter-spacing:3px;font-weight:600}
 details{margin-top:8px;border-top:1px dashed var(--line);padding-top:7px}
 summary{cursor:pointer;color:var(--info);font-size:12.5px;font-weight:600;list-style:none;display:flex;align-items:center;gap:5px}
 summary::-webkit-details-marker{display:none}
@@ -204,7 +206,7 @@ footer{text-align:center;color:var(--faint);font-size:11px;padding:18px 0 8px}
   <div class="card hero">
     <svg id="ring" width="86" height="86" viewBox="0 0 86 86"></svg>
     <div style="flex:1">
-      <div class="num" id="ringTxt">0 / 0 组</div>
+      <div class="num" id="ringTxt">0 / 0 项</div>
       <div class="muted" id="ringSub">—</div>
       <div class="chiprow" id="heroChips"></div>
     </div>
@@ -436,7 +438,9 @@ push:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1
 pull:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16"/><path d="M9 12h9"/><path d="M15 8.5 18.5 12 15 15.5"/></svg>',
 core:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h15"/><path d="M7.5 12v6"/><path d="M17 12v6"/><circle cx="3.4" cy="10.6" r="1.4"/></svg>',
 calf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 16 12 8l3.5 8"/><path d="M6 19h12"/></svg>',
-cardio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19C7.5 15.5 5 12.8 6.2 9.9 7.2 7.6 10.4 7.4 12 9.6c1.6-2.2 4.8-2 5.8.3C19 12.8 16.5 15.5 12 19Z"/></svg>'
+  cardio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19C7.5 15.5 5 12.8 6.2 9.9 7.2 7.6 10.4 7.4 12 9.6c1.6-2.2 4.8-2 5.8.3C19 12.8 16.5 15.5 12 19Z"/></svg>',
+  warm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3.5l2-4.5 3.5 9 2-4.5H21"/></svg>',
+  stretch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 20h5v-5M4 4l6.5 6.5M20 20l-6.5-6.5"/></svg>'
 };
 var TABS = [
 {id:'s-today',t:'今日',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.4 2.4 4.6-5"/></svg>'},
@@ -552,12 +556,6 @@ wed:{theme:'胸肩背',focus:'胸背平衡 · 上肢推拉',walk:12,ex:[
  sets:{s:3,m:4,l:4},presc:{s:'3 组 × 10–12 次/侧 · 休 60 秒',m:'4 组 × 12 次/侧 · 休 60 秒',l:'4 组 × 10–12 次/侧 · 休 60 秒'},rest:{s:60,m:60,l:60}}
 ]},
 thu:{theme:'核心 + 有氧',focus:'核心稳定 · 降脂有氧',walk:24,ex:[
-{id:'zone2',slot:'am',name:'Zone 2 步行',en:'Zone 2 Walk',icon:'cardio',target:'心肺 · 脂代谢 · 降TG',
- load:{s:'缓震运动鞋',m:'缓震运动鞋',l:'缓震运动鞋'},
- howto:['步速达到"微微气喘但能说完整句子"（心率约 110–130）','持续 24 分钟','户外 / 跑步机 / 室内原地踏步均可','这是本周有氧的主力之一'],
- breathing:'鼻子吸气、嘴巴呼气，保持平稳',
- caution:['这是降甘油三酯和脂肪肝的关键一环——不可省','PM2.5>150 或大风沙天改室内'],
- sets:{s:1,m:1,l:1},presc:{s:'24 分钟 · 1 次',m:'26 分钟 · 1 次',l:'28 分钟 · 1 次'},rest:{s:0,m:0,l:0}},
 {id:'plank',slot:'pm',name:'平板支撑',en:'Plank',icon:'core',target:'核心前链',
  load:{s:'徒手',m:'徒手',l:'徒手（可背上放轻物）'},
  howto:['前臂撑地，肘部在肩正下方','身体从头到脚踝一条直线','腹部臀部收紧，目视地面','保持计时，质量优先于时长'],
@@ -744,20 +742,76 @@ function exCard(ex,ph,now,t,saved){
   t.ex.filter(function(e){return e.slot===(ex||'')}).forEach(function(){});
   return html;
 }
+/* ================= 流程模块（热身 / 有氧 / 体态 / 拉伸 · 每天完整流程） ================= */
+var FLOW={
+warm_am:{id:'warm_am',flow:true,icon:'warm',name:'① 热身 · 动态唤醒',en:'Warm-up',target:'升温 · 激活关节 · 迎接有氧',
+ dur:'3 分钟',
+ howto:['<b>原地慢踏步 30 秒</b>：脚轻离地即可，把心率慢慢带起来','<b>关节环绕</b>：颈 → 肩 → 腕 → 髋 → 踝，各 20 秒，幅度由小到大','<b>猫牛式 8 次</b>：四点跪姿（手在肩下、膝在髋下），吸气塌腰抬头（牛式），呼气拱背低头（猫式），唤醒整条脊柱','<b>徒手半程深蹲 10 次</b>：下到大腿约一半深即可，找发力感、不求幅度','仍觉得冷就补<b>开合跳 20 次</b>收尾'],
+ breathing:'全程自然呼吸，鼻子吸、嘴巴呼',
+ caution:['达标感觉：身体微热、关节顺滑、想动起来——不出大汗不气喘','冬季晨间延长到 5 分钟，热透了再出门']},
+zone2:{id:'zone2',flow:true,icon:'cardio',name:'② Zone 2 步行',en:'Zone 2 Walk',target:'心肺 · 脂代谢 · 降TG',
+ dur:'按当日处方',
+ howto:['<b>什么是 Zone 2</b>：最大心率 60–70% 的低强度有氧——此强度下身体主要靠<b>脂肪供能</b>，是降甘油三酯、逆转脂肪肝最有效的区间','你 34 岁，最大心率约 186 次/分，所以你的 Zone 2 ≈ <b>心率 112–130 次/分</b>（有手表/手环就盯这个数）','<b>没有设备？用谈话测试</b>：走到微微气喘、还能说出完整句子，但已经唱不了歌——这就是 Zone 2。能轻松唱歌 = 强度不够；喘到说不出整句 = 太快了，放慢','<b>姿势</b>：抬头挺胸收小腹，手臂自然摆动，步幅比散步大一点、比竞走小','<b>场地</b>：户外 / 跑步机 / 室内原地踏步都算——速度服从心率，不看配速'],
+ breathing:'鼻子吸气、嘴巴呼气，按"四步一吸、四步一呼"的节奏；绝不憋气',
+ caution:['这是降甘油三酯和脂肪肝的关键一环——再忙也不省','晨起先喝一杯温水再出门；出现头晕、胸闷、关节锐痛立即停','PM2.5＞150、大风沙或严寒改室内']},
+wallangel:{id:'wallangel',flow:true,icon:'stretch',name:'③ 靠墙天使',en:'Wall Angel',target:'体态 · 肩胛稳定 · 改善圆肩',
+ dur:'2 分钟',
+ howto:['<b>贴墙站</b>：后脑勺、上背、臀部、脚跟四点贴墙，脚跟离墙约一拳','<b>起手 W 形</b>：双臂贴墙弯成 W（肘弯 90°），手肘和手背尽量贴墙','<b>滑到 Y 形</b>：手臂缓慢沿墙上滑伸直、举过头顶，再滑回 W 形','全程肘和手背尽量不离开墙面，慢速：上滑 2 秒、下滑 2 秒','10–12 次为一组，做 1–2 组'],
+ breathing:'上滑呼气，下滑吸气',
+ caution:['手腕贴不住墙很正常——"尽量贴"就有训练效果','肩前侧有卡压感：减小滑行幅度，不超过头顶']},
+stretch_am:{id:'stretch_am',flow:true,icon:'stretch',name:'④ 拉伸 · 晨间简版',en:'Stretch',target:'放松 · 体态 · 收尾',
+ dur:'3 分钟',
+ howto:['<b>站姿大腿前侧</b>：单手扶墙，另一手抓同侧脚踝拉向臀部、膝盖指向地面——每侧 20 秒','<b>站姿大腿后侧</b>：一脚脚跟在前、脚尖回勾，直背向前俯身——每侧 20 秒','<b>小腿</b>：双手推墙呈弓步，后腿伸直、脚跟踩实——每侧 15 秒','<b>胸部展开</b>：双手体后扣指、挺胸夹肩胛（或前臂扶门框身体前送）——20 秒','<b>颈部两侧</b>：手轻扶头侧向牵拉——每侧 15 秒'],
+ breathing:'进入拉伸时呼气，保持期间深慢呼吸',
+ caution:['拉到轻微紧绷感就停，绝不拉到疼痛','不要弹震（一弹一弹地拉）——静态保持才安全']},
+warm_pm:{id:'warm_pm',flow:true,icon:'warm',name:'① 热身 · 专项预演',en:'Specific Warm-up',target:'激活今晚主训肌群',
+ dur:'4–5 分钟',
+ howto:['<b>原地踏步或室内快走 1 分钟</b>，把体温带上来','<b>关节环绕</b>：肩、髋、腕、踝各 20 秒','<b>猫牛式 8 次 + 徒手深蹲 10 次</b>，打开髋和脊柱','<b>主动作预演</b>：把今晚第 1、2 个动作用一半重量（或空手）各做 8 次 × 1 组，认真走完整动作轨迹','达标感觉：微微出汗、心率上升、目标肌群"醒"了'],
+ breathing:'自然呼吸；预演组严格按"发力呼气、下落吸气"执行',
+ caution:['预演重量必须轻——目的是检查动作模式，不是练力量','肩有不适者，推类动作预演时先减半幅度']},
+cooldown:{id:'cooldown',flow:true,icon:'stretch',name:'② 冷身 + 拉伸全套',en:'Cool-down',target:'降心率 · 排乳酸 · 提升柔韧',
+ dur:'3–5 分钟',
+ howto:['<b>先慢走 + 轻甩手臂 1–2 分钟</b>，让心率平滑降下来（练完不要立刻坐下）','<b>婴儿式</b>：跪坐、双臂前伸趴下、额头点地——30 秒，放松整个背部','<b>仰卧抱膝</b>：仰卧、双膝抱向胸口、下背贴地——20 秒','<b>仰卧穿针</b>：仰卧屈膝，一脚踝搭另一大腿呈"4"字，双手抱大腿后侧拉向胸口——每侧 20 秒，松臀部','<b>坐姿前屈</b>：坐直、双腿前伸，直背向前俯身——30 秒，拉大腿后侧','<b>跪姿弓步拉髋</b>：前腿弓步、后膝跪地、臀部缓慢前推——每侧 20 秒，久坐者必做','<b>门框拉胸</b>：前臂贴门框、身体缓慢前转——每侧 20 秒','臀腿日：腿部动作各延长 10 秒；胸肩背日：胸部/背部动作各延长 10 秒'],
+ breathing:'每个保持动作用深慢呼吸，每口呼气让拉伸再深一点',
+ caution:['拉伸强度 5–6 分（10 分制）：有明显牵拉感、不疼','泡热水澡放在拉伸后 1 小时以外，别边热边拉']},
+walk_easy:{id:'walk_easy',flow:true,icon:'cardio',name:'① 恢复散步',en:'Easy Walk',target:'血流 · 恢复 · 消肿',
+ dur:'30 分钟',
+ howto:['轻松散步即可——能一路聊天的强度，比 Zone 2 再慢一档','腰椎、骨盆、髋部跟着步子自然摆动，把关节"泡开"','可分两段：上午一段 + 傍晚一段','回家后接做"冷身 + 拉伸全套"'],
+ breathing:'自然呼吸',
+ caution:['恢复日的目的是让身体变强，不是消耗——忍住不加量','穿缓冲好的鞋，避开不平路面']},
+foamroll:{id:'foamroll',flow:true,icon:'stretch',name:'② 泡沫轴放松',en:'Foam Rolling',target:'肌筋膜放松 · 缓解酸胀 · 改善循环',
+ dur:'5 分钟',
+ howto:['<b>通用规则</b>：慢滚（每秒 2–3 cm），滚到酸痛点就停住 20–30 秒、深呼吸等它松开再继续；每个部位 30–45 秒','<b>大腿前侧</b>：俯卧撑姿，泡沫轴垫在大腿下，用手臂带动身体前后滚动','<b>大腿外侧</b>：侧撑，轴垫在大腿外侧，从髋滚到膝上方——这里通常最酸，压力放轻','<b>小腿后侧</b>：坐姿，轴垫在小腿下，另一条腿叠在上面加压，从脚踝滚到膝下','<b>臀部</b>：坐在轴上，同侧脚踝搭到对侧膝盖上（"4"字），重心压向同侧臀，小幅滚动','<b>上背（胸椎）</b>：仰卧，轴横放在肩胛骨下角，双手抱头，缓慢做小幅度的仰卧伸展——重点放松胸椎、改善圆肩','<b>暂无泡沫轴时的替代</b>：网球 / 筋膜球靠墙顶压各酸痛点；或毛巾卷粗棒代替滚压'],
+ breathing:'全程深慢呼吸；压到酸痛点时尤其不憋气——呼气时让肌肉松一点',
+ caution:['<b>绝不滚腰椎（下腰）和关节、骨骼凸起处</b>——腰椎靠核心练稳定，不靠滚','颈部、腹股沟、膝后腘窝不要滚','急性拉伤 / 瘀青处不滚，先休息 48 小时','血压高者压力放轻，全程保持呼吸放松']}
+};
+function flowCard(f,saved,durTxt,tagTxt){
+  var done=(saved&&saved.done[f.id])||[];
+  return '<div class="ex flow"><div class="ex-head"><div class="ex-ico">'+(ICONS[f.icon]||ICONS.core)+'</div><div style="flex:1">'+
+    '<div class="ex-title">'+f.name+'<span class="ex-en">'+f.en+'</span></div>'+
+    '<div class="ex-meta">'+f.target+'</div></div></div>'+
+    '<div class="rx"><span class="rxtag p">'+(durTxt||f.dur)+'</span>'+
+    (tagTxt?'<span class="rxtag l">'+tagTxt+'</span>':'')+'</div>'+
+    '<div class="sets"><div class="set '+(done[0]?'done':'')+'" data-ex="'+f.id+'" data-i="0">完成</div></div>'+
+    '<details><summary>怎么做 · 呼吸 · 要点</summary><ol>'+
+    f.howto.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol>'+
+    '<div class="line-br">呼吸：'+f.breathing+'</div>'+
+    (f.caution||[]).map(function(c){return '<div class="line-ca">注意：'+c+'</div>'}).join('')+
+    '</details></div>';
+}
 function blockHTML(slot,t,ph,now,saved){
   var list=(t.ex||[]).filter(function(e){return e.slot===slot});
-  if(!list.length&&slot==='am'){
-    return '<div class="block"><div class="bhead"><div><div class="bt">'+SLOT_TXT.am.t+'</div>'+
-      '<div class="bs">有氧 + 唤醒 · 约 30 分钟</div></div><span class="btag am">晨 · 轻</span></div>'+
-      btHTML('am')+'<div class="bbody"><div class="muted" style="padding:8px 2px">'+
-      '① 热身 3 分钟（关节环绕 + 猫牛式）<br>② <b>Zone 2 步行 '+t.walk+' 分钟</b>（微喘能说话）<br>③ 靠墙天使 2 分钟<br>④ 拉伸 3 分钟</div></div></div>';
-  }
-  if(!list.length)return '';
+  var zmin=t.walk+(ph==='m'?2:ph==='l'?4:0);
   var body='';
   if(slot==='am'){
-    body+='<div class="muted" style="padding:8px 2px 0">① 热身 3 分钟 → ② <b>Zone 2 步行 '+t.walk+' 分钟</b> → ③ 下面动作 → ④ 拉伸 3 分钟</div>';
+    body+=flowCard(FLOW.warm_am,saved);
+    body+=flowCard(FLOW.zone2,saved,zmin+' 分钟','谈话测试：能说整句 · 唱不了歌');
+    if(kDay(t)!=='thu')body+=flowCard(FLOW.wallangel,saved);   /* 周四晨间=有氧主力，时间留给步行 */
+    if(list.length)body+='<div class="flowgap">── 当日晨间动作 ──</div>';
   }else{
-    body+='<div class="muted" style="padding:8px 2px 0">① 热身 4–5 分钟（含主动作半负荷预演 8 次）→ ② 下面动作 → ③ 冷身 3 分钟</div>';
+    body+=flowCard(FLOW.warm_pm,saved);
+    if(t.circuit)body+=exCard(slot,ph,now,t,saved);
+    if(list.length)body+='<div class="flowgap">── 当日主训动作 ──</div>';
   }
   list.forEach(function(ex){
     var sets=setsFor(ex,ph,now),done=(saved.done[ex.id]||[]),pills='';
@@ -766,7 +820,7 @@ function blockHTML(slot,t,ph,now,saved){
     body+='<div class="ex"><div class="ex-head"><div class="ex-ico">'+(ICONS[ex.icon]||ICONS.core)+'</div><div style="flex:1">'+
       '<div class="ex-title">'+ex.name+'<span class="ex-en">'+ex.en+'</span></div>'+
       '<div class="ex-meta">'+ex.target+'</div></div></div>'+
-      '<div class="rx"><span class="rxtag p">'+(t.circuit?ex.roundRx:ex.presc[ph])+'</span>'+
+      '<div class="rx"><span class="rxtag p">'+(t.circuit?ex.roundRx:(isDeload(now)?ex.presc[ph].replace(/^\d+ 组/,sets+' 组'):ex.presc[ph]))+'</span>'+
       '<span class="rxtag l">'+ex.load[ph]+'</span>'+
       (isDeload(now)?'<span class="rxtag w">减量周 · 做 '+sets+' 组</span>':'')+'</div>'+
       (ls?'<div class="lastdone">上次 '+ls.date+'：完成 '+ls.done+'/'+ls.total+' 组</div>':'')+
@@ -777,11 +831,14 @@ function blockHTML(slot,t,ph,now,saved){
       (ex.caution||[]).map(function(c){return '<div class="line-ca">注意：'+c+'</div>'}).join('')+
       '</details></div>';
   });
+  if(slot==='am')body+=flowCard(FLOW.stretch_am,saved);
+  else body+=flowCard(FLOW.cooldown,saved);
   return '<div class="block"><div class="bhead"><div><div class="bt">'+SLOT_TXT[slot].t+'</div>'+
     '<div class="bs">'+(slot==='am'?'有氧 + 低负荷 · 不影响上班':'主抗阻刺激 · 可上强度')+' · 约 30 分钟</div></div>'+
     '<span class="btag '+slot+'">'+SLOT_TXT[slot].tag+'</span></div>'+btHTML(slot)+
     '<div class="bbody">'+body+'</div></div>';
 }
+function kDay(t){for(var k in DATA){if(DATA[k]===t)return k}return '';}
 function btHTML(slot){
   return '<div class="btimer"><span class="tm" id="btm_'+slot+'">0:00</span>'+
     '<div class="bar"><i id="btb_'+slot+'" style="width:0%"></i></div>'+
@@ -798,13 +855,19 @@ function renderToday(){
     +(isDeload(now)?'<div class="banner" style="border-color:var(--warn);color:var(--warn);background:rgba(251,191,36,.1)">🔧 <b>本周是减量周</b>（第 '+(weekIdx(now)+1)+' 周）：组数已自动减半，重量可降 30%，RPE ≤7。减量是为了撑满 52 周。</div>':'');
   if(!k){
     var isSat=(now.getDay()===6);
-    document.getElementById('blocks').innerHTML='<div class="card">'+
-      (isSat?'<div class="banner">本周有氧主力日 · <b>Zone 2 轻松步行 60 分钟</b>。今晚是每周唯一放纵餐。</div>'
-            :'<div class="banner">恢复日 · 轻松散步 30 分钟 + 冷身拉伸全套 + 泡沫轴放松。</div>')+'</div>';
-    updateRing(saved);return;
+    var wkBody=flowCard(isSat?FLOW.zone2:FLOW.walk_easy,saved,isSat?'60 分钟（分两段也可）':'30 分钟',isSat?'本周有氧主力日':'比 Zone 2 再慢一档')+
+      flowCard(FLOW.cooldown,saved,'5 分钟')+
+      (isSat?'':flowCard(FLOW.foamroll,saved));
+    document.getElementById('blocks').innerHTML=
+      '<div class="banner">'+(isSat?'今晚是每周唯一<b>放纵餐</b>——其余 6 天按饮食方案执行。':'主动恢复日：让身体吸收这一周的训练，恢复才是变强的时刻。')+'</div>'+
+      '<div class="block"><div class="bhead"><div><div class="bt">'+(isSat?'有氧主力日 · 任意时段':'主动恢复日 · 任意时段')+'</div>'+
+      '<div class="bs">'+(isSat?'Zone 2 步行 + 拉伸':'恢复散步 + 拉伸')+'</div></div>'+
+      '<span class="btag am">'+(isSat?'有氧':'恢复')+'</span></div>'+
+      '<div class="bbody">'+wkBody+'</div></div>';
+  }else{
+    var t=DATA[k];
+    document.getElementById('blocks').innerHTML=blockHTML('am',t,ph,now,saved)+blockHTML('pm',t,ph,now,saved);
   }
-  var t=DATA[k];
-  document.getElementById('blocks').innerHTML=blockHTML('am',t,ph,now,saved)+blockHTML('pm',t,ph,now,saved);
   btRenderAll();
   document.querySelectorAll('.set').forEach(function(el){
     el.onclick=function(){
@@ -813,7 +876,7 @@ function renderToday(){
         var rest=0,k2=dayKey(new Date());
         if(k2){
           if(el.dataset.ex==='__round__')rest=DATA[k2].circuitRest[ph];
-          else{var ex=DATA[k2].ex.find(function(e){return e.id===el.dataset.ex});rest=ex?(ex.rest[ph]||60):60;}
+          else{var ex=DATA[k2].ex.find(function(e){return e.id===el.dataset.ex});rest=ex?(ex.rest[ph]||60):0;}
         }
         if(rest>0)startRest(rest);
       }
@@ -832,7 +895,9 @@ function updateRing(state){
   var now=new Date(),ph=phaseOf(now),k=dayKey(now),total=0,done=0;
   if(k){var t=DATA[k];
     if(t.circuit)total=roundsFor(t,ph,now);
-    else t.ex.forEach(function(e){total+=setsFor(e,ph,now)});}
+    else t.ex.forEach(function(e){total+=setsFor(e,ph,now)});
+    total+=(k==='thu'?5:6); /* 流程打卡项：晨热身/步行/拉伸 + 晚热身/冷身（周四无靠墙天使）*/
+  }else{total=(now.getDay()===0)?3:2;}  /* 周六：步行+拉伸（2）；周日：散步+拉伸+泡沫轴（3） */
   if(state&&state.done)Object.values(state.done).forEach(function(a){(a||[]).forEach(function(v){if(v)done++})});
   var r=34,c=2*Math.PI*r,pct=total?done/total:0;
   var acc=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#34d399';
@@ -841,7 +906,7 @@ function updateRing(state){
   document.getElementById('ring').innerHTML='<circle cx="43" cy="43" r="'+r+'" fill="none" stroke="'+tr+'" stroke-width="9"></circle>'+
     '<circle cx="43" cy="43" r="'+r+'" fill="none" stroke="'+acc+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+(c*(1-pct))+'" transform="rotate(-90 43 43)"></circle>'+
     '<text x="43" y="48" text-anchor="middle" font-size="15" font-weight="800" fill="'+ik+'">'+Math.round(pct*100)+'%</text>';
-  document.getElementById('ringTxt').textContent=done+' / '+total+' 组';
+  document.getElementById('ringTxt').textContent=done+' / '+total+' 项';
   document.getElementById('ringSub').textContent=PH_FULL[ph];
   document.getElementById('heroChips').innerHTML=
     '<span class="chip">本周 <b>'+weekDone()+'/5</b> 天</span>'+
@@ -882,15 +947,26 @@ function renderPlan(){
     var am=(d.ex||[]).filter(function(e){return e.slot==='am'}).map(function(e){return e.name});
     var pm=(d.ex||[]).filter(function(e){return e.slot==='pm'}).map(function(e){return e.name});
     html+='<div class="daycard"><div class="dh"><b>'+WD[i+1]+' · '+d.theme+'</b><span>'+DAYSHORT[k]+'</span></div>'+
-      '<div class="dl"><i>早（有氧'+d.walk+'分钟）：</i>'+(am.length?am.join(' · '):'仅步行 + 靠墙天使')+'</div>'+
-      '<div class="dl"><i>晚（主训）：</i>'+(d.circuit?'循环 '+d.rounds.s+' 轮：'+pm.join(' · '):pm.join(' · '))+'</div></div>';
+      '<div class="dl"><i>晨（热身3′ → Zone2步行'+d.walk+'′ → 靠墙天使2′ → 动作 → 拉伸3′）：</i>'+(am.length?am.join(' · '):'—')+'</div>'+
+      '<div class="dl"><i>晚（热身4–5′ → 主训 → 冷身拉伸3–5′）：</i>'+(d.circuit?'循环 '+d.rounds.s+' 轮：'+pm.join(' · '):pm.join(' · '))+'</div></div>';
   });
   html+='<div class="daycard"><div class="dh"><b>周六 · 有氧主力</b><span>60 分钟</span></div>'+
     '<div class="dl">Zone 2 轻松步行 60 分钟（分两段也可）· 晚上是每周唯一放纵餐</div></div>'+
     '<div class="daycard"><div class="dh"><b>周日 · 恢复</b><span>30 分钟</span></div>'+
     '<div class="dl">散步 30 分钟 + 冷身拉伸全套 + 泡沫轴</div></div>';
   document.getElementById('planSplit').innerHTML=html;
-  var lib='';
+  var lib='<h2 class="sec" style="margin-top:20px">通用流程 · 热身 · 拉伸 · 恢复</h2>';
+  [FLOW.warm_am,FLOW.zone2,FLOW.wallangel,FLOW.stretch_am,FLOW.warm_pm,FLOW.cooldown,FLOW.walk_easy,FLOW.foamroll].forEach(function(f){
+    lib+='<div class="ex flow"><div class="ex-head"><div class="ex-ico">'+(ICONS[f.icon]||ICONS.core)+'</div><div style="flex:1">'+
+      '<div class="ex-title">'+f.name+'<span class="ex-en">'+f.en+'</span></div>'+
+      '<div class="ex-meta">'+f.target+'</div></div></div>'+
+      '<div class="rx"><span class="rxtag p">'+f.dur+'</span></div>'+
+      '<details><summary>怎么做 · 呼吸 · 要点</summary><ol>'+
+      f.howto.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol>'+
+      '<div class="line-br">呼吸：'+f.breathing+'</div>'+
+      (f.caution||[]).map(function(c){return '<div class="line-ca">注意：'+c+'</div>'}).join('')+
+      '</details></div>';
+  });
   ORDER.forEach(function(k,i){
     var d=DATA[k];
     lib+='<h2 class="sec" style="margin-top:20px">'+WD[i+1]+' · '+d.theme+'</h2>';
@@ -1013,14 +1089,18 @@ function clearData(){if(!confirm('确定清空全部本地记录？不可恢复�
 function printWeek(){
   var ph=phaseOf(new Date()),now=new Date();
   var html='<div class="ph">抗阻训练周打卡表 · '+PH_FULL[ph]+'</div>'+
-  '<div class="ps">晨间 6:00–6:30（有氧+低负荷）· 晚间 20:00–20:30（主抗阻）· 呼吸：发力呼气、绝不憋气</div><table>';
+  '<div class="ps">完整流程：热身 → 主训 → 冷身拉伸（分步做法见 App 卡片）· 晨间 6:00–6:30（有氧+低负荷）· 晚间 20:00–20:30（主抗阻）· 呼吸：发力呼气、绝不憋气</div><table>';
   ORDER.forEach(function(k,i){
     var d=DATA[k];
     html+='<tr><th style="width:66px">'+WD[i+1]+'<br>'+d.theme+'</th><td>';
     ['am','pm'].forEach(function(slot){
       var list=(d.ex||[]).filter(function(e){return e.slot===slot});
-      html+='<div style="margin:3px 0"><b>'+(slot==='am'?'晨间（步行'+d.walk+'分钟）':'晚间')+'：</b>'+
-        (list.length?list.map(function(e){return e.name}).join(' · '):'仅步行 + 靠墙天使')+'</div>';
+      var flow=(slot==='am')
+        ?'热身<span class="pbox"></span> Zone2步行'+d.walk+'分<span class="pbox"></span>'+(k!=='thu'?' 靠墙天使<span class="pbox"></span>':'')+' 拉伸<span class="pbox"></span>'
+        :'热身(含预演)<span class="pbox"></span> 冷身拉伸<span class="pbox"></span>';
+      html+='<div style="margin:3px 0"><b>'+(slot==='am'?'晨间':'晚间')+'流程：</b>'+flow+'</div>'+
+        '<div style="margin:3px 0"><b>'+(slot==='am'?'晨间动作：':'主训动作：')+'</b>'+
+        (list.length?list.map(function(e){return e.name}).join(' · '):'—')+'</div>';
     });
     if(d.circuit){
       html+='<div>轮次：<span class="pbox"></span><span class="pbox"></span><span class="pbox"></span><span class="pbox"></span></div>';
@@ -1035,7 +1115,7 @@ function printWeek(){
     html+='</td></tr>';
   });
   html+='<tr><th>周六<br>有氧</th><td>Zone 2 轻松步行 <b>60 分钟</b><span class="pbox"></span>　晚上是每周唯一放纵餐</td></tr>'+
-    '<tr><th>周日<br>恢复</th><td>散步 30 分钟 + 冷身拉伸全套 + 泡沫轴<span class="pbox"></span></td></tr>';
+    '<tr><th>周日<br>恢复</th><td>恢复散步 30 分<span class="pbox"></span> 冷身拉伸<span class="pbox"></span> 泡沫轴放松 5 分<span class="pbox"></span></td></tr>';
   html+='</table><div class="ps" style="margin-top:8px">安全红线：胸闷/头晕/关节锐痛立即停止；当日血压 ≥160/100 只散步不做抗阻。</div>';
   document.getElementById('print-area').innerHTML=html;
   window.print();}

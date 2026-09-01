@@ -1,4 +1,4 @@
-const CACHE = 'rt-pwa-v3';
+const CACHE = 'rt-pwa-v6';
 const SHELL = [
   './',
   './index.html',

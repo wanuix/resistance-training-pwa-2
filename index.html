@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="抗阻打卡">
-<title>抗阻训练打卡 · 晨晚双练</title>
+<title>抗阻训练打卡 · 每组明细</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>document.documentElement.dataset.theme=localStorage.getItem('rt_theme')||'dark';</script>
@@ -34,7 +34,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
   background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65;
   padding-bottom:calc(76px + env(safe-area-inset-bottom));transition:background .25s,color .25s}
 #wrap{max-width:560px;margin:0 auto;padding:0 14px}
-/* iOS 安全区：状态栏/刘海不再遮挡顶部 */
 header{padding:calc(14px + env(safe-area-inset-top)) 2px 10px}
 .hd-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .hd-row h1{margin:0;font-size:21px;font-weight:700;letter-spacing:.3px}
@@ -64,24 +63,75 @@ th{background:var(--card2);color:var(--sub);font-weight:600;font-size:12px}
 td b{color:var(--ink)}
 ul.tight,ol.tight{margin:6px 0;padding-left:18px;font-size:13px}
 ul.tight li,ol.tight li{margin:4px 0}
-/* 训练块 */
 .block{border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden;background:var(--card)}
 .bhead{padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;
   border-bottom:1px solid var(--line);background:var(--card2)}
 .bhead .bt{font-size:14px;font-weight:700}
 .bhead .bs{font-size:11.5px;color:var(--sub);margin-top:1px}
 .btag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
-.btag.am{background:var(--acc-soft);color:var(--acc)}
-.btag.pm{background:rgba(56,189,248,.13);color:var(--info)}
-html[data-theme=light] .btag.pm{background:#e0f2fe}
-.btimer{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line)}
-.btimer .tm{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;min-width:76px}
-.btimer .bar{flex:1;height:5px;background:var(--chip);border-radius:4px;overflow:hidden}
-.btimer .bar i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .4s}
-.bbtn{border:1px solid var(--line2);background:transparent;color:var(--sub);border-radius:9px;
-  font-size:12px;padding:6px 11px;cursor:pointer;white-space:nowrap}
-.bbtn.on{border-color:var(--acc);color:var(--acc)}
+.btag.gym{background:var(--acc-soft);color:var(--acc)}
+.btag.home{background:rgba(56,189,248,.13);color:var(--info)}
+html[data-theme=light] .btag.home{background:#e0f2fe}
 .bbody{padding:6px 12px 12px}
+/* ══ 分段层级：一级标题（热身/正式/拉伸）+ 二级动作 ══ */
+.seg-hd{display:flex;align-items:center;gap:10px;padding:14px 2px 8px;cursor:pointer;user-select:none}
+.seg-hd:first-child{padding-top:4px}
+.seg-no{flex:none;width:26px;height:26px;border-radius:8px;background:var(--chip);color:var(--sub);
+  display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;
+  font-variant-numeric:tabular-nums;letter-spacing:.4px}
+.seg-hd.on .seg-no{background:var(--acc);color:var(--acc-ink)}
+.seg-tx{flex:1;min-width:0}
+.seg-t{font-size:15.5px;font-weight:800;letter-spacing:.2px;display:flex;align-items:center;gap:7px}
+.seg-s{font-size:11.5px;color:var(--sub);margin-top:1px}
+.seg-p{flex:none;font-size:12px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums;
+  background:var(--chip);border-radius:999px;padding:3px 10px}
+.seg-p.full{background:var(--acc-soft);color:var(--acc)}
+.seg-chev{flex:none;color:var(--faint);font-size:12px;transition:transform .22s}
+.seg.open .seg-chev{transform:rotate(180deg)}
+.seg-bd{padding:2px 0 4px}
+.seg:not(.open)>.seg-bd{display:none}
+.seg{border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}
+.seg:last-child{border-bottom:none;margin-bottom:0}
+.seg-prog{height:3px;background:var(--chip);border-radius:3px;overflow:hidden;margin:0 2px 10px}
+.seg-prog i{display:block;height:100%;background:var(--acc);border-radius:3px;transition:width .35s}
+/* ══ 一周骨架：7 格视觉条 ══ */
+.wkb{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0 4px}
+.wkb .c{border:1px solid var(--line);border-radius:10px;padding:8px 2px 7px;text-align:center;background:var(--card2)}
+.wkb .c .d{font-size:11px;font-weight:700;color:var(--sub)}
+.wkb .c .t{font-size:15px;margin:3px 0 2px;line-height:1}
+.wkb .c .u{font-size:9.5px;color:var(--faint);letter-spacing:.2px}
+.wkb .c.gym{border-color:var(--acc-line);background:var(--acc-soft)}
+.wkb .c.gym .d,.wkb .c.gym .u{color:var(--acc)}
+.wkb .c.rst{border-color:rgba(251,191,36,.34);background:rgba(251,191,36,.1)}
+.wkb .c.rst .d,.wkb .c.rst .u{color:var(--warn)}
+.wkb .c.off{opacity:.55}
+.wkb .c.td{outline:2px solid var(--acc);outline-offset:1px}
+/* ══ 计划页日历 ══ */
+.pcal-hd{display:flex;align-items:center;justify-content:space-between;margin:6px 0 10px}
+.pcal-ti{font-size:14px;font-weight:800;letter-spacing:.3px}
+.pcal-nav{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card2);
+  color:var(--sub);font-size:17px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pcal-nav:active{background:var(--chip)}
+.cal .d{position:relative;cursor:pointer;transition:background .15s,opacity .15s}
+.cal .d .n{font-variant-numeric:tabular-nums}
+.cal .d .dot{position:absolute;top:2px;right:4px;font-size:8px;line-height:1;color:var(--acc)}
+.cal .d.rs .dot{color:var(--warn)}
+.cal .d.tr{background:var(--acc-soft);color:var(--ink)}
+.cal .d.rs{background:rgba(251,191,36,.1)}
+.cal .d.past{opacity:.42}
+.cal .d.sel{outline:2px solid var(--acc);outline-offset:1px;font-weight:800}
+.cal .d.td{outline:2px solid var(--info)}
+.cal .d.td.sel{outline-color:var(--acc)}
+.lg-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin:0 3px 0 8px;vertical-align:middle}
+.lg-dot.tr{background:var(--acc-soft);border:1px solid var(--acc-line)}
+.lg-dot.rs{background:rgba(251,191,36,.2);border:1px solid rgba(251,191,36,.4)}
+.pday-hd{margin:2px 0 6px}
+.pday-hd b{font-size:15px}
+.pday-sec{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;
+  margin:14px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.pday-sec .no{width:22px;height:22px;border-radius:7px;background:var(--chip);color:var(--sub);
+  font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.pday-sec .ct{margin-left:auto;font-size:11px;font-weight:600;color:var(--sub)}
 .ex{border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin:9px 0;background:var(--card2)}
 .ex-head{display:flex;gap:10px;align-items:flex-start}
 .ex-ico{width:38px;height:38px;border-radius:11px;background:var(--acc-soft);color:var(--acc);
@@ -101,8 +151,12 @@ html[data-theme=light] .btag.pm{background:#e0f2fe}
   border:1.5px dashed var(--pill-idle);color:var(--sub);font-size:12px;font-weight:600;
   cursor:pointer;user-select:none;transition:all .18s;background:transparent}
 .set.done{background:var(--acc);border:1.5px solid var(--acc);color:var(--acc-ink)}
-.ex.flow{border-style:dashed}
-.flowgap{margin:12px 0 0;font-size:11px;color:var(--faint);text-align:center;letter-spacing:3px;font-weight:600}
+.set.flow{flex:none;min-width:104px;border-style:solid;border-color:var(--acc-line);color:var(--acc);font-weight:700}
+.set.flow.done{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+/* 动画说明图例 */
+.hint{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:6px;font-size:10.5px;color:var(--faint)}
+.hint span{display:inline-flex;align-items:center;gap:4px}
+.dk{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);flex:none}
 details{margin-top:8px;border-top:1px dashed var(--line);padding-top:7px}
 summary{cursor:pointer;color:var(--info);font-size:12.5px;font-weight:600;list-style:none;display:flex;align-items:center;gap:5px}
 summary::-webkit-details-marker{display:none}
@@ -114,7 +168,7 @@ details ol{margin:8px 0 4px;padding-left:19px;font-size:13px}
 .line-ca{font-size:12.5px;color:var(--warn);margin-top:4px}
 .inrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0}
 .inrow label{font-size:12px;color:var(--sub)}
-.inrow input{width:100%;padding:9px;border:1px solid var(--line2);border-radius:10px;
+.inrow input,.inrow select{width:100%;padding:9px;border:1px solid var(--line2);border-radius:10px;
   background:var(--card2);color:var(--ink);font-size:14px;margin-top:4px;font-variant-numeric:tabular-nums}
 .inrow input:focus{outline:none;border-color:var(--acc)}
 .fullw{grid-column:1/-1}
@@ -123,7 +177,19 @@ details ol{margin:8px 0 4px;padding-left:19px;font-size:13px}
 .btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
 .btn.sm{padding:9px;font-size:13px;width:auto}
 .okmsg{text-align:center;color:var(--acc);font-size:13px;font-weight:600;min-height:20px;margin-top:8px}
-/* 目标进度 / 月历 */
+.setst{margin:10px 0 4px;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:12.2px}
+.str{display:grid;grid-template-columns:50px 1fr 60px 66px 50px;align-items:center}
+.str>div{padding:6px 8px;border-bottom:1px solid var(--line)}
+.str:last-child>div{border-bottom:none}
+.str.hd{background:var(--card2);font-size:10.5px;color:var(--sub)}
+.str.ramp{background:rgba(56,189,248,.07)}
+.str.ramp .g{color:var(--info);font-weight:700;font-size:10.8px}
+.str .g{font-weight:600;color:var(--sub)}
+.str .w{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.str .r{color:var(--ink);font-variant-numeric:tabular-nums}
+.str .re,.str .rs{color:var(--sub);font-variant-numeric:tabular-nums}
+.str .rs{font-size:11px}
+.str.lastrow .w{color:var(--acc)}
 .goal{margin:9px 0}
 .goal .top{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px}
 .goal .track{height:9px;background:var(--chip);border-radius:6px;overflow:hidden}
@@ -138,23 +204,38 @@ details ol{margin:8px 0 4px;padding-left:19px;font-size:13px}
 .cal .d.td{outline:2px solid var(--acc)}
 html[data-theme=light] .cal .d.l1{background:#a7f3d0}
 html[data-theme=light] .cal .d.l2{background:#6ee7b7}
-/* 分段导航 */
 .seg{display:flex;gap:6px;background:var(--card2);border:1px solid var(--line);
   border-radius:12px;padding:4px;margin:12px 0}
 .seg button{flex:1;border:none;background:transparent;color:var(--sub);font-size:13px;font-weight:600;
   padding:8px;border-radius:9px;cursor:pointer}
 .seg button.on{background:var(--acc);color:var(--acc-ink)}
-.daycard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
-.daycard .dh{display:flex;justify-content:space-between;align-items:baseline}
-.daycard .dh b{font-size:14px}
-.daycard .dh span{font-size:11.5px;color:var(--acc);font-weight:700}
-.daycard .dl{font-size:12px;color:var(--sub);margin-top:5px}
-.daycard .dl i{font-style:normal;color:var(--faint)}
+.daycard{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--card);overflow:hidden}
+.dayh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 13px;cursor:pointer;user-select:none}
+.dayh .dc{flex:1;min-width:0}
+.dayh b{font-size:14px}
+.dayh .dsum{font-size:11.3px;color:var(--sub);margin-top:2px}
+.dayh .chev{flex:none;color:var(--faint);transition:transform .22s;font-size:12px}
+.day.open .chev{transform:rotate(180deg)}
+.dayb{display:none;padding:0 10px 10px;border-top:1px dashed var(--line)}
+.day.open .dayb{display:block}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.kpi{background:var(--card2);border-radius:12px;padding:9px 6px;text-align:center}
+.kpi b{display:block;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi span{font-size:10.5px;color:var(--sub)}
+.bcard{border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
+.bcard .bn{font-size:12.5px;color:var(--sub)}
+.bcard .bv{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.bcard .bv small{font-size:10px;color:var(--faint);font-weight:400;margin-left:2px}
+.bcard .tag{font-size:10.3px;font-weight:600;padding:2px 7px;border-radius:5px}
+.bcard .tag.ok{background:var(--acc-soft);color:var(--acc)}
+.bcard .tag.amb{background:rgba(251,191,36,.14);color:var(--warn)}
+.bcard .tag.gy{background:var(--chip);color:var(--sub)}
+footer{text-align:center;color:var(--faint);font-size:11px;padding:18px 0 8px}
 nav#tabbar{position:fixed;bottom:0;left:0;right:0;z-index:50;display:flex;justify-content:space-around;
   background:var(--card);border-top:1px solid var(--line);
   padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
 nav#tabbar button{background:none;border:none;color:var(--faint);font-size:10.5px;font-weight:600;
-  display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:2px 12px;border-radius:10px}
+  display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:2px 10px;border-radius:10px}
 nav#tabbar button svg{width:21px;height:21px}
 nav#tabbar button.on{color:var(--acc)}
 section{display:none}
@@ -170,11 +251,10 @@ section.on{display:block;animation:fade .22s}
 #restbar .bar i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .25s linear}
 #restbar .rbx{background:none;border:none;color:var(--faint);font-size:17px;cursor:pointer;padding:4px}
 #restbar .rplus{background:var(--acc-soft);border:none;color:var(--acc);border-radius:8px;font-size:11px;padding:5px 8px;cursor:pointer;font-weight:700}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.kpi{background:var(--card2);border-radius:12px;padding:9px 6px;text-align:center}
-.kpi b{display:block;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
-.kpi span{font-size:10.5px;color:var(--sub)}
-footer{text-align:center;color:var(--faint);font-size:11px;padding:18px 0 8px}
+.ab{background:var(--card2);border-radius:12px;margin:10px 0 2px;padding:20px 6px 4px;position:relative}
+.fw{max-width:320px;margin:0 auto}
+.ab svg{display:block;width:100%;height:auto}
+.ab .lb{position:absolute;top:6px;left:9px;font-size:10px;color:var(--faint)}
 #print-area{display:none}
 @media print{
   body{background:#fff;color:#000;padding:0}
@@ -200,7 +280,6 @@ footer{text-align:center;color:var(--faint);font-size:11px;padding:18px 0 8px}
   </div>
 </header>
 
-<!-- ===== 今日 ===== -->
 <section id="s-today" class="on">
   <div id="preBanner"></div>
   <div class="card hero">
@@ -220,7 +299,7 @@ footer{text-align:center;color:var(--faint);font-size:11px;padding:18px 0 8px}
         <li>双手举起贴墙，呈"W"→"Y"：手肘与手背全程贴墙，缓慢上下滑动</li>
         <li>10–12 次为 1 组，做 2 组；鼻子吸气、嘴巴呼气</li>
       </ol>
-      <div class="line-br">作用：打开胸椎、回收肩胛，改善圆肩驼背——让胸部看起来更挺、更平整。办公间隙做即可。</div>
+      <div class="line-br">作用：打开胸椎、回收肩胛，改善圆肩驼背——体态恢复的关键小动作。办公间隙做即可。</div>
       <div class="line-ca">注意：手背或手肘一旦离墙就停止上滑，不要硬撑；肩部刺痛立即停止。</div>
     </details>
   </div>
@@ -234,150 +313,99 @@ footer{text-align:center;color:var(--faint);font-size:11px;padding:18px 0 8px}
       <label>血压（收缩压）<input id="mSys" type="number" inputmode="numeric" placeholder="如 128"></label>
       <label>舒张压<input id="mDia" type="number" inputmode="numeric" placeholder="如 95"></label>
       <label>饮水（杯 · 250ml/杯）<input id="mWater" type="number" inputmode="numeric"></label>
-      <label class="fullw">备注（疲劳/不适/其他）<input id="mNote" type="text"></label>
+      <label class="fullw">备注（疲劳/不适/最重组）<input id="mNote" type="text"></label>
     </div>
-    <div class="infobox">📏 <b>腰围是腹部减脂最灵敏的指标</b>——体重会被增肌掩盖，腰围不会。目标：&lt;90cm → 进阶 &lt;85cm。建议每周固定时间（如周一晨起）量一次。</div>
+    <div class="infobox"><b>腰围是内脏脂肪最灵敏的指标</b>——体重会被增肌掩盖，腰围不会。每周固定时间量一次，保存后同步到参数与目标进度。</div>
     <button class="btn" id="saveBtn">保存今日打卡</button>
     <div class="okmsg" id="saveMsg"></div>
   </div>
 </section>
 
-<!-- ===== 计划 ===== -->
 <section id="s-plan">
-  <h2 class="sec">你的目标 · 预期节奏（先读这个）</h2>
+  <div id="phaseBanner"></div>
   <div class="card">
+    <h2 class="sec">阶段要点 · <span id="phName"></span></h2>
+    <ul class="tight" id="phasePts"></ul>
+  </div>
+  <div class="card">
+    <h2 class="sec">一周骨架</h2>
+    <div class="infobox"><b>周末健身房 × 周中居家 = 每周 2 次全身</b>。周六下肢主导、周日上肢主导，间隔 20h+；周二/周四主动恢复（快走是降舒张压与内脏脂肪的药）；周五完全休息。</div>
+    <div id="weekSplit"></div>
+  </div>
+  <div class="card">
+    <h2 class="sec">加重标准（RPE）</h2>
     <ul class="tight">
-      <li><b>身体现状</b>：173cm / 75kg（BMI≈25.1）· 体脂 25.7% · 脂肪集中在上肢、胸腹——"内脏脂肪型"体质。</li>
-      <li><b>时间方案</b>：每天两段 <b>30 分钟</b>（早 6:00–6:30 / 晚 20:00–20:30）。<b>晨间轻、晚间重</b>——清晨是血压晨峰窗口，早上只做有氧与低负荷动作。</li>
-      <li><b>科学事实：脂肪不能局部减</b>。没有"只瘦肚子"的动作；胸腹脂肪靠整体热量缺口消除，胸/腹训练让线条提前显现。好消息：内脏脂肪反应最快，<b>腰围通常最先缩</b>。</li>
-      <li><b>预期节奏</b>：0–3 月腰围明显下降 → 3–6 月上腹线条初现 → 12 月体脂≈16–18%、腹肌基本可见 → 完全清晰的六块大概率要进第二年。</li>
+      <li><b>RPE 目标 7–8</b>：动作不变形、还能再做 2–3 次。<b>绝不力竭</b>（护血压、护关节）。</li>
+      <li><b>加重</b>：连续 2 次标准完成全部组×次且最后一组 RPE ≤7 → <b>参数页把该动作 +1 档</b>（全表自动重算）。</li>
+      <li><b>减重</b>：RPE ≥9、动作变形、次日关节痛 → 退回上一重量。</li>
+      <li><b>减量周</b>：每 6 周自动触发，组数减半、重量 70%，RPE ≤7（组表自动应用）。</li>
+      <li><b>呼吸铁律</b>：发力呼气、下落吸气，<b>绝不憋气</b>（舒张压 97）。</li>
     </ul>
   </div>
-  <div class="seg">
-    <button id="segStruct" class="on" onclick="planSeg('struct')">训练结构</button>
-    <button id="segLib" onclick="planSeg('lib')">动作库</button>
-  </div>
-
-  <div id="planStruct">
-    <h2 class="sec">每周分化（晨 / 晚 双块）</h2>
-    <div id="planSplit"></div>
-
-    <h2 class="sec">有氧安排（每周 ≥150 分钟）</h2>
-    <div class="card">
-      <table>
-        <tr><th>时间</th><th>内容</th><th>分钟</th></tr>
-        <tr><td>周一</td><td>晨间 Zone 2 步行</td><td>10</td></tr>
-        <tr><td>周二</td><td>晨间 Zone 2 步行</td><td>12</td></tr>
-        <tr><td>周三</td><td>晨间 Zone 2 步行</td><td>12</td></tr>
-        <tr><td>周四</td><td>晨间 Zone 2 步行（主力之一）</td><td>24</td></tr>
-        <tr><td>周五</td><td>晨间 Zone 2 步行</td><td>12</td></tr>
-        <tr><td>周六</td><td>Zone 2 轻松步行（本周主力）</td><td>60</td></tr>
-        <tr><td>周日</td><td>恢复性散步</td><td>30</td></tr>
-        <tr><td><b>合计</b></td><td><b>已达指南最低线</b></td><td><b>约 160</b></td></tr>
-      </table>
-      <div class="infobox">有氧能在体重不变时<b>独立降低肝脏脂肪与甘油三酯</b>，与抗阻是叠加关系。晚饭后若还能抽出 10–15 分钟散步，合计可达 180–200 分钟，减脂更快。</div>
-    </div>
-
-    <h2 class="sec">一年分期 · 各阶段器械重量标准</h2>
-    <div class="card">
-      <table>
-        <tr><th style="width:34%">阶段</th><th>器械重量（按 RPE 标准调整）</th></tr>
-        <tr><td><b>短期·适应期</b><br><span class="tiny">第1–12周</span></td>
-          <td>壶铃 6–8kg（摆荡）；哑铃 上肢3–5kg / 下肢5–8kg；弹力带·轻；瑜伽垫</td></tr>
-        <tr><td><b>中期·进阶期</b><br><span class="tiny">第13–34周</span></td>
-          <td>壶铃 10–12kg；哑铃 上肢5–8kg / 下肢8–12kg；弹力带·中</td></tr>
-        <tr><td><b>长期·强化期</b><br><span class="tiny">第35–52周</span></td>
-          <td>壶铃 12–16kg；哑铃 上肢6–8kg / 下肢12–16kg；弹力带·中重</td></tr>
-      </table>
-      <div class="infobox">🛒 起步购置：可调哑铃（或 3kg+5kg 各一对）+ 弹力带套装 + 瑜伽垫，约 150–300 元；壶铃可先用哑铃双手握一个代替。适应期 26 个动作里 <b>14 个徒手</b>，只有周三是全天需器械。</div>
-    </div>
-
-    <h2 class="sec">加重标准（RPE）</h2>
-    <div class="card">
-      <ul class="tight">
-        <li><b>RPE 1–10 分</b>：目标 <b>7–8</b>——动作不变形、还能再做 2–3 次的程度。</li>
-        <li><b>加重信号</b>：连续 2 次训练标准完成全部组×次，且最后一组 RPE ≤ 7 → 下次<b>上肢 +1–2kg，下肢 +2.5kg</b>。</li>
-        <li><b>减重信号</b>：RPE ≥ 9、动作变形、第二天关节疼痛 → 退回上一重量。</li>
-        <li><b>铁律：绝不做到力竭</b>（护血压、护关节）。</li>
-        <li><b>减量周</b>：每 6 周自动触发一次，组数减半、重量可降 30%，RPE ≤ 7。为的是撑满 52 周。</li>
-      </ul>
-    </div>
-
+  <div class="card">
     <h2 class="sec">安全红线与复查</h2>
-    <div class="card">
-      <ul class="tight">
-        <li><b>立即停止训练</b>：胸闷/胸痛、头晕、心悸、关节锐痛。</li>
-        <li><b>血压闸门</b>：当日家庭血压 <b>≥160/100 → 只散步、不做抗阻</b>；<b>避免清晨高强度训练</b>（血压晨峰、心血管事件风险高）。</li>
-        <li><b>规范测血压</b>：静坐 5 分钟、背部有支撑、上臂与心脏同高、袖带合适、连测 2 次取平均；家庭血压目标 &lt;135/85。</li>
-        <li><b>睡眠</b>：每晚 7 小时以上。睡眠不足会升高血压、推高饥饿素、拖慢恢复与减脂。</li>
-        <li><b>复查节点</b>：第 3 / 6 / 12 个月复查血脂、尿酸、肝功能+肝脏B超、血压。</li>
-        <li><b>呼吸铁律</b>：发力呼气（撅嘴慢呼）、下落吸气，任何动作绝不憋气。</li>
-      </ul>
-      <div class="warnbox">⚠️ 医学免责：你有多项代谢异常+1级高血压，开始前建议心内科/内分泌科评估。本应用不替代医嘱。</div>
-    </div>
-
-    <h2 class="sec">北京季节适配</h2>
-    <div class="card">
-      <ul class="tight">
-        <li><b>秋（9–10月）</b>：晨练 6 点天凉，带薄外套；晚间窗口适宜。</li>
-        <li><b>冬（11–3月）</b>：干冷+暖气，<b>晨间户外改室内原地踏步</b>；每日 2.5–3L 水（防脱水升尿酸）；热身延长至 8–10 分钟。</li>
-        <li><b>春（3–5月）</b>：风沙/PM2.5，晨间户外步行改室内。</li>
-        <li><b>夏（6–8月）</b>：湿热，通风降温、补电解质；晨间 6 点相对凉爽，是好窗口。</li>
-      </ul>
-    </div>
+    <ul class="tight">
+      <li><b>立即停止</b>：胸闷/胸痛、头晕、心悸、关节锐痛。</li>
+      <li><b>血压闸门</b>：当日血压 <b>≥160/100 → 只散步、不做抗阻</b>；训练前测压。</li>
+      <li><b>尿酸</b>：每周减重 ≤0.5kg（掉太快诱发痛风）；饮水 3L/日；蛋白优先乳制品与蛋清。</li>
+      <li><b>复查节点</b>：第 13 / 26 周复查血脂、尿酸、肝功+肝脏B超、血压（上次 2026-10-22）。</li>
+      <li><b>睡眠</b>：7 小时以上；连续 3 天不足 → 当周自动轻量。</li>
+    </ul>
+    <div class="warnbox">⚠️ 医学免责：有多项代谢异常+1级高血压，开始前建议心内科/内分泌科评估。本应用不替代医嘱。</div>
   </div>
-
-  <div id="planLib" style="display:none">
-    <h2 class="sec">动作库（怎么做 / 呼吸 / 器械 / 防受伤）</h2>
-    <div id="libList"></div>
+  <div class="card">
+    <h2 class="sec">每日逐组明细</h2>
+    <div id="planCal"></div>
   </div>
+  <div id="planDay"></div>
 </section>
 
-<!-- ===== 饮食 ===== -->
-<section id="s-diet">
-  <h2 class="sec">热量缺口计算（Mifflin 公式）</h2>
-  <div class="card">
-    <div class="muted">已按你的数据预填，缺口取 500kcal/日（渐进减重，避免暴瘦反弹性升尿酸）。</div>
-    <div class="inrow" style="margin-top:8px">
-      <label>身高（cm）<input id="hH" type="number" inputmode="numeric" value="173"></label>
-      <label>当前体重（kg）<input id="hW" type="number" inputmode="decimal" value="75"></label>
-      <label class="fullw">活动系数
-        <select id="hAct" style="width:100%;padding:9px;border:1px solid var(--line2);border-radius:10px;background:var(--card2);color:var(--ink);font-size:14px;margin-top:4px">
-          <option value="1.2">久坐 1.2</option>
-          <option value="1.375" selected>轻活动（每周练5天）1.375</option>
-          <option value="1.55">中活动 1.55</option>
-        </select></label>
-    </div>
-    <button class="btn" onclick="calcDiet()">计算每日目标</button>
-    <div id="dietOut" style="margin-top:10px"></div>
+<section id="s-lib">
+  <div class="infobox" style="margin-top:4px">全部 <b id="libCount">41</b> 个动作：正式训练主项 + 热身激活 + 拉伸放松。展开任一动作可看<b>骨骼动画、分步做法、呼吸、防伤要点与逐组明细</b>。</div>
+  <div class="seg" id="libFilterWrap">
+    <button class="on" data-lf="all" onclick="libFilter('all')">全部</button>
+    <button data-lf="main" onclick="libFilter('main')">正式训练</button>
+    <button data-lf="warm" onclick="libFilter('warm')">热身</button>
+    <button data-lf="stretch" onclick="libFilter('stretch')">拉伸</button>
   </div>
+  <div id="planLib"></div>
+</section>
 
-  <h2 class="sec">高蛋白 · 不喝蛋白粉怎么够（135g/日）</h2>
+<section id="s-diet">
+  <h2 class="sec">热量与宏量（按当前体重动态计算）</h2>
+  <div class="card" id="dietBox"></div>
+  <h2 class="sec">血脂报告的饮食修正</h2>
+  <div class="card">
+    <ul class="tight">
+      <li><b>TC 3.94 / LDL 1.97 / HDL 1.15 全部理想</b>——典型的「孤立性高甘油三酯」。</li>
+      <li><b>TG 3.58 的元凶排序</b>：酒精 &gt; 果糖（含糖饮料/果汁）&gt; 精制碳水总量 &gt; 内脏脂肪。<b>膳食脂肪不是主犯</b>——脂肪维持 65g 不压死，对增肌有利。</li>
+      <li><b>尿酸 444.9</b>（理想 ≤428）：每周减重 ≤0.5kg；饮水 3L/日；蛋白来源优先乳制品与蛋清（促尿酸排泄）。</li>
+    </ul>
+    <div class="warnbox">绝对禁止：所有酒（包括啤酒，前 2 个月零酒精）、含糖饮料与果汁、内脏/浓肉汤/火锅汤底、油炸与加工肉。</div>
+  </div>
+  <h2 class="sec">蛋白来源（尿酸友好度）</h2>
   <div class="card">
     <table>
-      <tr><th>餐次</th><th>食物</th><th>蛋白质</th></tr>
-      <tr><td>早餐</td><td>全蛋 2 个 + 蛋清 2 个 + 脱脂奶 300ml</td><td>≈29g</td></tr>
-      <tr><td>午餐</td><td>鸡胸肉 150g</td><td>≈33g</td></tr>
-      <tr><td>下午加餐</td><td>无糖酸奶 1 杯</td><td>≈10g</td></tr>
-      <tr><td>晚餐</td><td>深海鱼 150g + 豆腐 100g</td><td>≈38g</td></tr>
-      <tr><td>睡前（可选）</td><td>脱脂奶 250ml</td><td>≈8g</td></tr>
-      <tr><td><b>合计</b></td><td><b>食物即可达标，无需蛋白粉</b></td><td><b>≈118g+</b></td></tr>
+      <tr><th>来源</th><th>每份</th><th>尿酸影响</th></tr>
+      <tr><td><b>低脂牛奶 / 无糖酸奶</b></td><td>300ml ≈ 10g</td><td>✅ 促尿酸排泄，优先</td></tr>
+      <tr><td><b>蛋清</b></td><td>5 个 ≈ 18g</td><td>✅ 嘌呤低</td></tr>
+      <tr><td><b>鸡胸 / 去皮鸡腿</b></td><td>150g ≈ 33g</td><td>✅ 中低嘌呤</td></tr>
+      <tr><td><b>鱼（三文鱼/鲈鱼）</b></td><td>150g ≈ 30g</td><td>⚠️ 中嘌呤，每周 2 次对 TG 有益</td></tr>
+      <tr><td><b>豆腐 / 豆制品</b></td><td>200g ≈ 16g</td><td>✅ 植物嘌呤影响小</td></tr>
+      <tr><td>红肉 / 内脏 / 浓汤</td><td>—</td><td>❌ 高嘌呤，避免</td></tr>
     </table>
-    <div class="infobox">缺口用<b>蛋清、脱脂奶</b>补——恰是高尿酸人群最友好的蛋白来源（乳蛋白有助降尿酸），比蛋白粉更适合你。<b>蛋白粉非必须</b>：仅当某天 &lt;110g 且无法备餐时，一勺乳清（≈25g）是最省事的补救。</div>
-    <div class="warnbox">高尿酸技巧：肉类/鱼先焯水或水煮再烹调可显著减嘌呤；浓肉汤、火锅汤底、海鲜内脏、啤酒——不碰。每日食用油 ≤25g。</div>
+    <div class="infobox"><b>蛋白粉非必须</b>：食物即可达标。仅当某天 &lt;110g 且无法备餐时，一勺乳清是最省事的补救。</div>
   </div>
-
   <h2 class="sec">7 天食谱模板</h2>
   <div class="card">
-    <div class="infobox">每餐结构：<b>半盘蔬菜 + 1/4 优质蛋白 + 1/4 杂粮</b>；每周 ≥2 次深海鱼（降TG）；低脂奶/樱桃（助尿酸）；咖啡适量；戒甜饮零食；盐 &lt;5g/日；饮水 2.5–3L。</div>
+    <div class="infobox">每餐结构：<b>半盘蔬菜 + 1/4 优质蛋白 + 1/4 杂粮</b>；每周 ≥2 次深海鱼（降TG）；低脂奶/樱桃（助尿酸）；咖啡适量；盐 &lt;5g/日；饮水 2.5–3L。</div>
     <div style="overflow-x:auto"><table id="menu"></table></div>
-    <div class="warnbox"><b>放纵餐与饮酒</b>：每周仅 <b>周六晚餐</b>。啤酒禁；如饮酒仅限该餐，红酒/清酒/烈酒 ≤1–2 杯，且前 2 个月不喝。痛风急性期绝对禁酒禁海鲜内脏。</div>
+    <div class="warnbox"><b>放纵餐与饮酒</b>：每周仅 <b>周六晚餐</b>。啤酒禁；如饮酒仅限该餐 ≤1–2 杯，且前 2 个月不喝。痛风急性期绝对禁酒禁海鲜内脏。</div>
   </div>
 </section>
 
-<!-- ===== 数据 ===== -->
 <section id="s-data">
-  <h2 class="sec">目标进度</h2>
+  <h2 class="sec">目标进度（按参数动态）</h2>
   <div class="card" id="goalsBox"></div>
   <h2 class="sec">打卡月历</h2>
   <div class="card" id="calBox"></div>
@@ -393,7 +421,7 @@ footer{text-align:center;color:var(--faint);font-size:11px;padding:18px 0 8px}
   </div>
   <h2 class="sec">打印周表</h2>
   <div class="card">
-    <div class="muted">生成 A4 版式的本周打卡表（含晨/晚两块与勾选格），可直接打印贴墙。</div>
+    <div class="muted">生成 A4 版式的本周打卡表（含每日逐组与勾选格），可直接打印贴墙或带进健身房。</div>
     <button class="btn ghost" onclick="printWeek()" style="margin-top:8px">🖨️ 打印本周打卡表</button>
   </div>
   <h2 class="sec">装到手机（PWA）</h2>
@@ -402,7 +430,7 @@ footer{text-align:center;color:var(--faint);font-size:11px;padding:18px 0 8px}
     <details>
       <summary>部署到 GitHub Pages（一次性 · 约 5 分钟）</summary>
       <ol class="howto-note">
-        <li>github.com → New repository → 命名 resistance-training-pwa → Public → 勾选 Add a README → Create</li>
+        <li>github.com → New repository → 命名 resistance-training-pwa → Public → Create</li>
         <li>Add file → Upload files，拖入 <b>index.html / manifest.json / sw.js / icon-192.png / icon-512.png / apple-touch-icon.png</b> → Commit</li>
         <li>Settings → Pages → Branch 选 main、目录 /root → Save</li>
         <li>约 1 分钟后访问 <b>https://用户名.github.io/resistance-training-pwa/</b></li>
@@ -412,7 +440,12 @@ footer{text-align:center;color:var(--faint);font-size:11px;padding:18px 0 8px}
   </div>
 </section>
 
-<footer>个人自用 · 数据仅存本地浏览器 · 起点 2026-09-03（周四）· 晨 6:00–6:30 / 晚 20:00–20:30</footer>
+<section id="s-param">
+  <h2 class="sec">动态参数（改这里 → 全部组表重算）</h2>
+  <div id="paramBox"></div>
+</section>
+
+<footer id="ft">个人自用 · 数据仅存本地浏览器 · <span id="ftWeek"></span></footer>
 <div id="print-area"></div>
 </div>
 
@@ -425,218 +458,464 @@ footer{text-align:center;color:var(--faint);font-size:11px;padding:18px 0 8px}
 </div>
 
 <script>
-/* ================= 常量 ================= */
-var START = new Date(2026,8,3);
-var WD = ['周日','周一','周二','周三','周四','周五','周六'];
-var ORDER = ['mon','tue','wed','thu','fri'];
-var SLOT_TXT={am:{t:'晨间 6:00–6:30',tag:'晨 · 轻',min:30},pm:{t:'晚间 20:00–20:30',tag:'晚 · 主训',min:30}};
-
-var ICONS = {
-squat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.9"/><path d="M12 6.4v3.1"/><path d="M6.5 9.5v4a5.5 5.5 0 0 0 11 0v-4"/></svg>',
-hinge:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="6" r="1.9"/><path d="M15.8 7.6 10 13"/><path d="M10 13l-1 6"/><path d="M14.8 8.8l-2.4 3.2"/><circle cx="12" cy="13.4" r="1.5"/></svg>',
-push:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V8"/><path d="M8 11.5 12 7.5l4 4"/><path d="M6 20h12"/></svg>',
-pull:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16"/><path d="M9 12h9"/><path d="M15 8.5 18.5 12 15 15.5"/></svg>',
-core:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h15"/><path d="M7.5 12v6"/><path d="M17 12v6"/><circle cx="3.4" cy="10.6" r="1.4"/></svg>',
-calf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 16 12 8l3.5 8"/><path d="M6 19h12"/></svg>',
-  cardio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19C7.5 15.5 5 12.8 6.2 9.9 7.2 7.6 10.4 7.4 12 9.6c1.6-2.2 4.8-2 5.8.3C19 12.8 16.5 15.5 12 19Z"/></svg>',
-  warm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3.5l2-4.5 3.5 9 2-4.5H21"/></svg>',
-  stretch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 20h5v-5M4 4l6.5 6.5M20 20l-6.5-6.5"/></svg>'
+/* ================= 数据与参数 ================= */
+var DEF={
+  profile:{age:34,height:173,weight:73,bf:25,waist:null,
+    bpSys:null,bpDia:97,
+    ua:444.9,tc:3.94,tg:3.58,ldl:1.97,hdl:1.15,bloodDate:'2026-10-22',
+    smithBar:15,plateStep:5,dumbStep:2,weekStart:'2026-12-21'},
+  lifts:{
+    smithSquat:35,legPress:40,legCurl:15,pulldown:25,row:25,
+    chestPress:10,shoulderPressM:15,triceps:15,coreCable:15,
+    rdl:20,gluteBridge:10,floorPress:20,dbRow:10,shoulderPress:12,
+    lateralRaise:8,bicepCurl:16,calf:20}
 };
-var TABS = [
-{id:'s-today',t:'今日',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.4 2.4 4.6-5"/></svg>'},
-{id:'s-plan',t:'计划',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16" rx="2.5"/><path d="M9 9.5h6M9 13h6M9 16.5h4"/></svg>'},
-{id:'s-diet',t:'饮食',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 17.5C6.5 10.5 12 6 18.5 5.5c-.3 7-4.5 12-12 12Z"/><path d="M6.5 17.5 10 14"/></svg>'},
-{id:'s-data',t:'数据',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19h14"/><path d="M7.5 19v-5"/><path d="M12 19V9"/><path d="M16.5 19v-7"/></svg>'}
-];
-var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8 8 0 1 1 10.5 4 6.5 6.5 0 0 0 20 13.5Z"/></svg>';
-var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>';
+var PKEY='v5plan';
+var DB;
+try{DB=JSON.parse(localStorage.getItem(PKEY))||null;}catch(e){DB=null;}
+if(!DB)DB=JSON.parse(JSON.stringify(DEF));
+DB.profile=Object.assign({},DEF.profile,DB.profile);
+DB.lifts=Object.assign({},DEF.lifts,DB.lifts);
+DB.log=DB.log||[];
+function saveDB(){try{localStorage.setItem(PKEY,JSON.stringify(DB));}catch(e){}}
 
-/* ================= 训练数据（slot: am 晨间轻 / pm 晚间主训） ================= */
-var DATA = {
-mon:{theme:'全身激活',focus:'唤醒全身 · 建立动作质量',walk:10,ex:[
-{id:'wallsit',slot:'am',name:'靠墙静蹲',en:'Wall Sit',icon:'squat',target:'股四头 · 膝关节稳定',
- load:{s:'徒手',m:'徒手（可膝上放 5kg 哑铃）',l:'膝上放 8–10kg 哑铃'},
- howto:['背部完全贴墙，双脚向前移约一脚半','缓慢下滑至大腿接近平行地面（初期 45° 即可）','膝盖弯曲方向对准脚尖、绝不内扣','重心放在脚跟，保持姿势计时'],
- breathing:'自然均匀呼吸，不屏息',
- caution:['膝盖前方刺痛：立即减小角度或停止','高血压者尤其注意保持呼吸，不憋气发力'],
- sets:{s:2,m:3,l:3},presc:{s:'2 组 × 30–45 秒 · 休 60 秒',m:'3 组 × 45–60 秒 · 休 60 秒',l:'3 组 × 60–90 秒 · 休 60 秒'},rest:{s:60,m:60,l:60}},
-{id:'birddog',slot:'am',name:'鸟狗式',en:'Bird-Dog',icon:'core',target:'核心抗旋 · 腰背稳定',
- load:{s:'徒手',m:'徒手',l:'徒手（可加 1–2kg 哑铃）'},
- howto:['四点跪姿：手在肩正下方、膝在髋正下方','同时伸出右臂和左腿，至与躯干成一条直线','顶端停 2 秒，感受核心对抗旋转','缓慢收回，换对侧'],
- breathing:'伸展时呼气，回收时吸气',
- caution:['骨盆不晃不旋、腰不下塌——稳比高重要','颈部中立，眼睛看地面'],
- sets:{s:2,m:3,l:3},presc:{s:'2 组 × 10 次/侧 · 休 45 秒',m:'3 组 × 12 次/侧 · 休 45 秒',l:'3 组 × 12–15 次/侧 · 休 45 秒'},rest:{s:45,m:45,l:45}},
-{id:'abs_crunch',slot:'am',name:'仰卧卷腹',en:'Crunch',icon:'core',target:'腹直肌（腹部线条）',
- load:{s:'徒手',m:'徒手（可抱 2–4kg 哑铃片于胸前）',l:'徒手负重或脚垫高'},
- howto:['仰卧屈膝踩地，双手轻扶头侧（只托不扳头）','呼气，上腹部发力卷起——肩胛骨离地即可','顶端停 1 秒，挤压腹部','缓慢下落，肩膀不完全落地'],
- breathing:'卷起呼气，下落吸气',
- caution:['脖子绝不发力——手只是轻轻托着','幅度小、质量高，不追求坐起','腹肌显形主要靠减脂，这个动作让腹肌变厚'],
- sets:{s:2,m:3,l:3},presc:{s:'2 组 × 15–20 次 · 休 45 秒',m:'3 组 × 15–20 次 · 休 45 秒',l:'3 组 × 20 次 · 休 45 秒'},rest:{s:45,m:45,l:45}},
-{id:'swing',slot:'pm',name:'壶铃/哑铃摆荡',en:'Kettlebell Swing',icon:'hinge',target:'臀 · 腘绳 · 核心 · 心肺',
- load:{s:'壶铃 6–8kg（零基础 6kg）',m:'壶铃 10–12kg',l:'壶铃 12–16kg'},
- howto:['双脚与肩同宽或略宽，脚尖微外展约 15°，膝盖微屈对准脚尖方向','屈髋（臀部向后坐）俯身，背部挺直中立，双手握壶铃把手','发力：臀部猛然向前顶、伸髋伸膝，靠髋的惯性把铃甩至胸口高度——力量来自髋部','铃回落时顺势屈髋缓冲，摆回两腿间','全程脚跟踩实、核心收紧'],
- breathing:'回落吸气，顶髋摆起时撅嘴慢呼气；绝不憋气',
- caution:['腰椎全程中立、不圆背——发力感在臀部不在腰','下背有伤史者减小幅度，或用臀桥替代'],
- sets:{s:3,m:4,l:4},presc:{s:'3 组 × 12–15 次 · 休 75 秒',m:'4 组 × 15 次 · 休 60 秒',l:'4 组 × 15–20 次 · 休 60 秒'},rest:{s:75,m:60,l:60}},
-{id:'kneepush',slot:'pm',name:'跪姿俯卧撑',en:'Knee Push-up',icon:'push',target:'胸 · 肩前 · 三头 · 核心',
- load:{s:'徒手 · 跪姿',m:'跪姿（脚垫高增加难度）',l:'过渡到标准俯卧撑'},
- howto:['四点跪姿，双手撑地略宽于肩','从头到膝盖保持一条直线，核心收紧不塌腰','屈肘缓慢下落至胸口离地约一拳','胸部发力推起，肘不完全锁死'],
- breathing:'下落吸气，推起呼气',
- caution:['腰塌下去 = 核心力竭，立刻结束该组','手腕不适：改握拳指节撑地'],
- sets:{s:3,m:4,l:4},presc:{s:'3 组 × 8–12 次 · 休 60 秒',m:'4 组 × 12–15 次 · 休 60 秒',l:'4 组 × 10–15 次（标准式）· 休 60 秒'},rest:{s:60,m:60,l:60}},
-{id:'bandrow',slot:'pm',name:'弹力带划船',en:'Band Row',icon:'pull',target:'背阔 · 中背 · 姿势肌',
- load:{s:'弹力带 · 轻阻力',m:'弹力带 · 中阻力',l:'弹力带 · 中/重阻力'},
- howto:['弹力带固定于与腹同高的牢固位置','双手握带后退至带微微绷紧，膝盖微屈','肘部贴身后拉至腹侧，肩胛骨向脊柱中间夹紧','缓慢回放 2 秒'],
- breathing:'后拉呼气，回放吸气',
- caution:['沉肩，避免耸肩代偿','固定点必须牢固，防止回弹伤面部'],
- sets:{s:3,m:4,l:4},presc:{s:'3 组 × 12–15 次 · 休 60 秒',m:'4 组 × 15 次 · 休 60 秒',l:'4 组 × 15 次 · 休 60 秒'},rest:{s:60,m:60,l:60}}
-]},
-tue:{theme:'臀腿',focus:'下肢肌力 · 护膝低冲击',walk:12,ex:[
-{id:'glutebridge',slot:'am',name:'臀桥',en:'Glute Bridge',icon:'hinge',target:'臀 · 腘绳 · 核心',
- load:{s:'徒手',m:'哑铃 8kg 置于髋部',l:'哑铃 12kg 置于髋部'},
- howto:['仰卧屈膝踩地，脚跟离臀部约一掌距离','臀部发力顶起，至肩-髋-膝一条直线','顶端夹紧臀部 1 秒','缓慢下落，臀部轻触地即开始下一次'],
- breathing:'顶起呼气，下落吸气',
- caution:['顶起时肋骨下沉，不过度反弓腰','若腰部酸胀说明幅度过大'],
- sets:{s:2,m:3,l:3},presc:{s:'2 组 × 12–15 次 · 休 60 秒',m:'3 组 × 15 次 · 休 60 秒',l:'3 组 × 15–20 次 · 休 60 秒'},rest:{s:60,m:60,l:60}},
-{id:'calf',slot:'am',name:'站姿提踵',en:'Calf Raise',icon:'calf',target:'小腿三头肌',
- load:{s:'徒手',m:'哑铃 各 5kg',l:'各 8–10kg'},
- howto:['前脚掌踩在台阶边缘，脚跟悬空','缓慢踮起至最高点，停 1 秒','缓慢下放至小腿有拉伸感'],
- breathing:'起踵呼气，下落吸气',
- caution:['扶墙保持平衡','慢起慢落，不借助弹震'],
- sets:{s:2,m:3,l:3},presc:{s:'2 组 × 15–20 次 · 休 45 秒',m:'3 组 × 20 次 · 休 45 秒',l:'3 组 × 20–25 次 · 休 45 秒'},rest:{s:45,m:45,l:45}},
-{id:'goblet',slot:'pm',name:'高脚杯深蹲',en:'Goblet Squat',icon:'squat',target:'股四 · 臀 · 核心',
- load:{s:'哑铃/壶铃 5–8kg',m:'8–12kg',l:'12–16kg'},
- howto:['双手托铃贴于胸前，肘部位于铃下方','站距与肩同宽，脚尖微外展','屈髋屈膝下蹲至大腿至少与地面平行','膝盖全程对准脚尖方向，不内扣','脚跟发力站起，顶端夹臀'],
- breathing:'下蹲吸气，站起呼气',
- caution:['膝盖内扣是大忌——想象把地面向两侧摊开','下背保持中立，起身不弓腰'],
- sets:{s:3,m:4,l:4},presc:{s:'3 组 × 10–12 次 · 休 75 秒',m:'4 组 × 12 次 · 休 75 秒',l:'4 组 × 8–12 次 · 休 75 秒'},rest:{s:75,m:75,l:75}},
-{id:'rdl',slot:'pm',name:'哑铃罗马尼亚硬拉',en:'DB RDL',icon:'hinge',target:'腘绳 · 臀 · 下背',
- load:{s:'哑铃一对 · 各 4–5kg',m:'各 8kg',l:'各 10–12kg'},
- howto:['站直，膝盖微屈不锁死，双手哑铃贴大腿前侧','臀部向后推，哑铃沿大腿滑至小腿中段——背挺直、肩胛微收','感受大腿后侧的强烈拉伸','臀发力站直，顶端夹臀 1 秒'],
- breathing:'下放吸气，站起呼气',
- caution:['全程背部锁死挺直——一旦圆背立即停止并减重','这是推臀不是弯腰，发力感在大腿后侧和臀部'],
- sets:{s:3,m:4,l:4},presc:{s:'3 组 × 10–12 次 · 休 75 秒',m:'4 组 × 12 次 · 休 75 秒',l:'4 组 × 8–12 次 · 休 75 秒'},rest:{s:75,m:75,l:75}},
-{id:'revlunge',slot:'pm',name:'后撤箭步蹲',en:'Reverse Lunge',icon:'squat',target:'臀 · 股四 · 平衡',
- load:{s:'徒手',m:'哑铃 各 3–5kg',l:'各 5–8kg'},
- howto:['站立，核心收紧','一脚向后撤一大步，下蹲至前膝约 90°、后膝接近地面','前膝不超过脚尖，躯干保持正直','前脚脚跟发力站起，换腿'],
- breathing:'下蹲吸气，站起呼气',
- caution:['后撤比前跨更护膝——膝盖不适优先用此版本','身体不前倾，可扶椅保持平衡'],
- sets:{s:2,m:3,l:3},presc:{s:'2 组 × 10 次/腿 · 休 60 秒',m:'3 组 × 12 次/腿 · 休 60 秒',l:'3 组 × 10–12 次/腿 · 休 60 秒'},rest:{s:60,m:60,l:60}}
-]},
-wed:{theme:'胸肩背',focus:'胸背平衡 · 上肢推拉',walk:12,ex:[
-{id:'bandpull',slot:'am',name:'弹力带高位下拉',en:'Band Pulldown',icon:'pull',target:'背阔 · 手臂',
- load:{s:'弹力带 · 轻阻力',m:'弹力带 · 中阻力',l:'弹力带 · 中/重阻力'},
- howto:['弹力带绕过头顶固定点','跪姿或站姿，双手过头握带','下拉至锁骨位置，肘尖指向地面','顶端肩胛上提、充分伸展，缓放 2 秒'],
- breathing:'下拉呼气，回放吸气',
- caution:['不猛拉，离心阶段控制 2 秒','避免耸肩，用背发力不用手'],
- sets:{s:2,m:3,l:3},presc:{s:'2 组 × 12–15 次 · 休 60 秒',m:'3 组 × 15 次 · 休 60 秒',l:'3 组 × 12–15 次 · 休 60 秒'},rest:{s:60,m:60,l:60}},
-{id:'revfly',slot:'am',name:'反向飞鸟',en:'Reverse Fly',icon:'pull',target:'三角肌后束 · 姿态肌',
- load:{s:'哑铃 各 2kg 或轻阻力带',m:'各 3kg',l:'各 4–5kg'},
- howto:['俯身约 45°，背部平直','双臂微屈肘，向两侧打开至与背部齐平','想象用肘部画弧，顶端停 1 秒','缓慢回合'],
- breathing:'外展呼气，回合吸气',
- caution:['重量务必轻——这是小肌群','不耸肩，肩胛自然放松'],
- sets:{s:2,m:3,l:3},presc:{s:'2 组 × 12–15 次 · 休 45 秒',m:'3 组 × 15 次 · 休 45 秒',l:'3 组 × 15 次 · 休 45 秒'},rest:{s:45,m:45,l:45}},
-{id:'floorpress',slot:'pm',name:'哑铃地板卧推',en:'DB Floor Press',icon:'push',target:'胸大肌 · 三头',
- load:{s:'哑铃 各 3–4kg',m:'各 6–8kg',l:'各 8–12kg'},
- howto:['仰卧在瑜伽垫上，屈膝踩地，全身贴实地面','双手持哑铃于胸口两侧，上臂与躯干约 45°','胸肌发力，把哑铃上推至手臂伸直（肘部不锁死）','缓慢下放，直到上臂轻触地面即止'],
- breathing:'上推呼气，下放吸气',
- caution:['地板卧推幅度天然受限——护肩护肘，比长凳更适合居家','肘部与身体保持约 45°，不要完全外展 90°','手腕保持中立不后翻，哑铃压在掌根'],
- sets:{s:4,m:4,l:5},presc:{s:'4 组 × 10–12 次 · 休 60 秒',m:'4 组 × 10–12 次 · 休 60 秒',l:'5 组 × 8–12 次 · 休 60 秒'},rest:{s:60,m:60,l:60}},
-{id:'dbpress',slot:'pm',name:'哑铃肩上推举',en:'DB Shoulder Press',icon:'push',target:'三角肌 · 三头',
- load:{s:'哑铃 各 3kg',m:'各 5kg',l:'各 6–8kg'},
- howto:['坐姿（有靠背更稳），哑铃举至肩侧，掌心向前','核心收紧、腰不弓','垂直上推至头顶，肘部不锁死','缓慢下放至耳朵高度'],
- breathing:'上推呼气，下放吸气——绝不憋气（护血压）',
- caution:['举到某个角度肩部刺痛（肩峰撞击）：减小幅度','躯干不后仰借力'],
- sets:{s:3,m:3,l:4},presc:{s:'3 组 × 10–12 次 · 休 60 秒',m:'3 组 × 12 次 · 休 60 秒',l:'4 组 × 8–12 次 · 休 60 秒'},rest:{s:60,m:60,l:60}},
-{id:'dbrow',slot:'pm',name:'哑铃单臂划船',en:'DB Row',icon:'pull',target:'背阔 · 中背',
- load:{s:'哑铃 6–8kg',m:'10–12kg',l:'12–16kg'},
- howto:['一手同侧膝撑在凳/床沿上，另一脚踩地，背放平与地面近平行','外侧手垂直握哑铃自然下垂','肘贴身后拉至髋侧，肩胛向脊柱收','缓慢下放到底，充分拉伸'],
- breathing:'后拉呼气，下放吸气',
- caution:['躯干不旋转，拉的轨迹贴着身体','下放到底比拉得高更重要'],
- sets:{s:3,m:4,l:4},presc:{s:'3 组 × 10–12 次/侧 · 休 60 秒',m:'4 组 × 12 次/侧 · 休 60 秒',l:'4 组 × 10–12 次/侧 · 休 60 秒'},rest:{s:60,m:60,l:60}}
-]},
-thu:{theme:'核心 + 有氧',focus:'核心稳定 · 降脂有氧',walk:24,ex:[
-{id:'plank',slot:'pm',name:'平板支撑',en:'Plank',icon:'core',target:'核心前链',
- load:{s:'徒手',m:'徒手',l:'徒手（可背上放轻物）'},
- howto:['前臂撑地，肘部在肩正下方','身体从头到脚踝一条直线','腹部臀部收紧，目视地面','保持计时，质量优先于时长'],
- breathing:'自然均匀呼吸，绝不屏息',
- caution:['塌腰或撅臀 = 已力竭，立即停止','高血压者全程保持自然呼吸'],
- sets:{s:3,m:3,l:3},presc:{s:'3 组 × 30–45 秒 · 休 60 秒',m:'3 组 × 45–60 秒 · 休 60 秒',l:'3 组 × 60–90 秒 · 休 60 秒'},rest:{s:60,m:60,l:60}},
-{id:'deadbug',slot:'pm',name:'死虫式',en:'Dead Bug',icon:'core',target:'深层核心',
- load:{s:'徒手',m:'徒手',l:'徒手（可手持 1–2kg）'},
- howto:['仰卧，双臂指向天花板，双腿抬起屈膝 90°','腰部贴紧地面','对侧手和脚缓慢伸直，至离地约一拳高度','缓慢收回，换边'],
- breathing:'伸展呼气，回收吸气',
- caution:['腰部任何时候不离开地面——离地就减小幅度','动作放慢：2 秒伸、2 秒收'],
- sets:{s:3,m:3,l:4},presc:{s:'3 组 × 10 次/侧 · 休 45 秒',m:'3 组 × 12 次/侧 · 休 45 秒',l:'4 组 × 12 次/侧 · 休 45 秒'},rest:{s:45,m:45,l:45}},
-{id:'revcrunch',slot:'pm',name:'反向卷腹',en:'Reverse Crunch',icon:'core',target:'下腹直肌（下腹线条）',
- load:{s:'徒手',m:'徒手（可夹 2kg 哑铃于脚踝）',l:'徒手（负重或抬腿版本）'},
- howto:['仰卧，双手放身体两侧掌心向下，或轻垫在臀部下方','屈膝抬腿，至大腿垂直地面、小腿与地面平行','下腹发力，把臀部卷离地面——想象膝盖向胸口靠','顶端停 1 秒，缓慢下放'],
- breathing:'卷起（抬髋）呼气，下落吸气',
- caution:['腰椎全程贴地，不反弓、不用惯性甩腿','慢速：2 秒卷起、2 秒落下'],
- sets:{s:3,m:3,l:4},presc:{s:'3 组 × 10–12 次 · 休 45 秒',m:'3 组 × 12–15 次 · 休 45 秒',l:'4 组 × 15 次 · 休 45 秒'},rest:{s:45,m:45,l:45}},
-{id:'sideplank',slot:'pm',name:'侧平板支撑',en:'Side Plank',icon:'core',target:'侧腹 · 腰方肌',
- load:{s:'徒手',m:'徒手',l:'徒手（可上举哑铃）'},
- howto:['侧卧，肘部在肩正下方撑起','髋部抬离地面，至肩-髋-踝一条直线','上方手叉腰或指向天花板','难度大可屈膝，用膝支撑'],
- breathing:'自然呼吸',
- caution:['髋部下沉即力竭，停止该组','肩痛者改用手掌直臂撑或跪姿版'],
- sets:{s:2,m:2,l:3},presc:{s:'2 组 × 20–30 秒/侧 · 休 45 秒',m:'2 组 × 30–45 秒/侧 · 休 45 秒',l:'3 组 × 45–60 秒/侧 · 休 45 秒'},rest:{s:45,m:45,l:45}}
-]},
-fri:{theme:'全身循环',focus:'轻负荷循环 · 燃脂效率',walk:12,circuit:true,
- rounds:{s:3,m:3,l:4},circuitRest:{s:75,m:75,l:75},
- presc:{s:'3 轮 · 轮间休 75 秒',m:'3–4 轮 · 轮间休 75 秒',l:'4 轮 · 轮间休 75 秒'},ex:[
-{id:'thruster',slot:'pm',name:'深蹲推举',en:'Thruster',icon:'push',roundRx:'10–12 次/轮',
- load:{s:'哑铃 各 3kg',m:'各 5kg',l:'各 6–8kg'},
- howto:['哑铃举至肩前（前架位）','做一次深蹲（至大腿平行）','站起时借势把哑铃推过头顶','连贯完成'],
- breathing:'下蹲吸气，站起推举呼气',
- caution:['循环日重量取轻（RPE ≤ 7）','血压高者尤其注意不憋气'],
- sets:{s:3,m:3,l:4},presc:{s:'',m:'',l:''},rest:{s:75,m:75,l:75}},
-{id:'circ_row',slot:'pm',name:'弹力带划船',en:'Band Row',icon:'pull',roundRx:'12–15 次/轮',
- load:{s:'轻阻力带',m:'中阻力带',l:'中阻力带'},
- howto:['肘贴身后拉至腹侧','肩胛夹紧','缓放 2 秒'],
- breathing:'后拉呼气，回放吸气',
- caution:['沉肩不耸肩','固定点牢固'],
- sets:{s:3,m:3,l:4},presc:{s:'',m:'',l:''},rest:{s:75,m:75,l:75}},
-{id:'circ_bird',slot:'pm',name:'鸟狗式',en:'Bird-Dog',icon:'core',roundRx:'8 次/侧/轮',
- load:{s:'徒手',m:'徒手',l:'徒手'},
- howto:['四点跪姿，伸对侧手脚','顶端停 2 秒','缓慢收回换边'],
- breathing:'伸展呼气，回收吸气',
- caution:['骨盆稳定不晃'],
- sets:{s:3,m:3,l:4},presc:{s:'',m:'',l:''},rest:{s:75,m:75,l:75}},
-{id:'circ_calf',slot:'pm',name:'站姿提踵',en:'Calf Raise',icon:'calf',roundRx:'15–20 次/轮',
- load:{s:'徒手',m:'徒手',l:'徒手'},
- howto:['慢起至最高点停 1 秒','缓慢下放'],
- breathing:'起踵呼气，下落吸气',
- caution:['扶墙保持平衡'],
- sets:{s:3,m:3,l:4},presc:{s:'',m:'',l:''},rest:{s:75,m:75,l:75}},
-{id:'crunch',slot:'pm',name:'卷腹',en:'Crunch',icon:'core',roundRx:'15 次/轮',
- load:{s:'徒手',m:'徒手',l:'徒手'},
- howto:['仰卧屈膝，双手轻扶头侧','上腹部发力卷起，肩胛离地即可','缓慢下落'],
- breathing:'卷起呼气，下落吸气',
- caution:['脖子不发力，手不扳头'],
- sets:{s:3,m:3,l:4},presc:{s:'',m:'',l:''},rest:{s:75,m:75,l:75}}
-]}
+var WD=['周日','周一','周二','周三','周四','周五','周六'];
+var PH_TXT={s:'适应期',m:'进阶期',l:'巩固期'};
+var PH_FULL={s:'短期·适应期（第1–12周）',m:'中期·进阶期（第13–34周）',l:'长期·巩固期（第35–52周）'};
+var PHKEY={s:'s1',m:'s2',l:'s3'};
+
+function iso(d){var p=function(n){return String(n).padStart(2,'0')};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function parseD(s){return new Date(s.replace(/-/g,'/'));}
+function weekIdx(d){var s=parseD(DB.profile.weekStart);return Math.floor((d-s)/86400000/7);}
+function phaseOf(d){var w=weekIdx(d);return w<12?'s':(w<34?'m':'l');}
+function isDeload(d){var w=weekIdx(d);return w>=5&&(w+1)%6===0;}
+function weekInfo(){var s=parseD(DB.profile.weekStart),now=new Date();now.setHours(0,0,0,0);
+  var diff=Math.floor((now-s)/864e5),wk=diff<0?0:Math.floor(diff/7)+1;
+  return {wk:wk,deload:wk>0&&wk%6===0,started:diff>=0};}
+/* 7 天全部映射：此前只映射 mon/wed/sat/sun，导致 tue/thu/fri 的日配置永远读不到 */
+var DAYKEYMAP={0:'sun',1:'mon',2:'tue',3:'wed',4:'thu',5:'fri',6:'sat'};
+function dayKey(d){return DAYKEYMAP[d.getDay()]||null;}
+
+function derived(){var P=DB.profile,m=P.weight/((P.height/100)*(P.height/100));
+  var fat=P.weight*P.bf/100,lbm=P.weight-fat;
+  return {bmi:m,fat:fat,lbm:lbm,ffmi:lbm/((P.height/100)*(P.height/100))};}
+var RANGES={
+  ua:{lo:208,hi:428,unit:'μmol/L',name:'尿酸',dir:'hi'},
+  tc:{lo:2.8,hi:5.2,unit:'mmol/L',name:'总胆固醇',dir:'hi'},
+  tg:{lo:0,hi:1.7,unit:'mmol/L',name:'甘油三酯',dir:'hi'},
+  ldl:{lo:0,hi:3.4,unit:'mmol/L',name:'低密度脂蛋白',dir:'hi'},
+  hdl:{lo:1.0,hi:99,unit:'mmol/L',name:'高密度脂蛋白',dir:'lo'}};
+function stOf(k,v){var r=RANGES[k];if(v==null||v==='')return{t:'待填',c:'gy'};
+  if(r.dir==='hi')return v>r.hi?{t:'偏高',c:'amb'}:{t:'理想',c:'ok'};
+  return v<r.lo?{t:'偏低',c:'amb'}:{t:'理想',c:'ok'};}
+var STC={ok:'grn',amb:'amb',gy:'gy'};
+
+/* ================= 动作库（每组明细唯一数据源） ================= */
+var LIB={
+  hipHinge:{name:'髋铰链模式（徒手贴墙）',en:'Hip Hinge Drill',icon:'hinge',anim:'hiphinge',unit:'body',base:null,ramp:0,s1Only:true,
+    s1:{sets:2,reps:[10,10],rest:30,rpe:['5','5']},s2:null,s3:null,
+    target:'动作模式 · 护腰地基',
+    cue:'臀向后顶到碰墙、膝角几乎不变，背全程中立。这是罗马尼亚硬拉的地基，<b>W1–8 必做，W9 起撤掉</b>。',
+    breathing:'下蹲段吸气、还原呼气',caution:['变成深蹲就白做了'],errors:['屈膝过多','弓背']},
+  rdl:{name:'罗马尼亚硬拉',en:'DB RDL',icon:'hinge',anim:'rdl',unit:'db',base:'rdl',ramp:1,
+    s1:{sets:3,reps:[10,10,12],rest:120,rpe:['6','7','7']},
+    s2:{sets:4,reps:[10,10,8,8],rest:120,rpe:['7','7','8','8']},
+    s3:{sets:4,reps:[8,8,6,6],rest:120,rpe:['7','8','8','8']},
+    target:'腘绳 · 臀 · 竖脊肌',
+    setup:'双脚与髋同宽，哑铃贴大腿，膝微屈并<b>全程固定这个角度</b>。髋铰链=臀部向后平移、上身跟着前倾的「折页」动作——上身和腿像一扇门绕着髋关节这根门轴转动。',
+    cue:'<b>哑铃贴着腿走</b>不许离身；下到大腿后侧明显拉伸就停（约膝下一掌）；<b>背一圆立刻停</b>。',
+    breathing:'下放吸气、起身呼气。起身呼气帮你守住腹压',
+    caution:['弓背下放是唯一会受伤的方式——背圆了立刻停','做成深蹲（膝大幅前移）就失去练后链的意义','哑铃离身，腰的力矩成倍增加'],errors:['弓背下放','膝角变化大','用腰拽起来']},
+  gluteBridge:{name:'臀桥',en:'Glute Bridge',icon:'hinge',anim:'glutebridge',unit:'db',base:'gluteBridge',ramp:0,
+    s1:{sets:3,reps:[12,12,15],rest:90,rpe:['6','7','7']},
+    s2:{sets:3,reps:[12,12,15],rest:90,rpe:['7','7','8']},
+    s3:{sets:4,reps:[12,15,15,15],rest:90,rpe:['7','8','8','8']},
+    target:'臀大肌 · 腘绳 · 核心',
+    setup:'哑铃横置于髋部（垫毛巾防硌），双脚踩地距臀一掌半。',
+    cue:'先做<b>骨盆后倾</b>——想象把皮带扣拉向肋骨、让腰完全贴平地面——然后再顶髋，护腰关键；顶到肩-髋-膝一条直线即停，顶端夹臀 2 秒。',
+    breathing:'顶起呼气、下放吸气，顶端正常呼吸不憋',
+    caution:['顶过高=腰椎过伸——一条直线就够','感觉腘绳或腰在发力→脚往臀挪近'],errors:['用腰顶','脚离臀太远','下放松掉']},
+  pullupNeg:{name:'负向下拉（引体吊杆）',en:'Negative Pull-up',icon:'pull',anim:'pullupneg',unit:'body',base:null,ramp:0,
+    s1:{sets:3,reps:[3,3,4],rest:120,rpe:['7','7','7']},
+    s2:{sets:4,reps:[4,4,5,5],rest:120,rpe:['7','8','8','8']},
+    s3:{sets:4,reps:[5,5,6,6],rest:120,rpe:['8','8','8','8']},
+    target:'背阔 · 大圆肌 · 二头',
+    setup:'门框杆确认承重；凳子踩上到下巴过杆的起始位（不需要你拉上去）。',
+    cue:'每组都是<b>5 秒离心下放</b>（离心=控制着缓慢放下的那个阶段，不是拉起的阶段）；速度低于 3 秒终止该组；下放到手臂完全伸直算一次。',
+    breathing:'下放全程缓慢呼气，不要憋',
+    caution:['<b>第一次用前用手全身重量试拉 10 秒</b>确认门框杆牢固','不要「跳上去」开始，易失控伤肩','能做满 5×5 秒后改练弹力带辅助引体'],errors:['下放过快','耸肩','中途松核心']},
+  deadbug:{name:'死虫式',en:'Dead Bug',icon:'core',anim:'deadbug',unit:'body',base:null,ramp:0,
+    s1:{sets:3,reps:['8/侧','8/侧','8/侧'],rest:45,rpe:['6','6','6']},
+    s2:{sets:3,reps:['10/侧','10/侧','10/侧'],rest:45,rpe:['6','7','7']},
+    s3:{sets:3,reps:['12/侧','12/侧','12/侧'],rest:45,rpe:['7','7','7']},
+    target:'核心稳定 · 腰贴地',
+    cue:'全程<b>腰压地</b>（想象皮带扣拉向肋骨）——腰一旦离地本组作废；呼气伸<b>对侧</b>手脚（右手配左腿），吸气收回。',
+    breathing:'伸展呼气、收回吸气',
+    caution:['腰离地是唯一失败标准','动作要慢，快了就是甩'],errors:['腰拱起','过快','憋气']},
+  sideBridge:{name:'侧桥',en:'Side Bridge',icon:'core',anim:'sidebridge',unit:'time',base:null,ramp:0,
+    s1:{sets:2,reps:['25s/侧','25s/侧'],rest:45,rpe:['6','6']},
+    s2:{sets:3,reps:['30s/侧','30s/侧','30s/侧'],rest:45,rpe:['6','7','7']},
+    s3:{sets:3,reps:['40s/侧','40s/侧','45s/侧'],rest:45,rpe:['7','7','8']},
+    target:'腹斜肌 · 腰方肌',
+    cue:'髋不塌不翘，<b>下方腰侧有收缩感</b>才算数；塌了立即结束该组。',
+    breathing:'全程自然呼吸',caution:['塌腰即结束'],errors:['塌髋','耸肩','憋气']},
+  floorPress:{name:'哑铃地板卧推',en:'DB Floor Press',icon:'push',anim:'floorpress',unit:'db',base:'floorPress',ramp:1,
+    s1:{sets:3,reps:[10,10,12],rest:120,rpe:['6','7','7']},
+    s2:{sets:4,reps:[10,10,8,8],rest:120,rpe:['7','7','8','8']},
+    s3:{sets:4,reps:[8,8,6,6],rest:120,rpe:['7','8','8','8']},
+    target:'胸大肌 · 三头',
+    setup:'仰卧垫上，膝弯双脚踩地，哑铃在胸口正上方。',
+    cue:'<b>手肘张开的角度</b>：从头顶往下看自己，<b>上臂和躯干的夹角约 45°</b>（像一支箭斜插进腋窝——既不贴紧身体也不平举到与肩齐平）。下降时<b>前臂始终垂直地面</b>，大臂轻轻碰到地面（小臂和大臂此时约弯成 90°）马上推起，不在地上停；肩胛全程压地；手腕中立压掌根。',
+    breathing:'下放吸气、推起呼气',
+    caution:['地板天然限制幅度正好护肩——<b>不要加垫子增加幅度</b>','肘外展 90° 会撞击肩前侧','哑铃互碰易失衡'],errors:['肘外展过大','耸肩','哑铃偏头侧']},
+  dbRow:{name:'哑铃单臂划船',en:'Single-Arm DB Row',icon:'pull',anim:'dbrow',unit:'db1',base:'dbRow',ramp:0,
+    s1:{sets:3,reps:['10/侧','10/侧','12/侧'],rest:90,rpe:['6','7','7']},
+    s2:{sets:4,reps:['10/侧','10/侧','8/侧','8/侧'],rest:90,rpe:['7','7','8','8']},
+    s3:{sets:4,reps:['8/侧','8/侧','6/侧','6/侧'],rest:90,rpe:['7','8','8','8']},
+    target:'背阔 · 中背',
+    cue:'把哑铃拉到<b>裤兜口的位置</b>（不是胸口）；<b>躯干不许旋转</b>，肩膀保持与地面平行。',
+    breathing:'拉起呼气、下放吸气（3 秒）',
+    caution:['身体扭转是最常见错误','拉向胸口背阔刺激掉一半','无支撑时不要用大重量'],errors:['身体扭转','拉向胸口','下放太快']},
+  bandPD:{name:'弹力带高位下拉',en:'Band Pulldown',icon:'pull',anim:'bandpd',unit:'band',base:null,ramp:0,
+    s1:{sets:3,reps:[15,15,15],rest:90,rpe:['6','6','7']},
+    s2:{sets:3,reps:[15,15,12],rest:90,rpe:['7','7','7']},
+    s3:{sets:3,reps:[15,12,10],rest:90,rpe:['7','8','8']},
+    target:'背阔 · 大圆肌',
+    cue:'先<b>沉肩</b>（先耸肩再让肩膀掉下去）再下拉到锁骨，肘尖朝地；带子过头不吃力才算握距对。',
+    breathing:'下拉呼气、回放吸气（2 秒）',
+    caution:['不要靠身体后仰借力','握太窄会挤压肩关节'],errors:['耸肩','回放过快','后仰借力']},
+  shoulderPress:{name:'哑铃肩推（先坐姿）',en:'DB Shoulder Press',icon:'push',anim:'shoulderpress',unit:'db',base:'shoulderPress',ramp:0,
+    s1:{sets:3,reps:[10,10,12],rest:90,rpe:['6','7','7']},
+    s2:{sets:3,reps:[10,10,8],rest:90,rpe:['7','7','8']},
+    s3:{sets:4,reps:[10,8,8,6],rest:90,rpe:['7','8','8','8']},
+    target:'三角肌前中束 · 三头',
+    setup:'W1–8 <b>坐姿</b>（背靠椅背），W9 起换站姿。',
+    cue:'<b>肋骨不外翻、腰椎不过伸</b>——一挺肚子就说明重量大了；哑铃贴着耳朵侧面向上推（轨迹是一条垂直线，不要向前画弧），下放到耳朵侧、肘略低于肩。',
+    breathing:'推起呼气、下放吸气。<b>肩推憋气对血压影响最大，你尤其注意。</b>',
+    caution:['挺腰是站姿肩推最常见的代偿','下放不要低于耳侧太多','两侧不对称先降重量'],errors:['挺腰借力','轨迹偏头前','下放太快']},
+  lateralRaise:{name:'哑铃侧平举',en:'DB Lateral Raise',icon:'push',anim:'lateralraise',unit:'db',base:'lateralRaise',ramp:0,
+    s1:{sets:2,reps:[15,15],rest:60,rpe:['6','6']},
+    s2:{sets:3,reps:[15,15,15],rest:60,rpe:['7','7','7']},
+    s3:{sets:3,reps:[15,15,12],rest:60,rpe:['7','8','8']},
+    target:'三角肌中束',
+    cue:'抬到<b>与肩同高即停</b>；想象「用肘引领」而不是用手腕拎；靠墙站可纠正摆荡。',
+    breathing:'抬起呼气、下放吸气（3 秒）',
+    caution:['<b>重量过大必然耸肩借力</b>——4–6kg 就够，宁可轻','抬过肩高会让斜方接管'],errors:['耸肩','摆荡借力','抬过肩']},
+  legPress:{name:'腿举',en:'Leg Press',icon:'squat',anim:'legpress',unit:'mach',base:'legPress',ramp:1,
+    s1:{sets:3,reps:[12,12,12],rest:150,rpe:['6','7','7']},
+    s2:{sets:4,reps:[12,10,10,8],rest:150,rpe:['7','7','8','8']},
+    s3:{sets:4,reps:[10,8,8,8],rest:150,rpe:['7','8','8','8']},
+    target:'股四头 · 臀 · 腘绳',
+    setup:'座调到「膝屈 90° 时腰仍贴紧靠背」——<b>腰一离开靠背就是座位太近</b>；双脚与肩同宽踩踏板中上部。',
+    cue:'<b>回落到膝盖弯成约 90° 就止住</b>（再深臀部就会离开靠背），臀不离背；蹬起时膝盖留一点弯曲、不锁死；全程膝盖方向跟脚尖一致。',
+    breathing:'蹬起呼气、回落吸气（3 秒），不靠惯性弹',
+    caution:['<b>回落过深臀离背→腰椎受压</b>，这是腿举最常见的腰痛来源','膝锁死+大重量=超伸风险','不要用手推膝盖帮忙'],errors:['座位太近','只蹬半程','脚位过高/过低']},
+  smithSquat:{name:'史密斯深蹲',en:'Smith Squat',icon:'squat',anim:'smithsquat',unit:'smith',base:'smithSquat',ramp:1,
+    s1:{sets:3,reps:[10,10,10],rest:150,rpe:['6','7','7']},
+    s2:{sets:4,reps:[8,8,8,6],rest:150,rpe:['7','7','8','8']},
+    s3:{sets:4,reps:[8,6,6,6],rest:150,rpe:['8','8','8','8']},
+    target:'股四头 · 臀大肌',
+    setup:'杠压<b>斜方肌上部</b>不是颈椎；双脚与肩同宽略外八；<b>安全销调到略低于最低点</b>——顶不起来可以直接放杠。',
+    cue:'吸气收腹后<b>屈髋向后坐</b>——想象身后有一把看不见的椅子，臀部先往后找它，<b>不是膝盖先往前跪</b>；下到大腿与地面平行即停；膝盖方向跟脚尖一致、不内扣；脚跟发力站起，最高点臀部收紧但不顶腰。',
+    breathing:'下蹲吸气、站起呼气，全程腹压保持，<b>绝不憋气顶</b>——你舒张压 97，闭气会让血压瞬间冲高',
+    caution:['膝内扣是最常见伤膝原因，想着「把地面向外掰开」','脚跟离地=踝活动度不够，垫 2cm 杠铃片并每天做踝背屈拉伸','固定轨迹不练稳定肌，不要当唯一腿动作'],errors:['低头看地','膝先动','先抬臀再伸膝']},
+  legCurl:{name:'坐姿腿弯举',en:'Seated Leg Curl',icon:'hinge',anim:'legcurl',unit:'mach',base:'legCurl',ramp:0,
+    s1:{sets:3,reps:[12,12,15],rest:90,rpe:['6','7','7']},
+    s2:{sets:3,reps:[12,12,12],rest:90,rpe:['7','7','8']},
+    s3:{sets:4,reps:[12,12,10,10],rest:90,rpe:['7','8','8','8']},
+    target:'腘绳肌',
+    setup:'膝轴心对准器械转轴；大腿压杆压紧。',
+    cue:'<b>臀不离座</b>；卷到最大幅度顶端停 1 秒；<b>回放 3 秒</b>——离心阶段才是长肌肉的地方。',
+    breathing:'卷起呼气、放回吸气',
+    caution:['<b>这是你原计划完全缺失的动作</b>——腘绳弱是膝不稳和腰代偿的直接原因','臀抬起借力就降重量'],errors:['幅度一半','回放太快','用腰压']},
+  pulldown:{name:'高位下拉',en:'Lat Pulldown',icon:'pull',anim:'pulldown',unit:'mach',base:'pulldown',ramp:1,
+    s1:{sets:3,reps:[12,12,12],rest:120,rpe:['6','7','7']},
+    s2:{sets:4,reps:[12,10,10,8],rest:120,rpe:['7','7','8','8']},
+    s3:{sets:4,reps:[10,8,8,8],rest:120,rpe:['7','8','8','8']},
+    target:'背阔 · 大圆肌',
+    setup:'大腿垫压紧大腿——不压住重量一大你就会被拉起来；握距略宽于肩正握。',
+    cue:'先<b>沉肩</b>（技巧：先耸一下肩，再让肩膀整个掉下去——那个掉下去的位置就是沉肩）再拉；横杆拉到<b>锁骨到胸口上沿</b>这一段，肘尖朝向地面而不是向后翻；后仰不超过 15°。',
+    breathing:'下拉呼气、回放吸气（2–3 秒）',
+    caution:['拉到颈后是旧式做法，肩关节风险高，不要做','耸肩拉=斜方代偿，先沉肩','握太窄变二头主导'],errors:['手臂先发力','回放过快','握太窄']},
+  row:{name:'坐姿划船',en:'Seated Cable Row',icon:'pull',anim:'row',unit:'mach',base:'row',ramp:0,
+    s1:{sets:3,reps:[12,12,12],rest:120,rpe:['6','7','7']},
+    s2:{sets:4,reps:[12,10,10,8],rest:120,rpe:['7','7','8','8']},
+    s3:{sets:4,reps:[10,8,8,8],rest:120,rpe:['7','8','8','8']},
+    target:'中背 · 菱形肌',
+    cue:'拉向<b>肚脐</b>不是胸口；最紧时<b>肩胛向中间夹 1 秒</b>；躯干摆动 ≤10°。',
+    breathing:'拉回呼气、送出吸气（3 秒）',
+    caution:['大幅摇摆借力=练腰了','耸肩拉会喧宾夺主给斜方上部','回放时弓背'],errors:['腰后仰带重量','肘外张','回放弓背']},
+  calf:{name:'站姿提踵',en:'Calf Raise',icon:'calf',anim:'calf',unit:'db',base:'calf',ramp:0,
+    s1:{sets:2,reps:[15,15],rest:60,rpe:['6','6']},
+    s2:{sets:3,reps:[15,15,15],rest:60,rpe:['7','7','7']},
+    s3:{sets:3,reps:[15,15,20],rest:60,rpe:['7','8','8']},
+    target:'小腿三头肌',
+    cue:'踮到<b>最高点停 2 秒</b>；下放到脚跟低于平面有拉伸感；3 秒下 2 秒上。',
+    breathing:'踮起呼气、下放吸气',
+    caution:['弹震式快做只练跟腱弹性不练肌肉','幅度不足等于白练'],errors:['幅度不足','过快','屈膝借力']},
+  chestPress:{name:'坐姿推胸机',en:'Seated Chest Press',icon:'push',anim:'chestpress',unit:'perSide',base:'chestPress',ramp:1,
+    s1:{sets:3,reps:[12,12,12],rest:120,rpe:['6','7','7']},
+    s2:{sets:4,reps:[12,10,10,8],rest:120,rpe:['7','7','8','8']},
+    s3:{sets:4,reps:[10,8,8,8],rest:120,rpe:['7','8','8','8']},
+    target:'胸大肌 · 三头',
+    setup:'座椅高度调到把手与<b>乳头连线</b>齐平——太高变练肩、太低压肩前侧。',
+    cue:'肩胛向后收紧贴住靠背挺胸；<b>手肘别抬太平</b>——上臂和躯干保持约 45° 夹角（斜着向下张开，既不夹紧身体也不抬到与肩齐平，那是撞肩的姿势）；推到手臂接近伸直但不锁死；手腕中立压掌根。',
+    breathing:'推出呼气、回放吸气（3 秒）',
+    caution:['肩膀前伸去够把手会把压力转到肩关节','肘完全外展 90° 会撞击肩前侧'],errors:['座椅高度不对','耸肩','回放过快']},
+  shoulderPressM:{name:'坐姿肩推机',en:'Machine Shoulder Press',icon:'push',anim:'shoulderpress',unit:'perSide',base:'shoulderPressM',ramp:0,
+    s1:{sets:3,reps:[10,10,10],rest:90,rpe:['6','7','7']},
+    s2:{sets:3,reps:[10,10,8],rest:90,rpe:['7','7','8']},
+    s3:{sets:4,reps:[10,8,8,8],rest:90,rpe:['7','8','8','8']},
+    target:'三角肌前中束 · 三头',
+    setup:'靠背调到把手与耳齐平；背贴靠背不挺腰。',
+    cue:'<b>腰椎不过伸</b>——挺肚子就说明重量大了；沿耳侧推起，下放到肘略低于肩。',
+    breathing:'推起呼气、下放吸气。<b>肩推憋气对血压影响最大。</b>',
+    caution:['居家肩推练满 8 周后再上这台器械','两侧不对称先降重量'],errors:['挺腰','下放过深','单侧代偿']},
+  triceps:{name:'绳索三头下压',en:'Triceps Pushdown',icon:'push',anim:'triceps',unit:'mach',base:'triceps',ramp:0,
+    s1:{sets:2,reps:[12,12],rest:60,rpe:['6','6']},
+    s2:{sets:3,reps:[12,12,12],rest:60,rpe:['7','7','7']},
+    s3:{sets:3,reps:[12,10,10],rest:60,rpe:['7','8','8']},
+    target:'肱三头肌',
+    cue:'<b>肘不动</b>只有前臂动；顶端不完全放松保持张力。',
+    breathing:'下压呼气、回放吸气',
+    caution:['肘飘离身体=肩代偿'],errors:['肘前后移动','身体前倾借力','回放过快']},
+  bicepCurl:{name:'哑铃弯举',en:'DB Curl',icon:'pull',anim:'bicepcurl',unit:'db',base:'bicepCurl',ramp:0,
+    s1:{sets:2,reps:[12,12],rest:60,rpe:['6','6']},
+    s2:{sets:3,reps:[12,12,12],rest:60,rpe:['7','7','7']},
+    s3:{sets:3,reps:[12,12,10],rest:60,rpe:['7','8','8']},
+    target:'肱二头肌',
+    cue:'<b>肘固定不动</b>不甩不摆；顶端挤 1 秒。',
+    breathing:'弯起呼气、下放吸气（3 秒）',
+    caution:['身体后仰借力=重量太大'],errors:['甩动','肘前移','下放过快']},
+  coreCable:{name:'绳索卷腹',en:'Cable Crunch',icon:'core',anim:'corecable',unit:'mach',base:'coreCable',ramp:0,
+    s1:{sets:2,reps:[12,12],rest:60,rpe:['6','6']},
+    s2:{sets:3,reps:[12,12,12],rest:60,rpe:['7','7','7']},
+    s3:{sets:3,reps:[15,15,15],rest:60,rpe:['7','7','8']},
+    target:'腹直肌',
+    cue:'<b>卷的是脊柱不是弯髋</b>；臀部保持固定不动。',
+    breathing:'卷起呼气、回放吸气',
+    caution:['用髋发力变成鞠躬=腹肌没练到'],errors:['髋部发力','幅度过大','憋气']},
+  /* —— 热身与恢复动作（zone:warm）—— */
+  march:{name:'原地踏步',en:'March in Place',icon:'warm',anim:'march',zone:'warm',unit:'time',base:null,ramp:0,
+    s1:{sets:1,reps:['2 分钟'],rest:0,rpe:['3']},s2:null,s3:null,
+    target:'升温 · 心率起步',
+    steps:["站直，原地抬起左腿：大腿抬到与地面约 45°，小腿自然下垂","左脚前掌轻落地的同时换抬右腿——<b>每秒 2 步（100–120 步/分钟）</b>","手臂像走路一样对侧自然摆动（抬左腿时摆右手）","持续 2 分钟，直到微微发热、呼吸略快"],
+    cue:'<b>步频约每秒 2 步（100–120 步/分钟）</b>；抬腿到大腿与地面约 45°，对侧手臂自然摆动；前脚掌轻落地，脚跟不重砸。做完应微微发热。',
+    breathing:'鼻子吸气、嘴巴呼气，节奏跟着步频',caution:['这是升温用的，别做成高抬腿冲刺'],errors:['步频忽快忽慢','落地重重砸脚']},
+  catcow:{name:'猫牛式',en:'Cat-Cow',icon:'warm',anim:'catcow',zone:'warm',unit:'body',base:null,ramp:0,
+    s1:{sets:1,reps:['8 次'],rest:0,rpe:['3']},s2:null,s3:null,
+    target:'脊柱活动度 · 唤醒腰背',
+    steps:["四点跪姿：<b>手在肩正下方、膝在髋正下方</b>，小腿平放地面","吸气：塌腰、抬头看斜上方、臀部翘起（牛式），停 1 秒","呼气：拱背、低头看肚脐、收腹（猫式），停 1 秒","缓慢交替 8 次——像猫伸懒腰，全程 2 秒一个方向"],
+    cue:'<b>四点跪姿：手在肩正下方、膝在髋正下方</b>。吸气时塌腰、抬头、臀部翘起（牛式）；呼气时拱背、低头、收腹（猫式）——像猫伸懒腰。<b>2 秒一个方向，全程慢</b>。',
+    breathing:'吸气塌腰（牛）、呼气拱背（猫）',caution:['手腕疼就在掌下垫毛巾或用拳头撑','动作慢，快了等于没做'],errors:['只动头不动脊柱','速度太快','憋气']},
+  kneepushup:{name:'跪姿俯卧撑（热身）',en:'Knee Push-up',icon:'warm',anim:'kneepushup',zone:'warm',unit:'body',base:null,ramp:0,
+    s1:{sets:1,reps:['8 次'],rest:0,rpe:['4']},s2:null,s3:null,
+    target:'唤醒胸 · 肩 · 手臂',
+    steps:["跪姿：膝着地，两手撑地<b>略宽于肩（约 1.2 倍肩宽）</b>，手放在<b>胸部正下方</b>（不是下巴也不是腹部）","收腹，从头到膝保持一条直线","弯肘下降到<b>胸口离地一拳</b>（前臂全程垂直地面）","推起回到起始位，8 次——轻松做完，这是热身不是正式组"],
+    cue:'<b>手略宽于肩（约 1.2 倍肩宽），手放在胸部正下方</b>（不是下巴也不是腹部）。膝为轴，从头到膝一条直线；下降到<b>胸口离地一拳</b>即推起。',
+    breathing:'下降吸气、推起呼气',caution:['这是热身不是正式组——轻松做，不做到累','塌腰=核心松了，收腹重来'],errors:['手位偏上（下巴处）','塌腰','速度太快']},
+  hip9090:{name:'90/90 坐姿转髋',en:'90/90 Hip Switch',icon:'warm',anim:'hip9090',zone:'warm',unit:'body',base:null,ramp:0,
+    s1:{sets:1,reps:['8 次/侧'],rest:0,rpe:['3']},s2:null,s3:null,
+    target:'髋关节内旋外旋 · 深蹲前必做',
+    steps:["坐在垫上：左腿在体前横放（屈膝约 90°、小腿指向右侧），右腿屈膝 90° 收在体侧、小腿指向后","双手在身后轻撑地，保持上身直立、<b>双臀贴地</b>","保持双脚位置不动，用<b>转髋</b>把身体左右交替摆向另一侧，8 次/侧","幅度以双臀不掀开为限——掀了就说明转太快"],
+    cue:'坐地，前腿屈 90° 横放体前，后腿屈 90° 收在体侧，两小腿都指向天。保持<b>双臀贴地不掀</b>，用转髋把两腿左右交替摆到另一侧。慢，8 次/侧。',
+    breathing:'转身时呼气',caution:['双臀离地=幅度太大','膝盖疼就减小角度'],errors:['臀部掀起来','用手猛搬腿','速度过快']},
+  bandShoulder:{name:'弹力带绕肩',en:'Band Pass-Through',icon:'warm',anim:'bandpull',zone:'warm',unit:'body',base:null,ramp:0,
+    s1:{sets:1,reps:['15 次×2'],rest:30,rpe:['3']},s2:null,s3:null,
+    target:'肩关节灵活性 · 胸椎',
+    steps:["双手<b>宽握</b>弹力带，手臂伸直举在体前","手臂保持伸直不弯肘，把带子从体前<b>绕过头顶到身后</b>，再原路绕回","全程肩膀下沉不耸肩；卡住就立刻放宽握距","15 次为 1 组，共 2 组"],
+    cue:'<b>握距要够宽</b>——让带子能过头而不吃力；手臂全程伸直，带子从体前<b>绕过头顶到身后</b>再绕回来。肩膀下沉不耸肩。',
+    breathing:'自然呼吸不憋',caution:['握太窄会强行挤压肩关节——一旦卡住立刻放宽','耸肩做等于没做'],errors:['握距过窄','耸肩','屈肘代偿']},
+  extRot:{name:'肩外旋（肩袖激活）',en:'Shoulder External Rotation',icon:'warm',anim:'extrot',zone:'warm',unit:'body',base:null,ramp:0,
+    s1:{sets:1,reps:['12 次/侧'],rest:30,rpe:['3']},s2:null,s3:null,
+    target:'肩袖（冈下肌）· 稳定肩关节',
+    steps:["站姿，一侧肘<b>夹紧肋骨</b>，前臂抬起与地面平行（指向前方）","保持肘贴肋不动，前臂向外旋转到手背朝下——像慢慢拧开门把手","缓慢转回起点；12 次/侧；可捏轻弹力带增加一点阻力","全程应无痛；肘一飘离肋骨立即纠正"],
+    cue:'<b>肘夹紧肋骨不动</b>，前臂抬起与地面平行后，向<b>外</b>旋转到手背朝下再慢慢转回——像打开一扇门把手。可持轻弹力带或空手。',
+    breathing:'外旋呼气、转回吸气',caution:['肘飘离身体=肩在代偿','疼痛即停——这动作应该无痛'],errors:['肘外飘','身体后仰','幅度过大']},
+  wallAngel:{name:'靠墙天使',en:'Wall Angel',icon:'warm',anim:'wallangel',zone:'warm',unit:'body',base:null,ramp:0,
+    s1:{sets:1,reps:['10 次×2'],rest:30,rpe:['3']},s2:null,s3:null,
+    target:'胸椎 · 改善圆肩驼背',
+    steps:["后背贴墙：<b>后脑、胸椎、臀部、脚跟四点贴墙</b>，双脚离墙约一脚距离","双手举向墙呈「W」：肘与手背都贴墙","手肘与手背<b>不離墙</b>，缓慢滑到头顶呈「Y」，再滑回「W」","10 次为 1 组，共 2 组"],
+    cue:'后背贴墙（后脑、胸椎、臀、脚跟四点贴墙）；双手举墙呈"W"，<b>手肘与手背全程贴墙</b>缓慢滑到头顶呈"Y"再滑回。10 次×2 组。',
+    breathing:'上滑吸气、下滑呼气',caution:['手背或肘离墙就停止上滑','肩部刺痛立即停止'],errors:['手离墙','塌腰挺肚','抬头']},
+  foamExt:{name:'泡沫轴胸椎伸展',en:'Thoracic Extension',icon:'warm',anim:null,zone:'warm',unit:'body',base:null,ramp:0,
+    s1:{sets:1,reps:['8 次'],rest:0,rpe:['3']},s2:null,s3:null,
+    target:'胸椎活动度 · 深蹲前必备',
+    steps:["泡沫轴<b>横垫在肩胛下缘（上背）——绝对不能垫腰</b>","双手抱头保护颈椎，膝弯曲稳定身体","以泡沫轴为支点，缓慢向后仰 8 次（每次 2 秒）","再沿上背上下滚 60 秒"],
+    cue:'泡沫轴<b>横垫在肩胛下缘（不是腰！）</b>，双手抱头，以轴为支点缓慢向后仰 8 次，每次 2 秒；然后沿上背滚 60 秒。',
+    breathing:'后仰吸气、还原呼气',caution:['轴不能垫在腰椎——腰会受伤','后仰幅度以舒适为限'],errors:['轴垫错位置','后仰过猛','用颈发力']},
+  treadmillWarm:{name:'跑步机快走（热身）',en:'Treadmill Warm-up',icon:'warm',anim:null,zone:'warm',unit:'time',base:null,ramp:0,
+    s1:{sets:1,reps:['5 分钟'],rest:0,rpe:['3']},s2:null,s3:null,
+    target:'升温 · 心肺预备',
+    steps:["上跑步机，<b>速度调 3–4（km/h）、坡度 0</b>","正常摆臂快走 5 分钟","达标感觉：微微出汗、呼吸略快但能完整说话","结束后下机，直接进入后面的热身动作"],
+    cue:'<b>速度 3–4（km/h），坡度 0</b>，正常摆臂快走。达标感觉：<b>微微出汗、呼吸略快但能完整说话</b>。不要跑、不要加坡。',
+    breathing:'自然呼吸',caution:['热身阶段就喘=速度太快，降一档'],errors:['直接跑起来','坡度拉太高','边走边看手机摔倒']},
+  barWarm:{name:'主项热身组（空杆/半重）',en:'Ramp-up Set',icon:'warm',anim:null,zone:'warm',unit:'mach',base:null,ramp:0,
+    s1:{sets:1,reps:['见当日计划'],rest:60,rpe:['4']},s2:null,s3:null,
+    target:'第一个正式动作前必做',
+    steps:["找到今天<b>第一个正式动作</b>的工作重量（参数页）","用空杆（或该重量的 50%）标准做 8 次","加到 75% 做 5 次，间歇 60 秒","然后开始第一正式组——这是防第一组拉伤的关键"],
+    cue:'用<b>空杆（或工作重量的 50%）做 8 次、75% 做 5 次</b>，认真走完整动作轨迹。这是防止第一组就拉伤的关键，<b>最容易漏</b>。',
+    breathing:'发力呼气、还原吸气',caution:['递增组不是正式组——别在这里逞强加重量'],errors:['直接上工作重量','递增组做到力竭']},
+  /* —— 拉伸与放松（zone:stretch）—— */
+  latStretch:{name:'背阔肌拉伸',en:'Lat Stretch',icon:'stretch',anim:'latstretch',zone:'stretch',unit:'time',base:null,ramp:0,
+    s1:{sets:1,reps:['30s×2'],rest:15,rpe:['2']},s2:null,s3:null,
+    target:'背阔肌 · 训练后必做',
+    steps:["跪姿，把凳子（或稳固矮物）放在身体前方","双手向前扶在凳面上，<b>臀部向后坐</b>，胸口向地面方向下压","腋窝下方到腰侧有拉伸感，保持 30 秒","休息 15 秒后重复 1 次"],
+    cue:'跪姿，把凳子（或稳固矮物）放在身体前方；<b>双手向前扶在凳面上、臀部向后坐</b>，让胸口向地面方向下压——腋窝下方到腰侧会有明显的拉伸感。<b>保持 30 秒 × 2 次</b>，两次之间休息 15 秒。',
+    breathing:'深慢呼吸：每次呼气让胸口再沉一点点，不要憋气',
+    caution:['拉伸感是「紧绷的酸」，出现刺痛立即减小幅度','腰不要塌下去'],errors:['只压腰不压背阔','臀部没向后坐','憋气']},
+  hamStretch:{name:'腘绳肌拉伸',en:'Hamstring Stretch',icon:'stretch',anim:'hamstretch',zone:'stretch',unit:'time',base:null,ramp:0,
+    s1:{sets:1,reps:['30s×2'],rest:15,rpe:['2']},s2:null,s3:null,
+    target:'大腿后侧 · 腘绳肌',
+    steps:["坐在垫上，<b>双腿伸直并拢向前</b>","背挺直，从髋部开始向前折叠（不是弓背用头去够）","手够不到脚就扶小腿——大腿后侧有拉伸感即可","保持 30 秒，呼气时再多折一点；共 2 次"],
+    cue:'坐在垫上，<b>双腿伸直并拢向前</b>；背挺直，从髋部开始向前折叠（不是弓着背用头去够）——大腿后侧有拉伸感即可，<b>保持 30 秒 × 2 次</b>。手够不到脚就扶小腿，循序渐进。',
+    breathing:'每次呼气再往前多折一点点',
+    caution:['<b>背挺直是关键</b>——弓背拉伸的是腰不是腘绳','出现刺痛立即回位'],errors:['弓背够脚','膝盖弯曲借力','弹震式下压']},
+  gluteStretch:{name:'臀肌 4 字拉伸',en:'Glute Figure-4 Stretch',icon:'stretch',anim:null,zone:'stretch',unit:'time',base:null,ramp:0,
+    s1:{sets:1,reps:['30s×2/侧'],rest:15,rpe:['2']},s2:null,s3:null,
+    target:'臀大肌 · 深蹲后必做',
+    steps:["仰卧，把左脚踝搭到右膝上，摆成「4」字","双手抱住右大腿后侧，向胸口方向拉","左臀部出现拉伸感，保持 30 秒","换边重复；共 2 次/侧"],
+    cue:'仰卧，<b>把左脚踝搭到右膝上</b>形成"4"字；双手抱住右大腿后侧向胸口拉——左臀部有拉伸感。<b>保持 30 秒 × 2 次/侧</b>，换边重复。',
+    breathing:'拉向胸口时呼气',
+    caution:['脖子放松贴地，不要抬头用力'],errors:['抬头用力','拉的腿离胸口太远没有拉伸感']},
+  hipFlexStretch:{name:'髋屈肌弓步拉伸',en:'Hip Flexor Stretch',icon:'stretch',anim:'hipflex',zone:'stretch',unit:'time',base:null,ramp:0,
+    s1:{sets:1,reps:['30s×2/侧'],rest:15,rpe:['2']},s2:null,s3:null,
+    target:'髋屈肌 · 久坐人群必做',
+    steps:["弓步：前腿屈膝约 90°，后腿膝部着地向后","<b>收紧后腿那侧的臀部</b>，骨盆微微后倾","髋部缓慢向前送——后腿大腿前侧上方（髋前侧）出现拉伸感","保持 30 秒/侧，换边；共 2 次/侧"],
+    cue:'弓步：前腿屈膝约 90°、后腿膝部着地向后；<b>收紧后腿那侧的臀部</b>、骨盆微微后倾，然后<b>髋部缓慢向前送</b>——后腿大腿前侧上方（髋前侧）有拉伸感。<b>保持 30 秒 × 2 次/侧</b>。',
+    breathing:'髋前送时呼气',
+    caution:['后腰不要跟着塌下去——先夹臀再送髋','膝盖着地垫软垫'],errors:['塌腰代偿','前膝超过脚尖太多','没有夹臀']},
+  chestStretch:{name:'胸大肌门框拉伸',en:'Doorway Chest Stretch',icon:'stretch',anim:'cheststretch',zone:'stretch',unit:'time',base:null,ramp:0,
+    s1:{sets:1,reps:['30s×2/侧'],rest:15,rpe:['2']},s2:null,s3:null,
+    target:'胸大肌 · 推类训练后必做',
+    steps:["站在门框旁，<b>前臂贴住门框、肘略高于肩</b>","身体缓慢向前转、远离手臂","胸前侧（靠近肩的位置）出现拉伸感","保持 30 秒/侧，换边；共 2 次/侧"],
+    cue:'站在门框旁，<b>前臂贴住门框、肘略高于肩</b>；<b>身体缓慢向前转、远离手臂</b>——胸前侧（靠近肩的位置）有拉伸感。<b>保持 30 秒 × 2 次/侧</b>。',
+    breathing:'身体前转时呼气',
+    caution:['肩前侧刺痛立即减小角度','肘不要低于肩太多'],errors:['转体过猛','耸肩','幅度太大拉到疼痛']},
+  quadStretch:{name:'股四头肌拉伸',en:'Quad Stretch',icon:'stretch',anim:null,zone:'stretch',unit:'time',base:null,ramp:0,
+    s1:{sets:1,reps:['30s×2/侧'],rest:15,rpe:['2']},s2:null,s3:null,
+    target:'大腿前侧 · 腿类训练后',
+    steps:["侧卧（或扶墙站立），上侧手抓同侧脚踝","脚跟向臀部方向拉，让膝盖指向地面","大腿前侧出现拉伸感，保持 30 秒","换边重复；共 2 次/侧"],
+    cue:'侧卧或扶墙站立，<b>同侧手抓脚踝向臀部方向拉</b>，让脚跟靠近臀部——大腿前侧有拉伸感。<b>保持 30 秒 × 2 次/侧</b>。',
+    breathing:'拉起时呼气',
+    caution:['腰不要跟着弯——收腹保持骨盆中立','膝盖有不适就减小幅度'],errors:['塌腰借力','膝盖外撇']},
+  deltStretch:{name:'肩部横臂拉伸',en:'Cross-body Shoulder Stretch',icon:'stretch',anim:null,zone:'stretch',unit:'time',base:null,ramp:0,
+    s1:{sets:1,reps:['30s×2/侧'],rest:15,rpe:['2']},s2:null,s3:null,
+    target:'三角肌后侧 · 肩部放松',
+    steps:["站姿，一只手臂横过胸前","另一只手扣住它的手肘，向胸口方向轻拉","肩外侧出现拉伸感，保持 30 秒","换边重复；共 2 次/侧"],
+    cue:'站姿，<b>一只手臂横过胸前</b>，另一只手扣住它的手肘向胸口方向轻拉——肩外侧有拉伸感。<b>保持 30 秒 × 2 次/侧</b>。',
+    breathing:'自然呼吸',
+    caution:['不要用力过猛把手肘压到疼痛'],errors:['耸肩','身体跟着转']},
+  tricepStretch:{name:'三头肌拉伸',en:'Triceps Stretch',icon:'stretch',anim:null,zone:'stretch',unit:'time',base:null,ramp:0,
+    s1:{sets:1,reps:['30s×2/侧'],rest:15,rpe:['2']},s2:null,s3:null,
+    target:'肱三头肌 · 臂部训练后',
+    steps:["一只手臂举过头顶，弯肘让手掌落到背后肩胛之间","另一只手扣住它的手肘，向内、向下轻拉","大臂后侧出现拉伸感，保持 30 秒","换边重复；共 2 次/侧"],
+    cue:'站姿或坐姿，<b>一只手臂举过头顶、弯曲让手掌落到背后肩胛之间</b>；另一只手扣住它的手肘向内、向下轻拉——大臂后侧有拉伸感。<b>保持 30 秒 × 2 次/侧</b>。',
+    breathing:'下压手肘时呼气',
+    caution:['只拉到轻微紧绷，不要压到疼痛'],errors:['压头代偿','幅度过大']},
+  plfrog:{name:'平板支撑',en:'Plank',icon:'core',anim:'plank',zone:'core',unit:'time',base:null,ramp:0,
+    s1:{sets:1,reps:['20–30s'],rest:60,rpe:['6']},s2:null,s3:null,
+    target:'腹横肌 · 核心',
+    cue:'前臂撑地，肘在肩正下方；收腹、夹臀，<b>肩-髋-踝成一条直线</b>；正常呼吸不憋气。腰一塌或臀一翘立刻结束。',
+    breathing:'全程自然呼吸，绝不憋气',caution:['30 秒标准 &gt; 2 分钟塌腰'],errors:['塌腰','撅臀','憋气']}
 };
 
-var MENU=[
-['周一','燕麦+蛋+脱脂奶','苹果','杂粮饭+鸡胸+西兰花','无糖酸奶','杂粮+深海鱼+菠菜'],
-['周二','全麦面包+蛋+奶','樱桃（助尿酸）','糙米+瘦牛肉适量+青菜','坚果一小把','杂粮+豆腐+海带'],
-['周三','燕麦+蛋+奶','蓝莓','杂粮+三文鱼（深海鱼）+芦笋','无糖酸奶','杂粮+鸡胸+番茄'],
-['周四','杂粮粥+蛋+奶','梨','糙米+虾适量+油麦菜','坚果一小把','杂粮+豆腐+芹菜'],
-['周五','全麦+蛋+奶','草莓','杂粮+去皮鸡腿肉+西兰花','无糖酸奶','杂粮+鱼+冬瓜'],
-['周六','燕麦+蛋+奶','樱桃','杂粮+瘦猪肉适量+青菜','坚果一小把','【放纵餐】自由选（禁啤酒；酒仅此餐、红酒/烈酒≤1–2杯、前2月不喝）'],
-['周日','全麦+蛋+奶','苹果','杂粮+鱼+蔬菜','无糖酸奶','杂粮+豆腐+绿叶菜（回归清淡）']
-];
+/* ================= 每日课表 ================= */
+var DAYS={
+ mon:{dw:'周一',title:'居家 A · 后链 + 核心',dur:'约40min',place:'home',
+  items:['hipHinge','rdl','gluteBridge','pullupNeg','deadbug','sideBridge'],
+  warm:['march','catcow','hipHinge','bandShoulder'],
+  stretch:['latStretch','hamStretch','gluteStretch','hipFlexStretch'],
+  stretchNote:'泡沫轴：背、臀各滚 60 秒'},
+ wed:{dw:'周三',title:'居家 B · 推 + 拉 + 肩',dur:'约40min',place:'home',
+  items:['floorPress','dbRow','bandPD','shoulderPress','lateralRaise','plfrog'],
+  warm:['march','catcow','kneepushup','bandShoulder'],
+  stretch:['chestStretch','latStretch','deltStretch','hipFlexStretch'],
+  stretchNote:''},
+ sat:{dw:'周六',title:'健身房 A · 下肢主导',dur:'约65min',place:'gym',
+  items:['legPress','smithSquat','legCurl','pulldown','calf','coreCable'],
+  warm:['treadmillWarm','hip9090','foamExt','bandShoulder'],
+  stretch:['quadStretch','hamStretch','gluteStretch','hipFlexStretch','latStretch'],
+  stretchNote:'泡沫轴：背、臀、大腿外侧各滚 60 秒'},
+ sun:{dw:'周日',title:'健身房 B · 上肢主导',dur:'约65min',place:'gym',
+  items:['chestPress','row','shoulderPressM','lateralRaise','triceps','bicepCurl'],
+  warm:['treadmillWarm','barWarm','bandShoulder','extRot'],
+  stretch:['chestStretch','latStretch','tricepStretch','deltStretch'],
+  stretchNote:'泡沫轴：背、肩后侧各滚 60 秒'},
+ tue:{dw:'周二',title:'主动恢复 · 快走',dur:'25–30min',place:'rest',
+  note:'心率控制在「能说话但不能唱歌」。这是降舒张压与内脏脂肪的药，不是减脂手段。'},
+ thu:{dw:'周四',title:'主动恢复 · 拉伸或快走',dur:'20–25min',place:'rest',
+  note:'全身拉伸重点：背阔、胸、髋屈肌、腘绳——对应圆肩与骨盆前倾。'},
+ fri:{dw:'周五',title:'完全休息',dur:'—',place:'rest',
+  note:'让身体吸收这一周的刺激。睡够 7–8 小时，这是单项影响最大的恢复变量。'}
+};
+var TRAIN_KEYS=['mon','wed','sat','sun'];
+var ORDER=['mon','tue','wed','thu','fri','sat','sun'];
+
+/* ================= 重量计算 ================= */
+function stepFor(id){
+  if(id==='smithSquat')return Math.max(2.5,+DB.profile.plateStep||5);
+  if(['legPress','legCurl','pulldown','row','chestPress','shoulderPressM','triceps','coreCable'].indexOf(id)>=0)return 2.5;
+  return Math.max(1,+DB.profile.dumbStep||2);
+}
+function getBase(id){var d=LIB[id];if(!d||!d.base)return null;
+  var v=DB.lifts[d.base];return (v===''||v==null||isNaN(v))?null:+v;}
+/* 重量唯一出口：任何 places 显示重量都必须走这里，禁止外部拼裸 null */
+function fmtLoad(id,w){
+  var d=LIB[id];
+  if(!d)return '—';
+  /* 无需负重的类型先短路，不受 w 是否为 null 影响 */
+  if(d.unit==='body')return '体重';
+  if(d.unit==='band')return '中阻力';
+  if(d.unit==='time')return (w==null||isNaN(w))?'计时':(Math.round(w*10)/10)+'s';
+  if(w==null||isNaN(w))return '⏳ 待回填';
+  var s=stepFor(id),v=Math.round(w/s)*s;
+  if(d.unit==='db1')return (Math.round(v*10)/10)+'kg/臂';
+  if(d.unit==='db')return (Math.round(v*10)/10)+'kg';
+  if(d.unit==='smith'){var bar=+DB.profile.smithBar||15,pl=Math.round((v-bar)/s);
+    return pl>0?bar+'杆+'+pl+'×'+s+'＝'+(Math.round((bar+pl*s)*10)/10):'空杆 '+bar;}
+  if(d.unit==='perSide'){var ps=Math.round(v/s)*s;return ps>0?'每侧 '+(Math.round(ps*10)/10):'⏳ 待回填';}
+  return (Math.round(v*10)/10)+'kg';
+}
+/* 减量周组数：唯一口径（此处与 buildRows 必须共用同一函数，禁止各写一份） */
+function deloadSets(n){return Math.max(1,Math.ceil(n/2));}
+function setsN(id,ph,d){var dd=LIB[id];var pk=PHKEY[ph]||ph;var n=dd[pk]?dd[pk].sets:0;
+  return isDeload(d)?deloadSets(n):n;}
+function buildRows(id,ph,d){
+  var dd=LIB[id],p=dd[PHKEY[ph]||ph];
+  if(!p)return[];
+  var deload=isDeload(d);
+  var wm=deload?0.7:1;
+  var nW=deload?deloadSets(p.sets):p.sets;
+  var base=getBase(id),rows=[];
+  if(dd.ramp&&base!=null){
+    /* 递增组同样要随减量周下调，否则减量周反而比正式组更重 */
+    rows.push({ramp:1,g:'递增①',w:fmtLoad(id,base*0.5*wm),rep:ph==='s1'?10:8,rest:'45s',rpe:'4',nt:'唤醒目标肌群'});
+    rows.push({ramp:1,g:'递增②',w:fmtLoad(id,base*0.75*wm),rep:ph==='s1'?6:5,rest:'60s',rpe:'5',nt:'逐步接近工作重量'});
+  }
+  for(var i=0;i<nW;i++){
+    var last=(i===nW-1),nt=[];
+    if(i===0)nt.push('重量按上一周记录执行；感觉吃力就降一档');
+    if(last&&p.rpe[i]&&parseFloat(p.rpe[i])>=7)nt.push('<b>标准完成全部次数且还有余力 → 下次该动作 +1 档</b>（参数页更新）');
+    rows.push({g:'正式 '+(i+1)+'/'+nW,w:base!=null?fmtLoad(id,base*wm):fmtLoad(id,null),
+      rep:p.reps[i],rest:p.rest+'s',rpe:p.rpe?p.rpe[i]:'7',nt:nt.join('；')});
+  }
+  return rows;
+}
+/* 逐组明细表唯一渲染入口：今日页 / 计划页 / 打印表共用，禁止再内联复制 */
+function renderSetTable(id,ph,d){
+  var rows=buildRows(id,ph,d);
+  if(!rows.length)return '';
+  var t='<div class="setst"><div class="str hd"><div class="g">组次</div><div class="w">重量</div>'
+    +'<div class="r">次数</div><div class="rs">间歇</div><div class="re">RPE</div></div>';
+  rows.forEach(function(r){
+    t+='<div class="str'+(r.ramp?' ramp':'')+'">'
+      +'<div class="g">'+r.g+'</div><div class="w">'+r.w+'</div><div class="r">'+r.rep+'</div>'
+      +'<div class="rs">'+r.rest+'</div><div class="re">'+r.rpe+'</div></div>';});
+  return t+'</div>';
+}
 
 /* ================= 工具 ================= */
-function iso(d){var p=function(n){return String(n).padStart(2,'0')};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
-function phaseOf(d){var wk=Math.floor((d-START)/86400000/7);return wk<12?'s':(wk<34?'m':'l');}
-var PH_TXT={s:'适应期',m:'进阶期',l:'强化期'};
-var PH_FULL={s:'短期·适应期（第1–12周）',m:'中期·进阶期（第13–34周）',l:'长期·强化期（第35–52周）'};
-function dayKey(d){var wd=d.getDay();return (wd>=1&&wd<=5)?ORDER[wd-1]:null;}
-function weekIdx(d){return Math.floor((d-START)/86400000/7);}
-function isDeload(d){var w=weekIdx(d);return w>=0&&(w+1)%6===0;}
-function setsFor(ex,ph,d){return isDeload(d)?Math.max(1,Math.ceil(ex.sets[ph]/2)):ex.sets[ph];}
-function roundsFor(t,ph,d){return isDeload(d)?Math.max(1,Math.ceil(t.rounds[ph]/2)):t.rounds[ph];}
 function loadToday(){try{return JSON.parse(localStorage.getItem('rt_'+iso(new Date()))||'null')}catch(e){return null}}
 function dayRec(d){try{return JSON.parse(localStorage.getItem('rt_'+iso(d))||'null')}catch(e){return null}}
 function isActive(d){var o=dayRec(d);if(!o)return false;var dn=false;
@@ -645,7 +924,7 @@ function isActive(d){var o=dayRec(d);if(!o)return false;var dn=false;
 function calcStreak(){var n=0,d=new Date();if(!isActive(d))d.setDate(d.getDate()-1);
   while(isActive(d)){n++;d.setDate(d.getDate()-1)}return n;}
 function weekDone(){var d=new Date(),mon=new Date(d);mon.setDate(d.getDate()-((d.getDay()+6)%7));var n=0;
-  for(var i=0;i<5;i++){var t=new Date(mon);t.setDate(mon.getDate()+i);if(isActive(t))n++}return n;}
+  TRAIN_KEYS.forEach(function(k){var i=ORDER.indexOf(k);var t=new Date(mon);t.setDate(mon.getDate()+i);if(isActive(t))n++});return n;}
 function lastDone(exId){var d=new Date();
   for(var i=1;i<=60;i++){var t=new Date(d);t.setDate(d.getDate()-i);var o=dayRec(t);
     if(o&&o.done&&o.done[exId]){var a=o.done[exId]||[],c=0;a.forEach(function(v){if(v)c++});
@@ -653,6 +932,28 @@ function lastDone(exId){var d=new Date();
   return null;}
 
 /* ================= 主题 & Tab ================= */
+var ICONS={
+squat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.9"/><path d="M12 6.4v3.1"/><path d="M6.5 9.5v4a5.5 5.5 0 0 0 11 0v-4"/></svg>',
+hinge:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="6" r="1.9"/><path d="M15.8 7.6 10 13"/><path d="M10 13l-1 6"/><path d="M14.8 8.8l-2.4 3.2"/><circle cx="12" cy="13.4" r="1.5"/></svg>',
+push:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V8"/><path d="M8 11.5 12 7.5l4 4"/><path d="M6 20h12"/></svg>',
+pull:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16"/><path d="M9 12h9"/><path d="M15 8.5 18.5 12 15 15.5"/></svg>',
+core:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h15"/><path d="M7.5 12v6"/><path d="M17 12v6"/><circle cx="3.4" cy="10.6" r="1.4"/></svg>',
+calf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 16 12 8l3.5 8"/><path d="M6 19h12"/></svg>',
+cardio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19C7.5 15.5 5 12.8 6.2 9.9 7.2 7.6 10.4 7.4 12 9.6c1.6-2.2 4.8-2 5.8.3C19 12.8 16.5 15.5 12 19Z"/></svg>',
+warm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3.5l2-4.5 3.5 9 2-4.5H21"/></svg>',
+stretch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 20h5v-5M4 4l6.5 6.5M20 20l-6.5-6.5"/></svg>'
+};
+var TABS=[
+{id:'s-today',t:'今日',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.4 2.4 4.6-5"/></svg>'},
+{id:'s-plan',t:'计划',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16" rx="2.5"/><path d="M9 9.5h6M9 13h6M9 16.5h4"/></svg>'},
+{id:'s-lib',t:'动作库',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11"/><path d="M9.5 9v6M14.5 9v6"/><path d="M3.5 10v4M20.5 10v4"/></svg>'},
+{id:'s-diet',t:'饮食',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 17.5C6.5 10.5 12 6 18.5 5.5c-.3 7-4.5 12-12 12Z"/><path d="M6.5 17.5 10 14"/></svg>'},
+{id:'s-data',t:'记录',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19h14"/><path d="M7.5 19v-5"/><path d="M12 19V9"/><path d="M16.5 19v-7"/></svg>'},
+{id:'s-param',t:'参数',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M19 17h1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg>'}
+];
+var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8 8 0 1 1 10.5 4 6.5 6.5 0 0 0 20 13.5Z"/></svg>';
+var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>';
+
 function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('rt_theme',t);
   document.getElementById('themeBtn').innerHTML=(t==='dark')?MOON:SUN;}
 document.getElementById('themeBtn').onclick=function(){setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')};
@@ -666,20 +967,29 @@ function show(id){
   document.querySelectorAll('#tabbar button').forEach(function(b){b.classList.toggle('on',b.dataset.s===id)});
   if(id==='s-data')renderData();
   if(id==='s-today')renderToday();
-  var ph=phaseOf(new Date()),nw=new Date();
+  if(id==='s-param')renderParams();
+  if(id==='s-lib')renderLib();
+  if(id==='s-plan')renderPlan();
+  var now=new Date(),ph=phaseOf(now),wi=weekInfo();
   if(id==='s-today'){
-    var k=dayKey(nw);
-    document.getElementById('hdTitle').textContent=k?(WD[nw.getDay()]+' · '+DATA[k].theme):'今日休息 · 主动恢复';
-    document.getElementById('hdSub').textContent=nw.getFullYear()+'年'+(nw.getMonth()+1)+'月'+nw.getDate()+'日 · '+WD[nw.getDay()]+' · '+PH_FULL[ph];
+    var k=dayKey(now);
+    document.getElementById('hdTitle').textContent=k?(WD[now.getDay()]+' · '+DAYS[k].title.replace(/^.*· /,'')):'今日休息 · 主动恢复';
+    document.getElementById('hdSub').textContent=now.getFullYear()+'年'+(now.getMonth()+1)+'月'+now.getDate()+'日 · '+WD[now.getDay()]+' · '+PH_FULL[ph];
   }else if(id==='s-plan'){
-    document.getElementById('hdTitle').textContent='一年计划';
-    document.getElementById('hdSub').textContent=PH_FULL[ph]+' · 起点 2026-09-03（周四）';
+    document.getElementById('hdTitle').textContent='训练计划';
+    document.getElementById('hdSub').textContent=PH_FULL[ph]+' · 起始 '+DB.profile.weekStart;
+  }else if(id==='s-lib'){
+    document.getElementById('hdTitle').textContent='动作库';
+    document.getElementById('hdSub').textContent='41 个动作 · 动画 · 做法 · 防伤 · 逐组明细';
   }else if(id==='s-diet'){
     document.getElementById('hdTitle').textContent='饮食方案';
-    document.getElementById('hdSub').textContent='热量缺口 · 7 天食谱 · 放纵餐规则';
+    document.getElementById('hdSub').textContent='按体重动态 · 增肌重组 · 控 TG 与尿酸';
+  }else if(id==='s-data'){
+    document.getElementById('hdTitle').textContent='记录';
+    document.getElementById('hdSub').textContent='目标进度 · 月历 · 趋势 · 打印';
   }else{
-    document.getElementById('hdTitle').textContent='数据 · 设置';
-    document.getElementById('hdSub').textContent='目标进度 · 打卡月历 · 部署到手机';
+    document.getElementById('hdTitle').textContent='动态参数';
+    document.getElementById('hdSub').textContent='改这里 → 全部组表与指标重算';
   }
   window.scrollTo(0,0);}
 
@@ -702,203 +1012,253 @@ function beep(){try{var ctx=new (window.AudioContext||window.webkitAudioContext)
     g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+t+0.16);
     o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+0.17);});}catch(e){}}
 
-/* ================= 训练块计时 ================= */
-function btKey(d,slot){return 'rt_timer_'+iso(d)+'_'+slot;}
-function btLoad(d,slot){try{return JSON.parse(localStorage.getItem(btKey(d,slot))||'null')}catch(e){return null}}
-function btElapsed(d,slot){var s=btLoad(d,slot)||{acc:0,run:false,start:0};return s.acc+(s.run?(Date.now()-s.start):0);}
-function btToggle(slot){var d=new Date(),s=btLoad(d,slot)||{acc:0,run:false,start:0};
-  if(s.run){s.acc+=Date.now()-s.start;s.run=false}else{s.start=Date.now();s.run=true}
-  localStorage.setItem(btKey(d,slot),JSON.stringify(s));btRenderAll();btSync();}
-function btReset(slot){localStorage.setItem(btKey(new Date(),slot),JSON.stringify({acc:0,run:false,start:0}));btRenderAll();}
-/* 计时器没有在跑就停止轮询，省电 */
-var btInt=null;
-function anyRunning(){var d=new Date();return ['am','pm'].some(function(s){var o=btLoad(d,s);return !!(o&&o.run)});}
-function btSync(){if(anyRunning()){if(!btInt)btInt=setInterval(btRenderAll,1000);}else if(btInt){clearInterval(btInt);btInt=null;}}
-function fmt(ms){var s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
-function btRenderAll(){
-  ['am','pm'].forEach(function(slot){
-    var el=document.getElementById('btm_'+slot);if(!el)return;
-    var d=new Date(),e=btElapsed(d,slot),s=btLoad(d,slot)||{run:false},target=SLOT_TXT[slot].min*60000;
-    el.textContent=fmt(e);
-    var bar=document.getElementById('btb_'+slot);if(bar)bar.style.width=Math.min(100,e/target*100)+'%';
-    var btn=document.getElementById('btp_'+slot);if(btn){btn.textContent=s.run?'暂停':'开始';btn.className='bbtn'+(s.run?' on':'');}
-    if(e>=target)el.style.color='var(--warn)';else el.style.color='';
-  });}
-
 /* ================= 今日渲染 ================= */
-function exCard(ex,ph,now,t,saved){
-  var html='';
-  if(t.circuit){
-    var rounds=roundsFor(t,ph,now),rdone=(saved.done['__round__']||[]),rpills='';
-    for(var i=0;i<rounds;i++)rpills+='<div class="set '+(rdone[i]?'done':'')+'" data-ex="__round__" data-i="'+i+'">第'+(i+1)+'轮</div>';
-    html+='<div class="ex"><div class="ex-head"><div class="ex-ico">'+ICONS.core+'</div><div style="flex:1">'+
-      '<div class="ex-title">循环轮次<span class="ex-en">Circuit Rounds</span></div>'+
-      '<div class="ex-meta">5 个动作连续完成为 1 轮</div></div></div>'+
-      '<div class="rx"><span class="rxtag p">'+t.presc[ph]+'</span><span class="rxtag l">动作间不休息</span>'+
-      (isDeload(now)?'<span class="rxtag w">减量周 · 做 '+rounds+' 轮</span>':'')+'</div>'+
-      '<div class="sets">'+rpills+'</div>'+
-      '<div class="line-ca" style="margin-top:8px">循环日重量取轻（RPE≤7），心率过高兴奋度超 8 分就放慢。</div></div>';
-  }
-  t.ex.filter(function(e){return e.slot===(ex||'')}).forEach(function(){});
+var FLOWWARM='<ul class="tight">{{items}}</ul>';
+function exBlock(id,ph,now,saved){
+  var ex=LIB[id],P2=ex[PHKEY[ph]],sets=setsN(id,ph,now),done=(saved.done[id]||[]),pills='';
+  if(!P2)return '';
+  for(var j=0;j<sets;j++)pills+='<div class="set '+(done[j]?'done':'')+'" data-ex="'+id+'" data-i="'+j+'">第'+(j+1)+'组</div>';
+  var table=renderSetTable(id,ph,now);
+  var wm=isDeload(now)?0.7:1,base=getBase(id);
+  var perHand=(ex.unit==='db'&&base!=null)?('（每手 '+fmtLoad(id,base/2*wm).replace('kg','')+'kg ×2）'):'';
+  var loadTxt=(base!=null)?('工作重量 '+fmtLoad(id,base*wm)+perHand):fmtLoad(id,null);
+  var ls=lastDone(id);
+  var html='<div class="ex"><div class="ex-head"><div class="ex-ico">'+(ICONS[ex.icon]||ICONS.core)+'</div><div style="flex:1">'+
+    '<div class="ex-title">'+ex.name+'<span class="ex-en">'+ex.en+'</span></div>'+
+    '<div class="ex-meta">'+ex.target+(ex.s1Only?' · W9 起撤':'')+'</div></div></div>'+
+    '<div class="rx">'+
+    '<span class="rxtag p">'+loadTxt+'</span>'+
+    '<span class="rxtag l">'+sets+' 组 × '+(Array.isArray(P2.reps[0])?P2.reps[0]:P2.reps[0]+' 次')+' · 休 '+P2.rest+'s</span>'+
+    (isDeload(now)?'<span class="rxtag w">减量周 · '+sets+' 组 @70%</span>':'')+'</div>'+
+    (ls?'<div class="lastdone">上次 '+ls.date+'：完成 '+ls.done+'/'+ls.total+' 组</div>':'')+
+    table+
+    '<div class="sets">'+pills+'</div>'+
+    '<details><summary>怎么做 · 呼吸 · 防受伤</summary>'+
+    (ex.setup?'<div class="line-br">起始设置：'+ex.setup+'</div>':'')+
+    '<div class="line-br">贯穿要点：'+ex.cue+'</div>'+
+    '<div class="line-br">呼吸：'+ex.breathing+'</div>'+
+    (ex.caution||[]).map(function(c){return '<div class="line-ca">注意：'+c+'</div>'}).join('')+
+    (ex.errors?'<div class="line-ca">常见错误：'+ex.errors.join(' / ')+'</div>':'')+
+    '</details></div>';
   return html;
 }
-/* ================= 流程模块（热身 / 有氧 / 体态 / 拉伸 · 每天完整流程） ================= */
-var FLOW={
-warm_am:{id:'warm_am',flow:true,icon:'warm',name:'① 热身 · 动态唤醒',en:'Warm-up',target:'升温 · 激活关节 · 迎接有氧',
- dur:'3 分钟',
- howto:['<b>原地慢踏步 30 秒</b>：脚轻离地即可，把心率慢慢带起来','<b>关节环绕</b>：颈 → 肩 → 腕 → 髋 → 踝，各 20 秒，幅度由小到大','<b>猫牛式 8 次</b>：四点跪姿（手在肩下、膝在髋下），吸气塌腰抬头（牛式），呼气拱背低头（猫式），唤醒整条脊柱','<b>徒手半程深蹲 10 次</b>：下到大腿约一半深即可，找发力感、不求幅度','仍觉得冷就补<b>开合跳 20 次</b>收尾'],
- breathing:'全程自然呼吸，鼻子吸、嘴巴呼',
- caution:['达标感觉：身体微热、关节顺滑、想动起来——不出大汗不气喘','冬季晨间延长到 5 分钟，热透了再出门']},
-zone2:{id:'zone2',flow:true,icon:'cardio',name:'② Zone 2 步行',en:'Zone 2 Walk',target:'心肺 · 脂代谢 · 降TG',
- dur:'按当日处方',
- howto:['<b>什么是 Zone 2</b>：最大心率 60–70% 的低强度有氧——此强度下身体主要靠<b>脂肪供能</b>，是降甘油三酯、逆转脂肪肝最有效的区间','你 34 岁，最大心率约 186 次/分，所以你的 Zone 2 ≈ <b>心率 112–130 次/分</b>（有手表/手环就盯这个数）','<b>没有设备？用谈话测试</b>：走到微微气喘、还能说出完整句子，但已经唱不了歌——这就是 Zone 2。能轻松唱歌 = 强度不够；喘到说不出整句 = 太快了，放慢','<b>姿势</b>：抬头挺胸收小腹，手臂自然摆动，步幅比散步大一点、比竞走小','<b>场地</b>：户外 / 跑步机 / 室内原地踏步都算——速度服从心率，不看配速'],
- breathing:'鼻子吸气、嘴巴呼气，按"四步一吸、四步一呼"的节奏；绝不憋气',
- caution:['这是降甘油三酯和脂肪肝的关键一环——再忙也不省','晨起先喝一杯温水再出门；出现头晕、胸闷、关节锐痛立即停','PM2.5＞150、大风沙或严寒改室内']},
-wallangel:{id:'wallangel',flow:true,icon:'stretch',name:'③ 靠墙天使',en:'Wall Angel',target:'体态 · 肩胛稳定 · 改善圆肩',
- dur:'2 分钟',
- howto:['<b>贴墙站</b>：后脑勺、上背、臀部、脚跟四点贴墙，脚跟离墙约一拳','<b>起手 W 形</b>：双臂贴墙弯成 W（肘弯 90°），手肘和手背尽量贴墙','<b>滑到 Y 形</b>：手臂缓慢沿墙上滑伸直、举过头顶，再滑回 W 形','全程肘和手背尽量不离开墙面，慢速：上滑 2 秒、下滑 2 秒','10–12 次为一组，做 1–2 组'],
- breathing:'上滑呼气，下滑吸气',
- caution:['手腕贴不住墙很正常——"尽量贴"就有训练效果','肩前侧有卡压感：减小滑行幅度，不超过头顶']},
-stretch_am:{id:'stretch_am',flow:true,icon:'stretch',name:'④ 拉伸 · 晨间简版',en:'Stretch',target:'放松 · 体态 · 收尾',
- dur:'3 分钟',
- howto:['<b>站姿大腿前侧</b>：单手扶墙，另一手抓同侧脚踝拉向臀部、膝盖指向地面——每侧 20 秒','<b>站姿大腿后侧</b>：一脚脚跟在前、脚尖回勾，直背向前俯身——每侧 20 秒','<b>小腿</b>：双手推墙呈弓步，后腿伸直、脚跟踩实——每侧 15 秒','<b>胸部展开</b>：双手体后扣指、挺胸夹肩胛（或前臂扶门框身体前送）——20 秒','<b>颈部两侧</b>：手轻扶头侧向牵拉——每侧 15 秒'],
- breathing:'进入拉伸时呼气，保持期间深慢呼吸',
- caution:['拉到轻微紧绷感就停，绝不拉到疼痛','不要弹震（一弹一弹地拉）——静态保持才安全']},
-warm_pm:{id:'warm_pm',flow:true,icon:'warm',name:'① 热身 · 专项预演',en:'Specific Warm-up',target:'激活今晚主训肌群',
- dur:'4–5 分钟',
- howto:['<b>原地踏步或室内快走 1 分钟</b>，把体温带上来','<b>关节环绕</b>：肩、髋、腕、踝各 20 秒','<b>猫牛式 8 次 + 徒手深蹲 10 次</b>，打开髋和脊柱','<b>主动作预演</b>：把今晚第 1、2 个动作用一半重量（或空手）各做 8 次 × 1 组，认真走完整动作轨迹','达标感觉：微微出汗、心率上升、目标肌群"醒"了'],
- breathing:'自然呼吸；预演组严格按"发力呼气、下落吸气"执行',
- caution:['预演重量必须轻——目的是检查动作模式，不是练力量','肩有不适者，推类动作预演时先减半幅度']},
-cooldown:{id:'cooldown',flow:true,icon:'stretch',name:'② 冷身 + 拉伸全套',en:'Cool-down',target:'降心率 · 排乳酸 · 提升柔韧',
- dur:'3–5 分钟',
- howto:['<b>先慢走 + 轻甩手臂 1–2 分钟</b>，让心率平滑降下来（练完不要立刻坐下）','<b>婴儿式</b>：跪坐、双臂前伸趴下、额头点地——30 秒，放松整个背部','<b>仰卧抱膝</b>：仰卧、双膝抱向胸口、下背贴地——20 秒','<b>仰卧穿针</b>：仰卧屈膝，一脚踝搭另一大腿呈"4"字，双手抱大腿后侧拉向胸口——每侧 20 秒，松臀部','<b>坐姿前屈</b>：坐直、双腿前伸，直背向前俯身——30 秒，拉大腿后侧','<b>跪姿弓步拉髋</b>：前腿弓步、后膝跪地、臀部缓慢前推——每侧 20 秒，久坐者必做','<b>门框拉胸</b>：前臂贴门框、身体缓慢前转——每侧 20 秒','臀腿日：腿部动作各延长 10 秒；胸肩背日：胸部/背部动作各延长 10 秒'],
- breathing:'每个保持动作用深慢呼吸，每口呼气让拉伸再深一点',
- caution:['拉伸强度 5–6 分（10 分制）：有明显牵拉感、不疼','泡热水澡放在拉伸后 1 小时以外，别边热边拉']},
-walk_easy:{id:'walk_easy',flow:true,icon:'cardio',name:'① 恢复散步',en:'Easy Walk',target:'血流 · 恢复 · 消肿',
- dur:'30 分钟',
- howto:['轻松散步即可——能一路聊天的强度，比 Zone 2 再慢一档','腰椎、骨盆、髋部跟着步子自然摆动，把关节"泡开"','可分两段：上午一段 + 傍晚一段','回家后接做"冷身 + 拉伸全套"'],
- breathing:'自然呼吸',
- caution:['恢复日的目的是让身体变强，不是消耗——忍住不加量','穿缓冲好的鞋，避开不平路面']},
-foamroll:{id:'foamroll',flow:true,icon:'stretch',name:'② 泡沫轴放松',en:'Foam Rolling',target:'肌筋膜放松 · 缓解酸胀 · 改善循环',
- dur:'5 分钟',
- howto:['<b>通用规则</b>：慢滚（每秒 2–3 cm），滚到酸痛点就停住 20–30 秒、深呼吸等它松开再继续；每个部位 30–45 秒','<b>大腿前侧</b>：俯卧撑姿，泡沫轴垫在大腿下，用手臂带动身体前后滚动','<b>大腿外侧</b>：侧撑，轴垫在大腿外侧，从髋滚到膝上方——这里通常最酸，压力放轻','<b>小腿后侧</b>：坐姿，轴垫在小腿下，另一条腿叠在上面加压，从脚踝滚到膝下','<b>臀部</b>：坐在轴上，同侧脚踝搭到对侧膝盖上（"4"字），重心压向同侧臀，小幅滚动','<b>上背（胸椎）</b>：仰卧，轴横放在肩胛骨下角，双手抱头，缓慢做小幅度的仰卧伸展——重点放松胸椎、改善圆肩','<b>暂无泡沫轴时的替代</b>：网球 / 筋膜球靠墙顶压各酸痛点；或毛巾卷粗棒代替滚压'],
- breathing:'全程深慢呼吸；压到酸痛点时尤其不憋气——呼气时让肌肉松一点',
- caution:['<b>绝不滚腰椎（下腰）和关节、骨骼凸起处</b>——腰椎靠核心练稳定，不靠滚','颈部、腹股沟、膝后腘窝不要滚','急性拉伤 / 瘀青处不滚，先休息 48 小时','血压高者压力放轻，全程保持呼吸放松']}
-};
-function flowCard(f,saved,durTxt,tagTxt){
-  var done=(saved&&saved.done[f.id])||[];
-  return '<div class="ex flow"><div class="ex-head"><div class="ex-ico">'+(ICONS[f.icon]||ICONS.core)+'</div><div style="flex:1">'+
-    '<div class="ex-title">'+f.name+'<span class="ex-en">'+f.en+'</span></div>'+
-    '<div class="ex-meta">'+f.target+'</div></div></div>'+
-    '<div class="rx"><span class="rxtag p">'+(durTxt||f.dur)+'</span>'+
-    (tagTxt?'<span class="rxtag l">'+tagTxt+'</span>':'')+'</div>'+
-    '<div class="sets"><div class="set '+(done[0]?'done':'')+'" data-ex="'+f.id+'" data-i="0">完成</div></div>'+
+function flowCard(id,icon,name,en,meta,dur,howto,br,cau,saved){
+  var done=(saved&&saved.flows&&saved.flows[id]);
+  return '<div class="ex"><div class="ex-head"><div class="ex-ico">'+(ICONS[icon]||ICONS.core)+'</div><div style="flex:1">'+
+    '<div class="ex-title">'+name+'<span class="ex-en">'+en+'</span></div>'+
+    '<div class="ex-meta">'+meta+'</div></div></div>'+
+    '<div class="rx"><span class="rxtag p">'+dur+'</span></div>'+
+    '<div class="sets"><div class="set flow '+(done?'done':'')+'" data-flow="'+id+'">完成</div></div>'+
     '<details><summary>怎么做 · 呼吸 · 要点</summary><ol>'+
-    f.howto.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol>'+
-    '<div class="line-br">呼吸：'+f.breathing+'</div>'+
-    (f.caution||[]).map(function(c){return '<div class="line-ca">注意：'+c+'</div>'}).join('')+
+    howto.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol>'+
+    '<div class="line-br">呼吸：'+br+'</div>'+
+    (cau||[]).map(function(c){return '<div class="line-ca">注意：'+c+'</div>'}).join('')+
     '</details></div>';
 }
-function blockHTML(slot,t,ph,now,saved){
-  var list=(t.ex||[]).filter(function(e){return e.slot===slot});
-  var zmin=t.walk+(ph==='m'?2:ph==='l'?4:0);
-  var body='';
-  if(slot==='am'){
-    body+=flowCard(FLOW.warm_am,saved);
-    body+=flowCard(FLOW.zone2,saved,zmin+' 分钟','谈话测试：能说整句 · 唱不了歌');
-    if(kDay(t)!=='thu')body+=flowCard(FLOW.wallangel,saved);   /* 周四晨间=有氧主力，时间留给步行 */
-    if(list.length)body+='<div class="flowgap">── 当日晨间动作 ──</div>';
-  }else{
-    body+=flowCard(FLOW.warm_pm,saved);
-    if(t.circuit)body+=exCard(slot,ph,now,t,saved);
-    if(list.length)body+='<div class="flowgap">── 当日主训动作 ──</div>';
-  }
-  list.forEach(function(ex){
-    var sets=setsFor(ex,ph,now),done=(saved.done[ex.id]||[]),pills='';
-    if(!t.circuit){for(var j=0;j<sets;j++)pills+='<div class="set '+(done[j]?'done':'')+'" data-ex="'+ex.id+'" data-i="'+j+'">第'+(j+1)+'组</div>';}
-    var ls=lastDone(ex.id);
-    body+='<div class="ex"><div class="ex-head"><div class="ex-ico">'+(ICONS[ex.icon]||ICONS.core)+'</div><div style="flex:1">'+
-      '<div class="ex-title">'+ex.name+'<span class="ex-en">'+ex.en+'</span></div>'+
-      '<div class="ex-meta">'+ex.target+'</div></div></div>'+
-      '<div class="rx"><span class="rxtag p">'+(t.circuit?ex.roundRx:(isDeload(now)?ex.presc[ph].replace(/^\d+ 组/,sets+' 组'):ex.presc[ph]))+'</span>'+
-      '<span class="rxtag l">'+ex.load[ph]+'</span>'+
-      (isDeload(now)?'<span class="rxtag w">减量周 · 做 '+sets+' 组</span>':'')+'</div>'+
-      (ls?'<div class="lastdone">上次 '+ls.date+'：完成 '+ls.done+'/'+ls.total+' 组</div>':'')+
-      (pills?'<div class="sets">'+pills+'</div>':'')+
-      '<details><summary>怎么做 · 呼吸 · 防受伤</summary><ol>'+
-      ex.howto.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol>'+
-      '<div class="line-br">呼吸：'+ex.breathing+'</div>'+
-      (ex.caution||[]).map(function(c){return '<div class="line-ca">注意：'+c+'</div>'}).join('')+
-      '</details></div>';
-  });
-  if(slot==='am')body+=flowCard(FLOW.stretch_am,saved);
-  else body+=flowCard(FLOW.cooldown,saved);
-  return '<div class="block"><div class="bhead"><div><div class="bt">'+SLOT_TXT[slot].t+'</div>'+
-    '<div class="bs">'+(slot==='am'?'有氧 + 低负荷 · 不影响上班':'主抗阻刺激 · 可上强度')+' · 约 30 分钟</div></div>'+
-    '<span class="btag '+slot+'">'+SLOT_TXT[slot].tag+'</span></div>'+btHTML(slot)+
-    '<div class="bbody">'+body+'</div></div>';
+function eduCard(id,saved,doseTxt){
+  var ex=LIB[id],done=(saved&&saved.flows&&saved.flows[id]);
+  var pill='<div class="sets"><div class="set flow '+(done?'done':'')+'" data-flow="'+id+'">完成</div></div>';
+  var anim=ex.anim?'<div class="ab" data-anim="'+ex.anim+'" style="padding:18px 6px 2px"><div class="lb">动作示意 · 实时骨骼动画</div><div class="fw" id="twa_'+id+'"></div>'+
+    '<div class="hint"><span><i class="dk"></i>深色点＝注意的关节</span><span><i class="dk"></i>动画循环播放</span></div></div>':'';
+  return '<div class="ex"><div class="ex-head"><div class="ex-ico">'+(ICONS[ex.icon]||ICONS.core)+'</div><div style="flex:1">'+
+    '<div class="ex-title">'+ex.name+'<span class="ex-en">'+ex.en+'</span></div>'+
+    '<div class="ex-meta">'+ex.target+(doseTxt?' · '+doseTxt:'')+'</div></div></div>'+
+    '<details data-tanim="'+id+'"><summary>怎么做 · 动作示意 · 呼吸 · 防受伤</summary>'+
+    anim+
+    '<ol class="tight">'+(ex.steps||[]).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol>'+
+    '<div class="line-br"><b>呼吸：</b>'+ex.breathing+'</div>'+
+    (ex.caution||[]).map(function(c){return '<div class="line-ca">注意：'+c+'</div>'}).join('')+
+    (ex.errors?'<div class="line-ca">常见错误：'+ex.errors.join(' / ')+'</div>':'')+
+    '</details>'+
+    pill+'</div>';
 }
-function kDay(t){for(var k in DATA){if(DATA[k]===t)return k}return '';}
-function btHTML(slot){
-  return '<div class="btimer"><span class="tm" id="btm_'+slot+'">0:00</span>'+
-    '<div class="bar"><i id="btb_'+slot+'" style="width:0%"></i></div>'+
-    '<button class="bbtn" id="btp_'+slot+'" onclick="btToggle(\''+slot+'\')">开始</button>'+
-    '<button class="bbtn" onclick="btReset(\''+slot+'\')">清零</button></div>';
+function warmExCard(id,saved){
+  var ex=LIB[id];
+  var load=ex.unit==='time'?(ex.s1.reps[0]):(ex.unit==='band'?'中阻力':(ex.unit==='body'?'徒手':(ex.unit==='mach'?'空杆/半重':'')));
+  return eduCard(id,saved,load);
+}
+function stretchExCard(id,saved){
+  var ex=LIB[id];
+  return eduCard(id,saved,ex.s1.reps[0]);
+}
+function stretchCard(d,saved){
+  var cards=(d.stretch||[]).map(function(id){return stretchExCard(id,saved)}).join('');
+  var note=d.stretchNote?'<div class="infobox">'+d.stretchNote+'</div>':'';
+  return cards+note;
+}
+/* 分段折叠状态（跨天记住，存 localStorage） */
+var SEGKEY='rt_segopen';
+function segOpenState(){try{return JSON.parse(localStorage.getItem(SEGKEY))||{};}catch(e){return {}}}
+function segSaveState(o){try{localStorage.setItem(SEGKEY,JSON.stringify(o));}catch(e){}}
+/* 渲染一个一级段落：序号 + 名称 + 段内进度 + 折叠 */
+function segBlock(no,key,title,sub,total,done,inner,openDefault){
+  var open=(typeof openDefault==='boolean')?openDefault:true;
+  var pct=total?Math.round(done/total*100):0;
+  return '<div class="seg'+(open?' open':'')+'" data-seg="'+key+'">'
+    +'<div class="seg-hd'+(done>=total&&total>0?' on':'')+'" data-segtoggle="'+key+'">'
+    +'<div class="seg-no">'+no+'</div>'
+    +'<div class="seg-tx"><div class="seg-t">'+title+'</div><div class="seg-s">'+sub+'</div></div>'
+    +'<div class="seg-p'+(done>=total&&total>0?' full':'')+'">'+done+'/'+total+'</div>'
+    +'<div class="seg-chev">▾</div></div>'
+    +'<div class="seg-bd">'
+    +'<div class="seg-prog"><i style="width:'+pct+'%"></i></div>'
+    +inner+'</div></div>';
 }
 function renderToday(){
-  var now=new Date(),ph=phaseOf(now),k=dayKey(now),saved=loadToday()||{done:{},metrics:{}};
-  document.getElementById('hdTitle').textContent=k?(WD[now.getDay()]+' · '+DATA[k].theme):'今日休息 · 主动恢复';
+  var now=new Date(),ph=phaseOf(now),k=dayKey(now),saved=loadToday()||{done:{},flows:{},metrics:{}};
+  saved.flows=saved.flows||{};
+  document.getElementById('hdTitle').textContent=k?(WD[now.getDay()]+' · '+DAYS[k].title.replace(/^.*· /,'')):'今日休息 · 主动恢复';
   document.getElementById('hdSub').textContent=now.getFullYear()+'年'+(now.getMonth()+1)+'月'+now.getDate()+'日 · '+WD[now.getDay()]+' · '+PH_FULL[ph];
-  var left=Math.ceil((START-now)/86400000);
-  document.getElementById('preBanner').innerHTML=(left>0?
-    '<div class="banner">计划始于 <b>2026-09-03（周四）</b>，还有 '+left+' 天。器械未到位前可先做徒手版：壶铃摆荡用哑铃代替，弹力带动作可先用毛巾做等长收缩。</div>':'')
-    +(isDeload(now)?'<div class="banner" style="border-color:var(--warn);color:var(--warn);background:rgba(251,191,36,.1)">🔧 <b>本周是减量周</b>（第 '+(weekIdx(now)+1)+' 周）：组数已自动减半，重量可降 30%，RPE ≤7。减量是为了撑满 52 周。</div>':'');
-  if(!k){
-    var isSat=(now.getDay()===6);
-    var wkBody=flowCard(isSat?FLOW.zone2:FLOW.walk_easy,saved,isSat?'60 分钟（分两段也可）':'30 分钟',isSat?'本周有氧主力日':'比 Zone 2 再慢一档')+
-      flowCard(FLOW.cooldown,saved,'5 分钟')+
-      (isSat?'':flowCard(FLOW.foamroll,saved));
-    document.getElementById('blocks').innerHTML=
-      '<div class="banner">'+(isSat?'今晚是每周唯一<b>放纵餐</b>——其余 6 天按饮食方案执行。':'主动恢复日：让身体吸收这一周的训练，恢复才是变强的时刻。')+'</div>'+
-      '<div class="block"><div class="bhead"><div><div class="bt">'+(isSat?'有氧主力日 · 任意时段':'主动恢复日 · 任意时段')+'</div>'+
-      '<div class="bs">'+(isSat?'Zone 2 步行 + 拉伸':'恢复散步 + 拉伸')+'</div></div>'+
-      '<span class="btag am">'+(isSat?'有氧':'恢复')+'</span></div>'+
-      '<div class="bbody">'+wkBody+'</div></div>';
+  var left=Math.ceil((parseD(DB.profile.weekStart)-now)/86400000);
+  var wi=weekInfo();
+  document.getElementById('preBanner').innerHTML=
+    (left>0?'<div class="banner">计划始于 <b>'+DB.profile.weekStart+'（周一）</b>，还有 '+left+' 天。可用这段时间熟悉动作库与递增组模式。</div>':'')
+    +(wi.deload&&wi.started?'<div class="banner" style="border-color:var(--warn);color:var(--warn);background:rgba(251,191,36,.1)">🔧 <b>本周是减量周</b>（第 '+wi.wk+' 周）：组数已自动减半，重量按 70%，RPE ≤7。减量是为了撑满 52 周。</div>':'');
+  var os=segOpenState(),body='';
+  if(!k||DAYS[k].place==='rest'){
+    var sat=(now.getDay()===6);
+    body='<div class="banner">'+(sat?'今天是健身房日——如果你今天去了健身房，按「计划」页周六卡片执行；没去则按恢复流程。':'主动恢复日：让身体吸收这一周的训练，恢复才是变强的时刻。')+'</div>'+
+      '<div class="block"><div class="bhead"><div><div class="bt">'+(sat?'健身房日（可选）':'主动恢复日')+'</div>'+
+      '<div class="bs">'+(sat?'若去健身房：见计划页周六逐组明细':'快走 / 拉伸 · 任意时段')+'</div></div>'+
+      '<span class="btag home">'+(sat?'可选':'恢复')+'</span></div>'+
+      '<div class="bbody">'+
+      flowCard('walk','cardio','恢复快走','Easy Walk','降舒张压 · 内脏脂肪 · 血流','25–30 分钟',
+        ['心率控制在「能说话但不能唱歌」——这是降舒张压与内脏脂肪的药，不是减脂手段','可分两段完成','回家后接做靠墙天使'],
+        '自然呼吸',['恢复日的目的是让身体变强，不是消耗——忍住不加量'],saved)+
+      '</div></div>';
   }else{
-    var t=DATA[k];
-    document.getElementById('blocks').innerHTML=blockHTML('am',t,ph,now,saved)+blockHTML('pm',t,ph,now,saved);
+    var t=DAYS[k];
+    var dDone=saved.done||{},fDone=saved.flows||{};
+    var cntDone=function(ids){
+      var tot=0,dn=0;
+      ids.forEach(function(id){
+        var ex=LIB[id];if(!ex)return;
+        if(ex.zone==='warm'||ex.zone==='stretch'||ex.zone==='core'){tot++;if(fDone[id])dn++;return;}
+        var n=setsN(id,ph,now);tot+=n;
+        var arr=dDone[id]||[];for(var j=0;j<n;j++)if(arr[j])dn++;
+      });
+      return {tot:tot,dn:dn};
+    };
+    /* ① 热身 */
+    var w=cntDone(t.warm||[]);
+    var warmInner=(t.warm||[]).map(function(id){return warmExCard(id,saved)}).join('');
+    /* ② 正式训练 */
+    var m=cntDone(t.items||[]);
+    var mainInner=(t.items||[]).map(function(id){return exBlock(id,ph,now,saved)}).join('');
+    /* ③ 拉伸 */
+    var s=cntDone(t.stretch||[]);
+    var stInner=stretchCard(t,saved);
+
+    var segsHtml=
+      segBlock('01','warm','热身','动态激活 · 6–10 分钟　微微出汗、目标肌群「醒」了',w.tot,w.dn,warmInner,os.warm!==false)
+      +segBlock('02','main','正式训练','逐组明细 · 每个动作的每组重量/次数/间歇',m.tot,m.dn,mainInner,os.main!==false)
+      +segBlock('03','stretch','拉伸','静态收尾 · 6–8 分钟　每个动作 30 秒 × 2 次',s.tot,s.dn,stInner,os.stretch!==false);
+
+    body='<div class="block"><div class="bhead"><div><div class="bt">'+t.title+'</div>'+
+      '<div class="bs">'+(t.place==='home'?'居家 · 哑铃/弹力带/引体吊杆':'健身房 · 固定器械')+' · '+t.dur+'</div></div>'+
+      '<span class="btag '+(t.place==='gym'?'gym':'home')+'">'+(t.place==='gym'?'健身房':'居家')+'</span></div>'+
+      '<div class="bbody">'+segsHtml+'</div></div>'+
+      '<div class="infobox"><b>顺序不要反：训练前只做动态热身，静态拉伸全放训练后</b>——练前长时间静态拉伸会降低肌肉输出。</div>';
   }
-  btRenderAll();
+  document.getElementById('blocks').innerHTML=body;
+  /* 段落折叠交互 */
+  document.querySelectorAll('#blocks [data-segtoggle]').forEach(function(hd){
+    hd.onclick=function(){
+      var key=hd.dataset.segtoggle;
+      var wrap=hd.parentNode;
+      var nowOpen=!wrap.classList.contains('open');
+      wrap.classList.toggle('open',nowOpen);
+      var st=segOpenState();st[key]=nowOpen;segSaveState(st);
+    };
+  });
+  /* 动画懒挂载：details 展开时才创建（默认折叠，省电） */
+  document.querySelectorAll('#blocks details[data-tanim]').forEach(function(dt){
+    dt.addEventListener('toggle',function(){
+      if(!dt.open)return;
+      var fw=dt.querySelector('.fw');
+      if(fw&&!fw.dataset.mounted){fw.dataset.mounted='1';mountAnim(fw,dt.dataset.tanim);}
+    });
+  });
   document.querySelectorAll('.set').forEach(function(el){
     el.onclick=function(){
       el.classList.toggle('done');
-      if(el.classList.contains('done')){
-        var rest=0,k2=dayKey(new Date());
-        if(k2){
-          if(el.dataset.ex==='__round__')rest=DATA[k2].circuitRest[ph];
-          else{var ex=DATA[k2].ex.find(function(e){return e.id===el.dataset.ex});rest=ex?(ex.rest[ph]||60):0;}
-        }
+      var rest=0;
+      if(el.classList.contains('done')&&el.dataset.ex){
+        var ex=LIB[el.dataset.ex],pk=PHKEY[ph];rest=(ex&&ex[pk])?ex[pk].rest:60;
         if(rest>0)startRest(rest);
       }
-      updateRing(collectDone());};
+      persistDone();updateRing(collectDone());
+      if(k&&DAYS[k]&&DAYS[k].place!=='rest')renderSegNumbers(ph,now,k);
+    };
   });
   if(saved.metrics){['mWeight','mWaist','mBf','mSleep','mSys','mDia','mWater','mNote'].forEach(function(id){
     var m={mWeight:'weight',mWaist:'waist',mBf:'bf',mSleep:'sleep',mSys:'sys',mDia:'dia',mWater:'water',mNote:'note'}[id];
     document.getElementById(id).value=saved.metrics[m]||'';});}
   updateRing(collectDone());
 }
-function collectDone(){var o={done:{}};
+/* 打勾后只刷新三个分段标题的进度数字，不重排整页（避免折叠状态与滚动位置丢失） */
+function renderSegNumbers(ph,now,k){
+  var t=DAYS[k],saved=loadToday()||{done:{},flows:{}};
+  var dD=saved.done||{},fD=saved.flows||{};
+  var calc=function(ids){
+    var tot=0,dn=0;
+    ids.forEach(function(id){
+      var ex=LIB[id];if(!ex)return;
+      if(ex.zone==='warm'||ex.zone==='stretch'||ex.zone==='core'){tot++;if(fD[id])dn++;return;}
+      var n=setsN(id,ph,now);tot+=n;
+      var arr=dD[id]||[];for(var j=0;j<n;j++)if(arr[j])dn++;
+    });
+    return {tot:tot,dn:dn};
+  };
+  [['warm',t.warm||[]],['main',t.items||[]],['stretch',t.stretch||[]]].forEach(function(pair){
+    var wrap=document.querySelector('#blocks .seg[data-seg="'+pair[0]+'"]');
+    if(!wrap)return;
+    var r=calc(pair[1]);
+    var pill=wrap.querySelector('.seg-p');
+    if(pill){pill.textContent=r.dn+'/'+r.tot;
+      pill.classList.toggle('full',r.dn>=r.tot&&r.tot>0);}
+    var bar=wrap.querySelector('.seg-prog i');
+    if(bar)bar.style.width=(r.tot?Math.round(r.dn/r.tot*100):0)+'%';
+    var hd=wrap.querySelector('.seg-hd');
+    if(hd)hd.classList.toggle('on',r.dn>=r.tot&&r.tot>0);
+  });
+}
+function collectDone(){var o={done:{},flows:{}};
   document.querySelectorAll('.set').forEach(function(el){
-    o.done[el.dataset.ex]=o.done[el.dataset.ex]||[];o.done[el.dataset.ex][+el.dataset.i]=el.classList.contains('done');});
+    if(el.dataset.flow){o.flows[el.dataset.flow]=el.classList.contains('done');}
+    else{o.done[el.dataset.ex]=o.done[el.dataset.ex]||[];o.done[el.dataset.ex][+el.dataset.i]=el.classList.contains('done');}});
   return o;}
+function persistDone(){
+  var key='rt_'+iso(new Date());
+  var saved=loadToday()||{done:{},flows:{},metrics:{}};
+  var c=collectDone();
+  saved.done=c.done;saved.flows=c.flows;
+  localStorage.setItem(key,JSON.stringify(saved));}
+/* 分段（热身/正式/拉伸）各自计数，供段标题进度使用 */
+function segCounts(k,ph,now,state){
+  var t=DAYS[k];if(!t)return [{tot:0,dn:0},{tot:0,dn:0},{tot:0,dn:0}];
+  var dD=(state&&state.done)||{},fD=(state&&state.flows)||{};
+  var calc=function(ids){
+    var tot=0,dn=0;
+    (ids||[]).forEach(function(id){
+      var ex=LIB[id];if(!ex)return;
+      if(ex.zone==='warm'||ex.zone==='stretch'||ex.zone==='core'){tot++;if(fD[id])dn++;return;}
+      var n=setsN(id,ph,now);tot+=n;
+      var arr=dD[id]||[];for(var j=0;j<n;j++)if(arr[j])dn++;
+    });
+    return {tot:tot,dn:dn};
+  };
+  return [calc(t.warm),calc(t.items),calc(t.stretch)];
+}
 function updateRing(state){
   var now=new Date(),ph=phaseOf(now),k=dayKey(now),total=0,done=0;
-  if(k){var t=DATA[k];
-    if(t.circuit)total=roundsFor(t,ph,now);
-    else t.ex.forEach(function(e){total+=setsFor(e,ph,now)});
-    total+=(k==='thu'?5:6); /* 流程打卡项：晨热身/步行/拉伸 + 晚热身/冷身（周四无靠墙天使）*/
-  }else{total=(now.getDay()===0)?3:2;}  /* 周六：步行+拉伸（2）；周日：散步+拉伸+泡沫轴（3） */
+  if(k&&DAYS[k].place!=='rest'){
+    DAYS[k].items.forEach(function(id){total+=setsN(id,ph,now)});
+    total+=(DAYS[k].warm||[]).length+((DAYS[k].stretch||[]).length);
+  }else{total=1;} /* 休息日只有一张「恢复快走」胶囊，分母必须同为 1 */
   if(state&&state.done)Object.values(state.done).forEach(function(a){(a||[]).forEach(function(v){if(v)done++})});
+  if(state&&state.flows)Object.values(state.flows).forEach(function(v){if(v)done++});
+  if(done>total)done=total;
   var r=34,c=2*Math.PI*r,pct=total?done/total:0;
   var acc=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#34d399';
   var tr=getComputedStyle(document.documentElement).getPropertyValue('--line').trim();
@@ -908,141 +1268,623 @@ function updateRing(state){
     '<text x="43" y="48" text-anchor="middle" font-size="15" font-weight="800" fill="'+ik+'">'+Math.round(pct*100)+'%</text>';
   document.getElementById('ringTxt').textContent=done+' / '+total+' 项';
   document.getElementById('ringSub').textContent=PH_FULL[ph];
+  var wi=weekInfo();
   document.getElementById('heroChips').innerHTML=
-    '<span class="chip">本周 <b>'+weekDone()+'/5</b> 天</span>'+
+    '<span class="chip">本周 <b>'+weekDone()+'/'+TRAIN_KEYS.length+'</b> 次</span>'+
     '<span class="chip">连续打卡 <b>'+calcStreak()+'</b> 天</span>'+
     '<span class="chip">阶段 <b>'+PH_TXT[ph]+'</b></span>'+
-    (isDeload(now)?'<span class="chip" style="color:var(--warn);border-color:var(--warn)">本周 <b>减量周</b></span>':'');
+    (wi.deload&&wi.started?'<span class="chip" style="color:var(--warn);border-color:var(--warn)">本周 <b>减量周</b></span>':'');
 }
 function saveToday(){
   var key='rt_'+iso(new Date());
-  var saved=loadToday()||{done:{},metrics:{}};
+  var saved=loadToday()||{done:{},flows:{},metrics:{}};
   saved.done=Object.assign(saved.done||{},collectDone().done);
+  saved.flows=Object.assign(saved.flows||{},collectDone().flows);
   saved.metrics=saved.metrics||{};
   ['mWeight:weight','mWaist:waist','mBf:bf','mSleep:sleep','mSys:sys','mDia:dia','mWater:water','mNote:note'].forEach(function(p){
     var a=p.split(':');saved.metrics[a[1]]=document.getElementById(a[0]).value;});
   localStorage.setItem(key,JSON.stringify(saved));
+  if(saved.metrics.weight)DB.profile.weight=+saved.metrics.weight;
+  if(saved.metrics.waist)DB.profile.waist=+saved.metrics.waist;
+  if(saved.metrics.sys)DB.profile.bpSys=+saved.metrics.sys;
+  if(saved.metrics.dia)DB.profile.bpDia=+saved.metrics.dia;
+  saveDB();
   updateRing(saved);
   var msgEl=document.getElementById('saveMsg'),sysN=+saved.metrics.sys,diaN=+saved.metrics.dia;
   if(sysN>=160||diaN>=100){
     msgEl.innerHTML='<span style="color:var(--warn)">⚠️ 当日血压 ≥160/100 —— 今天建议只做散步，不做抗阻训练。</span>';
   }else{
-    msgEl.textContent='已保存 '+iso(new Date())+' 的记录';
+    msgEl.textContent='已保存 '+iso(new Date())+' 的记录（体重/腰围/血压已同步到参数）';
     setTimeout(function(){msgEl.textContent='';},2500);}
 }
 document.getElementById('saveBtn').onclick=saveToday;
 
 /* ================= 计划页 ================= */
 function planSeg(w){
-  document.getElementById('planStruct').style.display=(w==='struct')?'':'none';
-  document.getElementById('planLib').style.display=(w==='lib')?'':'none';
-  document.getElementById('segStruct').classList.toggle('on',w==='struct');
-  document.getElementById('segLib').classList.toggle('on',w==='lib');
-  window.scrollTo(0,0);}
-var DAYSHORT={mon:'激活',tue:'臀腿',wed:'胸肩背',thu:'核心+有氧',fri:'循环'};
+  /* 动作库已独立为顶级 tab，这里仅保留兼容入口 */
+  if(w==='lib'){show('s-lib');return;}
+  window.scrollTo(0,0);
+}
+var LIB_FILTER='all';
+function libFilter(f){
+  LIB_FILTER=f;
+  document.querySelectorAll('#libFilterWrap button').forEach(function(b){
+    b.classList.toggle('on',b.dataset.lf===f);});
+  renderLib();
+}
 function renderPlan(){
-  var html='';
-  ORDER.forEach(function(k,i){
-    var d=DATA[k];
-    var am=(d.ex||[]).filter(function(e){return e.slot==='am'}).map(function(e){return e.name});
-    var pm=(d.ex||[]).filter(function(e){return e.slot==='pm'}).map(function(e){return e.name});
-    html+='<div class="daycard"><div class="dh"><b>'+WD[i+1]+' · '+d.theme+'</b><span>'+DAYSHORT[k]+'</span></div>'+
-      '<div class="dl"><i>晨（热身3′ → Zone2步行'+d.walk+'′ → 靠墙天使2′ → 动作 → 拉伸3′）：</i>'+(am.length?am.join(' · '):'—')+'</div>'+
-      '<div class="dl"><i>晚（热身4–5′ → 主训 → 冷身拉伸3–5′）：</i>'+(d.circuit?'循环 '+d.rounds.s+' 轮：'+pm.join(' · '):pm.join(' · '))+'</div></div>';
+  var now=new Date(),ph=phaseOf(now),pk=PHKEY[ph];
+  document.getElementById('phName').textContent=PH_FULL[ph];
+  var pts={s:[
+    '<b>训练量优先于强度：</b>RPE 6–7，每组留 3–4 次余量，动作标准 &gt; 重量好看',
+    '<b>递增组必做：</b>每个动作正式组前有 50%/75% 递增组，防第一组拉伤',
+    '<b>补两个空白：</b>腘绳/臀（腿弯举、臀桥、RDL）和肩（推举、侧平举）——原计划是零',
+    '<b>不做：</b>力竭、杠铃自由重量、爆发动作、任何憋气',
+    '<b>第 6 周减量：</b>组数减半、重量 70%（自动应用）'],
+   m:[
+    '<b>次数区下移到 6–10</b>，进入力量真正增长的段',
+    '<b>双渐进：</b>次数先加到区间上限，再加重量回落到下限',
+    '<b>每 6 周减量一周</b>（第 12/18/24…周自动触发）',
+    '<b>第 20 周起</b>可在教练指导下引入杠铃（先过 L4 心理关）',
+    '<b>第 13 / 26 周</b>各做一次体成分+血脂尿酸复查'],
+   l:[
+    '<b>变式轮换：</b>每 12 周换角度/器械/握距',
+    '<b>力量目标线：</b>史密斯 ≥1.2×'+DB.profile.weight+'＝'+Math.round(DB.profile.weight*1.2)+'kg、推胸 ≥0.8×'+DB.profile.weight+'＝'+Math.round(DB.profile.weight*0.8)+'kg、下拉 ≥0.7×'+DB.profile.weight+'＝'+Math.round(DB.profile.weight*0.7)+'kg',
+    '<b>弱点补强：</b>单侧弱或某动作卡住，专门补 4 周',
+    '<b>饮食转阶段：</b>体脂到 18–20% 后进真增肌期（盈余 +300–400kcal）',
+    '<b>身份转变：</b>打断后 2 周内自动回到计划']}[ph];
+  document.getElementById('phasePts').innerHTML=pts.map(function(x){return '<li>'+x+'</li>'}).join('');
+  /* 一周骨架：7 格视觉条 */
+  var todayK=dayKey(now)||'';
+  var wkb='<div class="wkb">';
+  ORDER.forEach(function(k){
+    var d=DAYS[k];
+    var cls=d.place==='rest'?'rst':'gym';
+    if(k===todayK)cls+=' td';
+    var glyph=d.place==='rest'?(d.title.indexOf('完全休息')>=0?'—':'↗'):'●';
+    var label=d.place==='rest'?(d.title.indexOf('完全休息')>=0?'休息':'恢复'):(d.place==='gym'?'健身房':'居家');
+    wkb+='<div class="c '+cls+'"><div class="d">'+d.dw.replace('周','')+'</div>'
+      +'<div class="t">'+glyph+'</div><div class="u">'+label+'</div></div>';
   });
-  html+='<div class="daycard"><div class="dh"><b>周六 · 有氧主力</b><span>60 分钟</span></div>'+
-    '<div class="dl">Zone 2 轻松步行 60 分钟（分两段也可）· 晚上是每周唯一放纵餐</div></div>'+
-    '<div class="daycard"><div class="dh"><b>周日 · 恢复</b><span>30 分钟</span></div>'+
-    '<div class="dl">散步 30 分钟 + 冷身拉伸全套 + 泡沫轴</div></div>';
-  document.getElementById('planSplit').innerHTML=html;
-  var lib='<h2 class="sec" style="margin-top:20px">通用流程 · 热身 · 拉伸 · 恢复</h2>';
-  [FLOW.warm_am,FLOW.zone2,FLOW.wallangel,FLOW.stretch_am,FLOW.warm_pm,FLOW.cooldown,FLOW.walk_easy,FLOW.foamroll].forEach(function(f){
-    lib+='<div class="ex flow"><div class="ex-head"><div class="ex-ico">'+(ICONS[f.icon]||ICONS.core)+'</div><div style="flex:1">'+
-      '<div class="ex-title">'+f.name+'<span class="ex-en">'+f.en+'</span></div>'+
-      '<div class="ex-meta">'+f.target+'</div></div></div>'+
-      '<div class="rx"><span class="rxtag p">'+f.dur+'</span></div>'+
-      '<details><summary>怎么做 · 呼吸 · 要点</summary><ol>'+
-      f.howto.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol>'+
-      '<div class="line-br">呼吸：'+f.breathing+'</div>'+
-      (f.caution||[]).map(function(c){return '<div class="line-ca">注意：'+c+'</div>'}).join('')+
-      '</details></div>';
-  });
-  ORDER.forEach(function(k,i){
-    var d=DATA[k];
-    lib+='<h2 class="sec" style="margin-top:20px">'+WD[i+1]+' · '+d.theme+'</h2>';
-    (d.ex||[]).forEach(function(ex){
-      lib+='<div class="ex"><div class="ex-head"><div class="ex-ico">'+(ICONS[ex.icon]||ICONS.core)+'</div><div style="flex:1">'+
-        '<div class="ex-title">'+ex.name+'<span class="ex-en">'+ex.en+'</span></div>'+
-        '<div class="ex-meta">'+ex.target+' · '+(ex.slot==='am'?'晨间':'晚间')+'</div></div></div>'+
-        '<div class="rx">'+
-        '<span class="rxtag p">适应期 '+(ex.presc.s||ex.roundRx)+'</span>'+
-        '<span class="rxtag p">进阶期 '+(ex.presc.m||ex.roundRx)+'</span>'+
-        '<span class="rxtag p">强化期 '+(ex.presc.l||ex.roundRx)+'</span></div>'+
-        '<div class="rx"><span class="rxtag l">器械·适应期 '+ex.load.s+'</span>'+
-        '<span class="rxtag l">进阶期 '+ex.load.m+'</span>'+
-        '<span class="rxtag l">强化期 '+ex.load.l+'</span></div>'+
-        '<details><summary>怎么做 · 呼吸 · 防受伤</summary><ol>'+
-        ex.howto.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol>'+
-        '<div class="line-br">呼吸：'+ex.breathing+'</div>'+
-        (ex.caution||[]).map(function(c){return '<div class="line-ca">注意：'+c+'</div>'}).join('')+
-        '</details></div>';
+  wkb+='</div>';
+  document.getElementById('weekSplit').innerHTML=wkb
+    +'<div class="muted" style="margin-top:8px">点下方日历任意一天 → 查看那天的完整课表与逐组重量。</div>';
+/* ══ 计划页：月历 → 点某天看当天完整课表 ══ */
+  var calY=PLAN_Y,calM=PLAN_M;
+  var first=new Date(calY,calM,1),startPad=(first.getDay()+6)%7,daysIn=new Date(calY,calM+1,0).getDate();
+  var hd=['一','二','三','四','五','六','日'];
+  var cal='<div class="pcal-hd"><button class="pcal-nav" onclick="planMonth(-1)">‹</button>'
+    +'<div class="pcal-ti">'+calY+' 年 '+(calM+1)+' 月</div>'
+    +'<button class="pcal-nav" onclick="planMonth(1)">›</button></div>'
+    +'<div class="cal">';
+  hd.forEach(function(x){cal+='<div class="h">'+x+'</div>'});
+  for(var i=0;i<startPad;i++)cal+='<div></div>';
+  var todayIso=iso(now);
+  for(var dd=1;dd<=daysIn;dd++){
+    var dt2=new Date(calY,calM,dd),k2=dayKey(dt2);
+    var isPast=iso(dt2)<todayIso,isToday=iso(dt2)===todayIso;
+    var cls='';
+    if(k2&&DAYS[k2].place!=='rest')cls+=' tr';
+    else if(k2)cls+=' rs';
+    if(isPast)cls+=' past';
+    if(isToday)cls+=' td';
+    if(iso(dt2)===PLAN_SEL)cls+=' sel';
+    var dot=k2?(DAYS[k2].place==='rest'?(DAYS[k2].title.indexOf('完全休息')>=0?'':'↗'):'●'):'';
+    cal+='<div class="d'+cls+'" onclick="planPick(\''+iso(dt2)+'\')">'
+      +(dot?'<span class="dot">'+dot+'</span>':'')+'<span class="n">'+dd+'</span></div>';
+  }
+  cal+='</div><div class="tiny" style="margin-top:8px">'
+    +'<span class="lg-dot tr"></span>训练日　<span class="lg-dot rs"></span>恢复/休息　点任意一天看完整课表</div>';
+  document.getElementById('planCal').innerHTML=cal;
+  document.getElementById('planDay').innerHTML=renderPlanDay(PLAN_SEL);
+}
+
+/* 计划页日历状态 */
+var PLAN_Y,PLAN_M,PLAN_SEL;
+(function(){
+  var d=new Date();
+  PLAN_Y=d.getFullYear();PLAN_M=d.getMonth();PLAN_SEL=iso(d);
+})();
+function planMonth(delta){
+  PLAN_M+=delta;
+  if(PLAN_M<0){PLAN_M=11;PLAN_Y--;}
+  if(PLAN_M>11){PLAN_M=0;PLAN_Y++;}
+  renderPlan();
+}
+function planPick(dstr){
+  PLAN_SEL=dstr;
+  var dt=parseD(dstr);
+  PLAN_Y=dt.getFullYear();PLAN_M=dt.getMonth();
+  renderPlan();
+}
+function renderPlanDay(dstr){
+  if(!dstr)return '';
+  var dt=parseD(dstr),ph=phaseOf(dt),k=dayKey(dt),todayIso=iso(new Date());
+  var isPast=dstr<todayIso,isToday=dstr===todayIso;
+  var head='<div class="pday-hd"><div><b>'+dstr+'（'+WD[dt.getDay()]+'）</b>'
+    +(isToday?'<span class="tag ok" style="margin-left:6px">今天</span>':'')
+    +(isPast?'<span class="tag gy" style="margin-left:6px">已过</span>':'')
+    +'<div class="tiny" style="margin-top:2px">'+PH_FULL[ph]+(isDeload(dt)?' · <b style="color:var(--warn)">减量周</b>':'')+'</div></div></div>';
+  if(!k||DAYS[k].place==='rest'){
+    var d=DAYS[k]||{title:'完全休息',note:'让身体吸收这一周的刺激。睡够 7–8 小时，这是单项影响最大的恢复变量。'};
+    return '<div class="card" style="margin-top:10px">'+head
+      +'<div class="banner" style="margin-top:8px"><b>'+d.title+'</b>'+(d.note?'：'+d.note:'')+'</div></div>';
+  }
+  var t=DAYS[k];
+  var warmList=(t.warm||[]).map(function(id){return LIB[id]?LIB[id].name:id}).join(' → ');
+  var stretchList=(t.stretch||[]).map(function(id){return LIB[id]?LIB[id].name:id}).join(' → ');
+  var itemsHtml=t.items.map(function(id){
+    var ex=LIB[id],base=getBase(id),pk3=PHKEY[ph];
+    var wt=(base!=null)?fmtLoad(id,base*(isDeload(dt)?0.7:1)):fmtLoad(id,null);
+    return '<div class="ex"><div class="ex-head"><div class="ex-ico">'+(ICONS[ex.icon]||ICONS.core)+'</div><div style="flex:1">'
+      +'<div class="ex-title">'+ex.name+'<span class="ex-en">'+ex.en+'</span></div>'
+      +'<div class="ex-meta">'+ex.target+'</div></div></div>'
+      +'<div class="rx"><span class="rxtag p">'+wt+'</span>'
+      +'<span class="rxtag l">'+setsN(id,ph,dt)+' 组 · 休 '+(ex[pk3]?ex[pk3].rest:60)+'s</span></div>'
+      +renderSetTable(id,ph,dt)
+      +'<details><summary>怎么做 · 呼吸 · 防受伤</summary>'
+      +(ex.setup?'<div class="line-br">起始设置：'+ex.setup+'</div>':'')
+      +'<div class="line-br">贯穿要点：'+ex.cue+'</div>'
+      +'<div class="line-br">呼吸：'+ex.breathing+'</div>'
+      +(ex.caution||[]).map(function(c){return '<div class="line-ca">注意：'+c+'</div>'}).join('')
+      +(ex.errors?'<div class="line-ca">常见错误：'+ex.errors.join(' / ')+'</div>':'')
+      +'</details></div>';
+  }).join('');
+  var totalSets=t.items.reduce(function(a,id){return a+setsN(id,ph,dt)},0);
+  return '<div class="card" style="margin-top:10px">'+head
+    +'<div class="bhead" style="margin-top:10px;border-radius:12px"><div><div class="bt">'+t.title+'</div>'
+    +'<div class="bs">'+(t.place==='home'?'居家 · 哑铃/弹力带/引体吊杆':'健身房 · 固定器械')+' · '+t.dur+'</div></div>'
+    +'<span class="btag '+(t.place==='gym'?'gym':'home')+'">'+(t.place==='gym'?'健身房':'居家')+'</span></div>'
+    +'<div style="margin-top:10px">'
+    +'<div class="pday-sec"><span class="no">01</span>热身<span class="ct">'+(t.warm||[]).length+' 个动作</span></div>'
+    +'<div class="tiny" style="margin:0 0 10px 32px">'+warmList+'</div>'
+    +'<div class="pday-sec"><span class="no">02</span>正式训练<span class="ct">'+t.items.length+' 个动作 · '+totalSets+' 组</span></div>'
+    +itemsHtml
+    +'<div class="pday-sec"><span class="no">03</span>拉伸<span class="ct">'+(t.stretch||[]).length+' 个动作</span></div>'
+    +'<div class="tiny" style="margin:0 0 8px 32px">'+stretchList+(t.stretchNote?'；'+t.stretchNote:'')+'</div>'
+    +'</div></div>';
+}
+
+/* ══ 动作库（独立 tab） ══ */
+var LIB_LIST=['smithSquat','legPress','legCurl','chestPress','pulldown','row','shoulderPressM','calf','rdl','floorPress','dbRow','gluteBridge','shoulderPress','lateralRaise','bicepCurl','triceps','coreCable','hipHinge','deadbug','sideBridge','plfrog','pullupNeg','bandPD','march','catcow','kneepushup','hip9090','bandShoulder','extRot','wallAngel','foamExt','treadmillWarm','barWarm','latStretch','hamStretch','gluteStretch','hipFlexStretch','chestStretch','quadStretch','deltStretch','tricepStretch'];
+function libZone(id){var z=LIB[id].zone;return (!z||z==='core')?'main':z;}
+function renderLib(){
+  var ph=phaseOf(new Date());
+  var groups=[['main','正式训练动作'],['warm','热身与恢复（每次训练前）'],['stretch','拉伸与放松（训练后 30 秒 × 2）']];
+  var lib='';
+  groups.forEach(function(g){
+    if(LIB_FILTER!=='all'&&LIB_FILTER!==g[0])return;
+    var ids=LIB_LIST.filter(function(id){return libZone(id)===g[0]});
+    if(!ids.length)return;
+    lib+='<h2 class="sec">'+g[1]+'<span class="tiny" style="font-weight:400;margin-left:5px">'+ids.length+' 个</span></h2>';
+    ids.forEach(function(id){
+      var ex=LIB[id],base=getBase(id);
+      var phTags=['s','m','l'].map(function(pp){
+        var p2=ex[PHKEY[pp]];
+        return '<span class="rxtag l">'+PH_TXT[pp]+' '+(p2?p2.sets+'×'+(Array.isArray(p2.reps[0])?p2.reps[0]:p2.reps[0]+'次'):(ex.s1Only&&pp==='s'?'仅短期':'—'))+'</span>';}).join('');
+      lib+='<div class="ex"><div class="ex-head"><div class="ex-ico">'+(ICONS[ex.icon]||ICONS.core)+'</div><div style="flex:1">'
+        +'<div class="ex-title">'+ex.name+'<span class="ex-en">'+ex.en+'</span></div>'
+        +'<div class="ex-meta">'+ex.target+(base!=null?' · 当前 '+fmtLoad(id,base):' · '+fmtLoad(id,null))+'</div></div></div>'
+        +'<div class="rx">'+phTags+'</div>'
+        +'<details data-lib="'+id+'"><summary>动作示意 · 怎么做 · 逐组明细 · 防伤</summary>'
+        +'<div class="ab" id="abw_'+id+'"><div class="lb">动作示意 · 实时骨骼动画</div><div class="fw" id="fw_'+id+'"></div></div>'
+        +'<div id="dt_'+id+'"></div>'
+        +(ex.setup?'<div class="line-br">起始设置：'+ex.setup+'</div>':'')
+        +'<ol class="tight">'+(ex.steps||[]).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol>'
+        +'<div class="line-br">贯穿要点：'+ex.cue+'</div>'
+        +'<div class="line-br">呼吸：'+ex.breathing+'</div>'
+        +(ex.caution||[]).map(function(c){return '<div class="line-ca">注意：'+c+'</div>'}).join('')
+        +(ex.errors?'<div class="line-ca">常见错误：'+ex.errors.join(' / ')+'</div>':'')
+        +'</details></div>';
     });
   });
-  document.getElementById('libList').innerHTML=lib;
+  lib+='<div class="warnbox">红灯 · 前 3 个月不碰：杠铃自由深蹲、杠铃卧推、杠铃硬拉、爆发/跳跃类、任何憋气顶的动作。不是怕你受伤，是<b>学习顺序</b>：固定轨迹容错高，先学会「感受哪块肌肉在发力」。</div>';
+  var box=document.getElementById('planLib');
+  if(box)box.innerHTML=lib;
+  var lc=document.getElementById('libCount');
+  if(lc)lc.textContent=LIB_LIST.length;
+  document.querySelectorAll('#planLib details[data-lib]').forEach(function(dt){
+    dt.addEventListener('toggle',function(){
+      if(!dt.open)return;
+      var id=dt.dataset.lib,ex=LIB[id];
+      var tbox=document.getElementById('dt_'+id);
+      if(tbox&&!tbox.dataset.rows){
+        tbox.dataset.rows='1';
+        var phk=PHKEY[phaseOf(new Date())];
+        if(ex[phk]){
+          var tt=renderSetTable(id,phk,new Date());
+          if(tt)tbox.insertAdjacentHTML('afterbegin',tt);
+        }
+      }
+      var fw=document.getElementById('fw_'+id);
+      if(fw&&!fw.dataset.mounted){fw.dataset.mounted='1';mountAnim(fw,id);}
+    });
+  });
+}
+/* 兼容旧调用（计划页已改为日历点选，不再使用折叠卡片） */
+window.tgDay=function(k){show('s-plan');};
+
+/* ================= IK 骨骼动画（按需挂载） ================= */
+var RAD=Math.PI/180;
+var ALEN={torso:54,head:15,ua:30,fa:28,th:44,sh:44,ft:16};
+var GY=194;
+function ik2(a,t,l1,l2,bend){
+  var dx=t[0]-a[0],dy=t[1]-a[1];
+  var d=Math.hypot(dx,dy);var lo=Math.abs(l1-l2)+.02,hi=l1+l2-.02;
+  if(d>hi)d=hi;if(d<lo)d=lo;
+  var ang=Math.atan2(dx,dy);
+  var A=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))));
+  var e=ang+bend*A;
+  return {el:[a[0]+l1*Math.sin(e),a[1]+l1*Math.cos(e)],hn:[a[0]+d*Math.sin(ang),a[1]+d*Math.cos(ang)]};
+}
+function rig2(o){
+  var hip=o.hip,lean=(o.lean||0)*RAD,neck=(o.neck||0)*RAD;
+  var sh=[hip[0]+ALEN.torso*Math.sin(lean),hip[1]-ALEN.torso*Math.cos(lean)];
+  var hd=[sh[0]+ALEN.head*Math.sin(lean+neck),sh[1]-ALEN.head*Math.cos(lean+neck)];
+  var el,hn;
+  if(o.elbow){
+    /* 显式肘位：只取其「方向」，长度强制回骨骼长度，否则手绘关键帧会出现小臂/大臂忽长忽短 */
+    var uaD=Math.hypot(o.elbow[0]-sh[0],o.elbow[1]-sh[1])||1;
+    el=[sh[0]+(o.elbow[0]-sh[0])/uaD*ALEN.ua, sh[1]+(o.elbow[1]-sh[1])/uaD*ALEN.ua];
+    var faD=Math.hypot(o.hand[0]-o.elbow[0],o.hand[1]-o.elbow[1])||1;
+    hn=[el[0]+(o.hand[0]-o.elbow[0])/faD*ALEN.fa, el[1]+(o.hand[1]-o.elbow[1])/faD*ALEN.fa];
+  }
+  else{var A=ik2(sh,o.hand,ALEN.ua,ALEN.fa,o.abend||1);el=A.el;hn=A.hn;}
+  var kn,an;
+  if(o.knee){
+    var thD=Math.hypot(o.knee[0]-hip[0],o.knee[1]-hip[1])||1;
+    kn=[hip[0]+(o.knee[0]-hip[0])/thD*ALEN.th, hip[1]+(o.knee[1]-hip[1])/thD*ALEN.th];
+    var shD=Math.hypot(o.ankle[0]-o.knee[0],o.ankle[1]-o.knee[1])||1;
+    an=[kn[0]+(o.ankle[0]-o.knee[0])/shD*ALEN.sh, kn[1]+(o.ankle[1]-o.knee[1])/shD*ALEN.sh];
+  }
+  else{var G=ik2(hip,o.foot,ALEN.th,ALEN.sh,o.kbend||1);kn=G.el;an=G.hn;}
+  var fa=(o.footAng==null?90:o.footAng)*RAD;
+  var to=[an[0]+ALEN.ft*Math.sin(fa),an[1]+ALEN.ft*Math.cos(fa)];
+  var out={hip:hip,sh:sh,hd:hd,el:el,hn:hn,kn:kn,an:an,to:to};
+  /* 前视动作的第二只手臂：此前 rig2 只返回一只，导致 front 类动作看起来缺一条胳膊 */
+  if(o.hand2){
+    if(o.elbow2){
+      var uaD2=Math.hypot(o.elbow2[0]-sh[0],o.elbow2[1]-sh[1])||1;
+      out.el2=[sh[0]+(o.elbow2[0]-sh[0])/uaD2*ALEN.ua, sh[1]+(o.elbow2[1]-sh[1])/uaD2*ALEN.ua];
+      var faD2=Math.hypot(o.hand2[0]-o.elbow2[0],o.hand2[1]-o.elbow2[1])||1;
+      out.hn2=[out.el2[0]+(o.hand2[0]-o.elbow2[0])/faD2*ALEN.fa, out.el2[1]+(o.hand2[1]-o.elbow2[1])/faD2*ALEN.fa];
+    }
+    else{var A2=ik2(sh,o.hand2,ALEN.ua,ALEN.fa,o.abend2==null?-1:o.abend2);
+      out.el2=A2.el;out.hn2=A2.hn;}
+  }
+  return out;
+}
+var easeIO=function(u){return u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2};
+var triW=function(u){return u<.5?u*2:(1-u)*2};
+var POSES={
+  smithsquat:{dur:5.2,kbend:1,abend:1,A:{hip:[134,106],lean:6,foot:[134,GY],footAng:90,hand:[125,54]},B:{hip:[120,140],lean:34,foot:[126,GY],footAng:90,hand:[136,97]}},
+  legpress:{dur:4.8,kbend:1,abend:1,A:{hip:[106,150],lean:-14,foot:[172,168],footAng:76,hand:[126,150]},B:{hip:[106,150],lean:-14,foot:[190,160],footAng:82,hand:[126,150]}},
+  legcurl:{dur:4.8,kbend:1,abend:1,rot:true,A:{hip:[108,148],lean:-2,knee:[152,152],ankle:[196,153.5],footAng:100,hand:[90,154]},B:{hip:[108,148],lean:-2,knee:[152,152],ankle:[143,109],footAng:150,hand:[90,154]}},
+  pulldown:{dur:5.2,kbend:1,abend:-1,A:{hip:[116,150],lean:-6,foot:[164,GY],footAng:90,hand:[142,40]},B:{hip:[116,150],lean:-6,foot:[164,GY],footAng:90,hand:[144,112]}},
+  chestpress:{dur:5.0,kbend:1,abend:-1,A:{hip:[112,152],lean:-6,foot:[158,GY],footAng:90,hand:[110,112]},B:{hip:[112,152],lean:-6,foot:[158,GY],footAng:90,hand:[152,106]}},
+  row:{dur:5.6,kbend:1,abend:-1,A:{hip:[104,152],lean:6,foot:[164,GY],footAng:90,hand:[156,102]},B:{hip:[104,152],lean:6,foot:[164,GY],footAng:90,hand:[122,118]}},
+  rdl:{dur:6.0,kbend:1,abend:1,A:{hip:[130,104],lean:4,foot:[130,GY],footAng:90,hand:[134,108]},B:{hip:[116,110],lean:62,foot:[130,GY],footAng:90,hand:[164,142]}},
+  floorpress:{dur:5.0,abend:-1,A:{hip:[168,190],lean:-90,foot:[184,190],footAng:90,elbow:[144,190],hand:[144,161]},B:{hip:[168,190],lean:-90,foot:[184,190],footAng:90,elbow:[138,171],hand:[138,143]}},
+  dbrow:{dur:5.6,kbend:1,abend:-1,A:{hip:[116,124],lean:72,foot:[104,GY],footAng:90,hand:[172,165]},B:{hip:[116,124],lean:72,foot:[104,GY],footAng:90,hand:[160,120]}},
+  glutebridge:{dur:5.2,kbend:1,abend:1,A:{hip:[152,186],lean:-88,foot:[200,GY],footAng:90,hand:[110,184]},B:{hip:[152,170],lean:-100,foot:[200,GY],footAng:90,hand:[112,182]}},
+  shoulderpress:{dur:5.2,kbend:1,abend:1,front:true,A:{hip:[140,106],lean:0,knee:[140,150],ankle:[140,194],footAng:90,hand:[110,26],hand2:[170,26]},B:{hip:[140,106],lean:0,knee:[140,150],ankle:[140,194],footAng:90,hand:[128,6],hand2:[152,6]}},
+  lateralraise:{dur:4.8,kbend:1,abend:1,front:true,A:{hip:[140,106],lean:0,knee:[140,150],ankle:[140,194],footAng:90,hand:[130,104],hand2:[150,104]},B:{hip:[140,106],lean:0,knee:[140,150],ankle:[140,194],footAng:90,hand:[84,52],hand2:[196,52]}},
+  bandpull:{dur:4.2,kbend:1,abend:1,front:true,A:{hip:[140,106],lean:0,knee:[140,150],ankle:[140,194],footAng:90,hand:[126,104],hand2:[154,104]},B:{hip:[140,106],lean:0,knee:[140,150],ankle:[140,194],footAng:90,hand:[128,6],hand2:[152,6]}},
+  march:{dur:2.6,kbend:1,abend:1,A:{hip:[140,116],lean:0,foot:[140,194],footAng:90,hand:[152,100]},B:{hip:[140,116],lean:0,foot:[154,158],footAng:120,hand:[128,104]}},
+  kneepushup:{dur:3.2,abend:-1,kbend:1,A:{hip:[126,184],lean:-62,foot:[172,187],footAng:90,hand:[104,144]},B:{hip:[126,184],lean:-62,foot:[172,187],footAng:90,hand:[90,102]}},
+  extrot:{dur:3.2,abend:1,rotEl:true,A:{hip:[110,116],lean:0,foot:[110,194],footAng:90,elbow:[112,92],hand:[140,92]},B:{hip:[110,116],lean:0,foot:[110,194],footAng:90,elbow:[112,92],hand:[96,68]}},
+  wallangel:{dur:4.4,kbend:1,abend:1,front:true,A:{hip:[140,106],lean:0,knee:[140,150],ankle:[140,194],footAng:90,hand:[110,106],hand2:[170,106]},B:{hip:[140,106],lean:0,knee:[140,150],ankle:[140,194],footAng:90,hand:[126,26],hand2:[154,26]}},
+  catcow:{dur:4.6,custom:true,A:{mid:[105,130],hd:[42,104]},B:{mid:[105,104],hd:[50,134]}},
+  hip9090:{dur:4.6,custom:true,
+    A:{p1a:[106,110],p1b:[106,144],p2a:[140,144],p2b:[174,144]},
+    B:{p1a:[140,144],p1b:[174,144],p2a:[106,110],p2b:[106,144]}},
+  hipflex:{dur:3.6,kbend:1,abend:1,A:{hip:[120,140],lean:0,foot:[168,194],footAng:90,hand:[136,118]},B:{hip:[120,152],lean:0,foot:[168,194],footAng:90,hand:[136,128]}},
+  latstretch:{dur:0,abend:1,A:{hip:[148,144],lean:-85,foot:[196,190],footAng:90,elbow:[76,152],hand:[58,168]}},
+  hamstretch:{dur:0,abend:1,A:{hip:[150,188],lean:55,foot:[222,190],footAng:90,hand:[244,186]}},
+  cheststretch:{dur:4.0,kbend:1,abend:1,A:{hip:[140,116],lean:0,foot:[140,194],footAng:90,hand:[102,108]},B:{hip:[140,116],lean:10,foot:[140,194],footAng:90,hand:[102,104]}},
+  /* —— 补充姿态（P1）—— */
+  /* 髋铰链：贴墙徒手，屈髋不屈膝，手沿腿下滑 */
+  hiphinge:{dur:5.4,kbend:1,abend:1,A:{hip:[132,112],lean:4,foot:[132,GY],footAng:90,hand:[136,120]},B:{hip:[104,118],lean:64,foot:[132,GY],footAng:90,hand:[172,150]}},
+  /* 负向下拉：从下巴过杆位 5 秒离心下放到手臂伸直 */
+  pullupneg:{dur:6.0,kbend:1,abend:-1,A:{hip:[132,146],lean:-4,foot:[160,GY],footAng:90,hand:[146,26]},B:{hip:[132,146],lean:-4,foot:[160,GY],footAng:90,hand:[150,62]}},
+  /* 死虫式：仰卧对侧手脚伸展 */
+  deadbug:{dur:5.2,abend:-1,A:{hip:[150,188],lean:-88,foot:[190,GY],footAng:90,elbow:[128,168],hand:[120,132]},B:{hip:[150,188],lean:-88,foot:[214,GY],footAng:90,elbow:[130,172],hand:[96,166]}},
+  /* 侧桥：侧向支撑，髋不塌（静态保持，微幅浮动） */
+  sidebridge:{dur:5.0,abend:1,A:{hip:[128,168],lean:-72,foot:[196,GY],footAng:90,elbow:[86,GY],hand:[62,GY]},B:{hip:[128,162],lean:-72,foot:[196,GY],footAng:90,elbow:[86,GY],hand:[62,GY]}},
+  /* 弹力带高位下拉：前视，双手从头上下拉到锁骨 */
+  bandpd:{dur:5.0,kbend:1,abend:1,front:true,abend2:1,A:{hip:[140,106],lean:0,knee:[140,150],ankle:[140,194],footAng:90,hand:[110,20],hand2:[170,20]},B:{hip:[140,106],lean:0,knee:[140,150],ankle:[140,194],footAng:90,hand:[112,104],hand2:[168,104]}},
+  /* 站姿提踵：脚跟上抬 */
+  calf:{dur:3.4,kbend:1,abend:1,A:{hip:[140,112],lean:0,foot:[140,GY],footAng:90,hand:[156,124]},B:{hip:[140,102],lean:0,foot:[140,GY],footAng:132,hand:[156,116]}},
+  /* 绳索三头下压：前视，肘固定，前臂下压 */
+  triceps:{dur:4.0,kbend:1,abend:1,front:true,abend2:1,A:{hip:[140,106],lean:0,knee:[140,150],ankle:[140,194],footAng:90,hand:[112,96],hand2:[168,96]},B:{hip:[140,106],lean:0,knee:[140,150],ankle:[140,194],footAng:90,hand:[112,140],hand2:[168,140]}},
+  /* 哑铃弯举：前视，前臂向上弯起 */
+  bicepcurl:{dur:4.2,kbend:1,abend:1,front:true,abend2:1,A:{hip:[140,106],lean:0,knee:[140,150],ankle:[140,194],footAng:90,hand:[114,148],hand2:[166,148]},B:{hip:[140,106],lean:0,knee:[140,150],ankle:[140,194],footAng:90,hand:[114,104],hand2:[166,104]}},
+  /* 绳索卷腹：跪姿，卷脊柱而非弯髋（微幅） */
+  corecable:{dur:4.4,kbend:1,abend:1,A:{hip:[142,150],lean:6,foot:[176,GY],footAng:90,hand:[130,58]},B:{hip:[142,150],lean:34,foot:[176,GY],footAng:90,hand:[132,92]}},
+  /* 平板支撑：前臂撑地静态保持 */
+  plank:{dur:4.6,abend:-1,A:{hip:[150,172],lean:-78,foot:[204,GY],footAng:90,elbow:[92,GY],hand:[68,GY]},B:{hip:[150,168],lean:-78,foot:[204,GY],footAng:90,elbow:[92,GY],hand:[68,GY]}}
+};
+function atPose(id,u){
+  var d=POSES[id],a=d.A,b=d.B||d.A;
+  var p=easeIO(d.B?triW(u):0);
+  var mix=function(k){var av=a[k]==null?b[k]:a[k],bv=b[k]==null?a[k]:b[k];
+    if(av==null)return null;
+    if(typeof av==='number')return av+(bv-av)*p;
+    return [av[0]+(bv[0]-av[0])*p,av[1]+(bv[1]-av[1])*p];};
+  if(d.custom){
+    var f={};
+    Object.keys(a).forEach(function(k){
+      var av=a[k],bv=b[k]==null?a[k]:b[k];
+      f[k]=[av[0]+(bv[0]-av[0])*p,av[1]+(bv[1]-av[1])*p];});
+    f.custom=true;
+    return f;
+  }
+  var elbow=mix('elbow'),hand=mix('hand');
+  /* 绕肘旋转（前臂）：线性插值会走弦长导致前臂缩短 */
+  if(d.rotEl&&a.elbow&&b.elbow){
+    var ee=a.elbow,rA=Math.hypot(a.hand[0]-ee[0],a.hand[1]-ee[1]);
+    var g0=Math.atan2(a.hand[0]-ee[0],a.hand[1]-ee[1]);
+    var g1=Math.atan2(b.hand[0]-ee[0],b.hand[1]-ee[1]);
+    var dg=g1-g0;while(dg>Math.PI)dg-=2*Math.PI;while(dg<-Math.PI)dg+=2*Math.PI;
+    var gg=g0+dg*p;hand=[ee[0]+rA*Math.sin(gg),ee[1]+rA*Math.cos(gg)];
+    elbow=ee;
+  }
+  var ankle=mix('ankle');
+  if(d.rot&&a.knee&&a.ankle&&b.ankle){
+    var k=a.knee,r=Math.hypot(a.ankle[0]-k[0],a.ankle[1]-k[1]);
+    var a0=Math.atan2(a.ankle[0]-k[0],a.ankle[1]-k[1]);
+    var a1=Math.atan2(b.ankle[0]-k[0],b.ankle[1]-k[1]);
+    var da=a1-a0;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;
+    var g=a0+da*p;ankle=[k[0]+r*Math.sin(g),k[1]+r*Math.cos(g)];
+  }
+  return rig2({hip:mix('hip'),lean:mix('lean'),neck:mix('neck')||0,foot:mix('foot'),
+    ankle:ankle,knee:mix('knee'),footAng:mix('footAng'),hand:hand,
+    elbow:elbow,hand2:mix('hand2'),elbow2:mix('elbow2'),
+    abend2:d.abend2,kbend:d.kbend,abend:d.abend});
+}
+function opsFor(id,p){
+  var o=[];
+  var L=function(a,b,cls){o.push({tag:'line',cls:cls,a:a,b:b});};
+  var C=function(a,r,cls){o.push({tag:'circle',cls:cls,a:a,r:r});};
+  var T=function(a,txt){o.push({tag:'text',a:a,txt:txt});};
+  if(p.custom){
+    if(id==='catcow'){
+      L([16,150],[264,150],'ground');
+      L([60,150],[60,118],'bone');L([60,118],[105,p.mid[1]],'bone');L([105,p.mid[1]],[150,118],'bone');
+      L([150,118],[150,150],'bone');L([150,150],[166,150],'bone');
+      C([60,150],4,'accD');C([150,150],4,'accD');
+      C([60,118],9,'head');C(p.hd,10,'head');
+      T([196,60],'吸气塌腰抬头（牛）');
+      T([196,78],'呼气拱背低头（猫）');
+      T([196,96],'2 秒一个方向，全程慢');
+    }
+    if(id==='hip9090'){
+      L([16,196],[264,196],'ground');
+      C([140,52],13,'head');
+      L([140,64],[140,110],'bone');
+      L([140,110],p.p1a,'bone');L(p.p1a,p.p1b,'bone');
+      L([140,110],p.p2a,'bone2');L(p.p2a,p.p2b,'bone2');
+      C([140,110],6,'accD');
+      C(p.p1a,3,'accD');C(p.p2a,3,'accD');
+      T([196,60],'双脚 90°，左右交替摆');
+      T([196,78],'双臀贴地不掀');
+      T([196,96],'8 次/侧，慢');
+    }
+    return o;
+  }
+  if(id==='march'){
+    L(p.hip,[140,150],'bone2');L([140,150],[140,194],'bone2');
+    T([196,60],'每秒 2 步（100–120 步/分）');}
+  if(id==='bandpull'){
+    L(p.hn,p.hn2,'acc');T([196,60],'绕过头到身后再回来');}
+  if(id==='extrot'){T([196,60],'肘贴肋骨不动');}
+  if(id==='wallangel'){
+    T([196,60],'手肘手背全程贴墙滑');}
+  if(id==='hipflex'){
+    L([16,196],[264,196],'ground');
+    L(p.hip,[94,178],'bone2');L([94,178],[80,194],'bone2');
+    T([196,60],'后腿膝可着地');}
+  if(id==='latstretch'){
+    L([28,168],[96,168],'mach');T([28,158],'凳/稳固支撑物');
+    T([200,60],'臀部向后坐，胸口下压');}
+  if(id==='hamstretch'){
+    L([16,196],[264,196],'ground');
+    T([60,140],'背挺直往前够，不弓背');}
+  if(id==='cheststretch'){
+    L([60,100],[96,100],'mach');T([52,92],'门框/稳固立柱');
+    T([200,60],'身体缓慢向前转');}
+  if(id==='smithsquat'){
+    L([228,14],[228,196],'rail');L([36,14],[36,196],'rail');
+    L([p.hn[0]-62,p.hn[1]-3],[p.hn[0]+14,p.hn[1]-3],'mach');
+    L([p.hn[0]-62,p.hn[1]+3],[p.hn[0]+14,p.hn[1]+3],'mach');}
+  if(id==='legpress'){
+    L([84,84],[106,152],'mach');L([106,152],[140,152],'mach');L([90,92],[72,196],'rail');
+    L([p.an[0]-4,p.an[1]-20],[p.an[0]+16,p.an[1]+2],'mach');}
+  if(id==='legcurl'){
+    L([92,150],[160,152],'mach');L([108,152],[108,196],'rail');L([150,152],[150,118],'rail');
+    L([p.an[0]-9,p.an[1]-6],[p.an[0]+9,p.an[1]+6],'mach');}
+  if(id==='pulldown'){
+    C([148,20],5,'mach');L([148,20],[148,6],'rail');L([148,6],[252,6],'rail');L([252,6],[252,196],'rail');
+    L([p.hn[0],p.hn[1]-8],[148,20],'thin');
+    L([p.hn[0]-48,p.hn[1]-2],[p.hn[0]+48,p.hn[1]-2],'acc');L([100,160],[186,160],'rail');}
+  if(id==='chestpress'){
+    L([86,98],[86,154],'mach');L([86,154],[138,154],'mach');L([112,154],[112,196],'rail');
+    L([p.hn[0],p.hn[1]-16],[p.hn[0],p.hn[1]+16],'mach');}
+  if(id==='row'){
+    C([242,108],5,'mach');L([242,108],[242,196],'rail');L([176,184],[200,184],'rail');
+    L(p.hn,[242,108],'thin');C(p.hn,4.5,'accD');}
+  if(id==='rdl'){L([216,94],[216,196],'gd');}
+  if(id==='dbrow'){L([150,150],[252,150],'mach');L([238,150],[238,196],'rail');L([168,150],[168,196],'rail');}
+  if(id==='glutebridge'){L([152,146],[152,196],'gd');}
+  if(id==='hiphinge'){L([228,20],[228,196],'rail');T([236,40],'墙');T([196,60],'臀部向后顶到碰墙');}
+  if(id==='pullupneg'){L([60,12],[244,12],'mach');L([60,12],[60,196],'rail');L([244,12],[244,196],'rail');
+    T([196,60],'5 秒离心下放');L([92,150],[196,150],'rail');}
+  if(id==='deadbug'){L([16,196],[264,196],'ground');T([196,60],'腰全程压地');}
+  if(id==='sidebridge'){L([16,GY],[96,GY],'mach');T([196,60],'髋不塌不翘');}
+  if(id==='bandpd'){C([140,10],4,'mach');L([140,10],[140,4],'rail');L([140,4],[252,4],'rail');L([252,4],[252,196],'rail');
+    L([p.hn[0],p.hn[1]],[140,10],'thin');T([196,60],'先沉肩再下拉');}
+  if(id==='calf'){L([120,GY],[160,GY],'mach');T([196,60],'顶端停 2 秒');L([206,GY],[214,GY-8],'rail');}
+  if(id==='triceps'){C([140,10],4,'mach');L([140,10],[140,4],'rail');L([140,4],[252,4],'rail');L([252,4],[252,196],'rail');
+    L([p.hn[0],p.hn[1]],[140,10],'thin');T([196,60],'肘固定不动');}
+  if(id==='bicepcurl'){T([196,60],'肘固定不甩不摆');}
+  if(id==='corecable'){C([142,30],4,'mach');L([142,30],[252,30],'rail');L([252,30],[252,196],'rail');
+    L(p.hn,[142,30],'thin');T([196,60],'卷脊柱不是弯髋');}
+  if(id==='plank'){L([16,GY],[70,GY],'mach');T([196,60],'肩-髋-踝一条直线');L([52,GY],[62,GY-8],'rail');}
+  L(p.hip,p.sh,'bone');L(p.hip,p.kn,'bone');L(p.kn,p.an,'bone');L(p.an,p.to,'bone');
+  L(p.sh,p.el,'bone');L(p.el,p.hn,'bone');C(p.hd,11,'head');
+  if(POSES[id].front&&p.el2){L(p.sh,p.el2,'bone2');L(p.el2,p.hn2,'bone2');C(p.hn2,6,'dumb');}
+  var dumb=['smithsquat','rdl','dbrow','floorpress','shoulderpress','lateralraise','glutebridge'];
+  if(dumb.indexOf(id)>=0)C(p.hn,6.5,'dumb');
+  if(id==='legpress'||id==='legcurl')C(p.an,3.2,'accD');
+  C(p.el,2.5,'accD');
+  if(!POSES[id].front)C(p.kn,2.9,'accD');
+  return o;
+}
+var SVGNS='http://www.w3.org/2000/svg';
+var ANIMS=[];var aT0=0;
+/* 姿态键解析：调用方可能传 LIB 动作 id，也可能传 ex.anim 值，统一在这里归一化 */
+function poseKeyOf(id){
+  if(POSES[id])return id;
+  var ex=LIB[id];
+  if(ex&&ex.anim&&POSES[ex.anim])return ex.anim;
+  return null;
+}
+function mountAnim(box,id){
+  var key=poseKeyOf(id);
+  if(!key){/* 姿态缺失：降级为文字提示，绝不抛错留白框 */
+    box.innerHTML='<div class="tiny" style="text-align:center;padding:10px">该动作暂无骨骼示意，请按上方分步文字执行</div>';
+    return;}
+  var H=210;
+  var svg=document.createElementNS(SVGNS,'svg');
+  svg.setAttribute('viewBox','0 0 280 '+H);svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+  var st=document.createElementNS(SVGNS,'style');
+  st.textContent='.bone{stroke:var(--ink);stroke-width:4.6;stroke-linecap:round;fill:none}'
+    +'.bone2{stroke:var(--ink);stroke-width:4.6;stroke-linecap:round;fill:none;opacity:.3}'
+    +'.head{fill:none;stroke:var(--ink);stroke-width:3.2}'
+    +'.mach{stroke:var(--sub);stroke-width:2.6;stroke-linecap:round;fill:none}'
+    +'.thin{stroke:var(--sub);stroke-width:1.2;stroke-linecap:round;fill:none}'
+    +'.rail{stroke:var(--sub);stroke-width:1.2;stroke-linecap:round;fill:none;opacity:.45}'
+    +'.acc{stroke:var(--acc);stroke-width:4.8;stroke-linecap:round;fill:none}'
+    +'.accD{fill:var(--acc)}.dumb{fill:var(--acc)}.ground{stroke:var(--line);stroke-width:1.5}'
+    +'.gd{stroke:var(--acc);stroke-width:1;stroke-dasharray:4 3;fill:none;opacity:.5}';
+  svg.appendChild(st);
+  var gr=document.createElementNS(SVGNS,'line');
+  gr.setAttribute('class','ground');gr.setAttribute('x1','16');gr.setAttribute('y1',H-14);
+  gr.setAttribute('x2','264');gr.setAttribute('y2',H-14);svg.appendChild(gr);
+  var g=document.createElementNS(SVGNS,'g');svg.appendChild(g);
+  var p0=atPose(key,0),ops=opsFor(key,p0);
+  var nodes=ops.map(function(op){
+    var n=document.createElementNS(SVGNS,op.tag);
+    if(op.cls)n.setAttribute('class',op.cls);
+    if(op.tag==='line'){n.setAttribute('x1',op.a[0]);n.setAttribute('y1',op.a[1]);n.setAttribute('x2',op.b[0]);n.setAttribute('y2',op.b[1]);}
+    if(op.tag==='circle'){n.setAttribute('cx',op.a[0]);n.setAttribute('cy',op.a[1]);n.setAttribute('r',op.r);}
+    if(op.tag==='text'){n.setAttribute('x',op.a[0]);n.setAttribute('y',op.a[1]);n.textContent=op.txt;}
+    g.appendChild(n);return n;});
+  box.appendChild(svg);
+  ANIMS.push({id:key,nodes:nodes,moving:!!POSES[key].B&&POSES[key].dur>0,dur:POSES[key].dur||1,vis:true,el:box});
+  var io2=new IntersectionObserver(function(es){es.forEach(function(x){
+    var e=ANIMS.find(function(a){return a.el===box;});
+    if(e){e.vis=x.isIntersecting;if(e.vis)kickAnim();}
+  });},{rootMargin:'120px'});
+  io2.observe(box);
+  kickAnim();
+}
+function updAnim(e,u){
+  var p=atPose(e.id,u),ops=opsFor(e.id,p);
+  ops.forEach(function(op,i){var n=e.nodes[i];if(!n)return;
+    if(op.tag==='line'){n.setAttribute('x1',op.a[0].toFixed(1));n.setAttribute('y1',op.a[1].toFixed(1));n.setAttribute('x2',op.b[0].toFixed(1));n.setAttribute('y2',op.b[1].toFixed(1));}
+    else if(op.tag==='circle'){n.setAttribute('cx',op.a[0].toFixed(1));n.setAttribute('cy',op.a[1].toFixed(1));}});
+}
+/* 省电：仅当存在「可见且在动」的动画时才跑 rAF，否则彻底停掉 */
+var rafId=null,aT0=0;
+function anyAnimating(){
+  for(var i=0;i<ANIMS.length;i++){if(ANIMS[i].moving&&ANIMS[i].vis)return true;}
+  return false;
+}
+function animLoop(ts){
+  if(!aT0)aT0=ts;
+  var t=(ts-aT0)/1000,alive=false;
+  for(var i=0;i<ANIMS.length;i++){
+    var e=ANIMS[i];
+    if(e.moving&&e.vis){updAnim(e,(t/e.dur)%1);alive=true;}
+  }
+  if(alive){rafId=requestAnimationFrame(animLoop);}
+  else{rafId=null;aT0=0;}
+}
+function kickAnim(){
+  if(rafId===null&&anyAnimating()){aT0=0;rafId=requestAnimationFrame(animLoop);}
 }
 
 /* ================= 饮食 ================= */
-function renderMenu(){var rows='';
+var MENU=[
+['周一','燕麦+蛋+脱脂奶','苹果','杂粮饭+鸡胸+西兰花','无糖酸奶','杂粮+深海鱼+菠菜'],
+['周二','全麦面包+蛋+奶','樱桃（助尿酸）','糙米+瘦牛肉适量+青菜','坚果一小把','杂粮+豆腐+海带'],
+['周三','燕麦+蛋+奶','蓝莓','杂粮+三文鱼（深海鱼）+芦笋','无糖酸奶','杂粮+鸡胸+番茄'],
+['周四','杂粮粥+蛋+奶','梨','糙米+虾适量+油麦菜','坚果一小把','杂粮+豆腐+芹菜'],
+['周五','全麦+蛋+奶','草莓','杂粮+去皮鸡腿肉+西兰花','无糖酸奶','杂粮+鱼+冬瓜'],
+['周六','燕麦+蛋+奶','樱桃','杂粮+瘦猪肉适量+青菜','坚果一小把','【放纵餐】自由选（禁啤酒；酒仅此餐、前2月不喝）'],
+['周日','全麦+蛋+奶','苹果','杂粮+鱼+蔬菜','无糖酸奶','杂粮+豆腐+绿叶菜（回归清淡）']
+];
+function renderDiet(){
+  var P=DB.profile;
+  var bmr=10*P.weight+6.25*P.height-5*P.age+5;
+  var tdee=Math.round(bmr*1.45);
+  var ph=phaseOf(new Date());
+  var kcal=ph==='s'?Math.round(tdee+150):ph==='m'?Math.round(tdee+200):Math.round(tdee-100);
+  var pro=Math.round(1.9*P.weight),fat=65,cho=Math.round((kcal-pro*4-fat*9)/4);
+  document.getElementById('dietBox').innerHTML=
+    '<div class="kpis">'+
+    '<div class="kpi'+(ph!=='l'?' hl':'')+'"><b>'+kcal+'</b><span>目标 kcal（'+(ph==='s'?'小盈余+150':ph==='m'?'小盈余+200':'温和缺口−100')+'）</span></div>'+
+    '<div class="kpi"><b>'+pro+'</b><span>蛋白 g（1.9/kg）</span></div>'+
+    '<div class="kpi"><b>'+cho+'</b><span>碳水 g</span></div></div>'+
+    '<div class="infobox">基础代谢 '+Math.round(bmr)+' × 1.45 = TDEE '+tdee+'。脂肪固定 65g——你的 TC/LDL 已理想，不需要压死脂肪；火力集中在戒酒、戒含糖饮料、主食低精制。参数页改体重后自动重算。</div>'+
+    '<div class="warnbox">当前体脂 '+P.bf+'%：策略是<b>重组</b>（体重基本不动，脂肪换肌肉）。体脂降到 18–20% 后再转真增肌期（盈余 +300–400kcal）。</div>';
+  var rows='';
   MENU.forEach(function(r){rows+='<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td></tr>'});
-  document.getElementById('menu').innerHTML='<tr><th>星期</th><th>早餐</th><th>上午加</th><th>午餐</th><th>下午加</th><th>晚餐</th></tr>'+rows;}
-function calcDiet(){
-  var h=+document.getElementById('hH').value,w=+document.getElementById('hW').value,act=+document.getElementById('hAct').value;
-  var out=document.getElementById('dietOut');
-  if(!h||!w){out.innerHTML='<div class="line-ca">请先填写身高和体重</div>';return;}
-  var bmr=10*w+6.25*h-5*34+5,tdee=bmr*act,target=tdee-500;
-  var protein=1.8*w,fat=target*0.25/9,carb=Math.max(0,(target-protein*4-target*0.25)/4);
-  out.innerHTML='<div class="kpis">'+
-    '<div class="kpi"><b>'+Math.round(bmr)+'</b><span>基础代谢 kcal</span></div>'+
-    '<div class="kpi"><b>'+Math.round(tdee)+'</b><span>总消耗 kcal</span></div>'+
-    '<div class="kpi"><b>'+Math.round(target)+'</b><span>目标摄入 kcal</span></div></div>'+
-    '<div class="infobox">三大营养素：蛋白 <b>'+Math.round(protein)+'g</b>（≈1.8g/kg）· 脂肪 <b>'+Math.round(fat)+'g</b> · 碳水 <b>'+Math.round(carb)+'g</b>。三餐约 25% / 40% / 35%。</div>'+
-    '<div class="warnbox">切勿低于 1200kcal 极端节食——会反弹性升高尿酸并丢失肌肉。</div>';}
+  document.getElementById('menu').innerHTML='<tr><th>星期</th><th>早餐</th><th>上午加</th><th>午餐</th><th>下午加</th><th>晚餐</th></tr>'+rows;
+}
 
 /* ================= 数据页 ================= */
-function goalBar(label,cur,from,to,unit,lowerBetter){
-  var pct;
-  if(lowerBetter)pct=(from-cur)/(from-to);
-  else pct=(from-cur)/(from-to);
-  pct=Math.max(0,Math.min(1,pct||0));
+function goalBar(label,cur,from,to,unit){
+  var pct=Math.max(0,Math.min(1,(from-cur)/(from-to)||0));
   return '<div class="goal"><div class="top"><span>'+label+'</span><b>'+(cur||'—')+(unit||'')+
     (cur?' / 目标 '+to+unit:'')+'</b></div>'+
     '<div class="track"><i style="width:'+Math.round(pct*100)+'%"></i></div>'+
     '<div class="tiny" style="text-align:right">已完成 '+Math.round(pct*100)+'%</div></div>';
 }
 function latest(field){var ks=Object.keys(localStorage).filter(function(k){return k.indexOf('rt_')===0&&k.length===13}).sort().reverse();
-  for(var i=0;i<ks.length;i++){var o=dayRec(new Date(ks[i].slice(3).replace(/-/g,'/')));
+  for(var i=0;i<ks.length;i++){var o=dayRec(parseD(ks[i].slice(3)));
     if(o&&o.metrics&&o.metrics[field])return o.metrics[field];}return '';}
 function renderData(){
-  var box=document.getElementById('goalsBox'),w=latest('weight'),wa=latest('waist');
-  box.innerHTML=goalBar('体重',w?+w:0,75,68,'kg',true)+goalBar('腰围',wa?+wa:0,97,85,'cm',true)+
-    '<div class="infobox">体重目标 75→68kg；腰围目标 &lt;90cm（中心性肥胖标准）→ 进阶 &lt;85cm。腰围比体重更灵敏，请每周固定时间量一次。</div>';
-  var d=new Date(),y=d.getFullYear(),m=d.getMonth();
+  var d=derived(),P=DB.profile;
+  var w=latest('weight'),wa=latest('waist');
+  document.getElementById('goalsBox').innerHTML=
+    goalBar('体重',w?+w:P.weight,P.weight,69,'kg')+
+    goalBar('体脂率',P.bf,P.bf,16,'%')+
+    goalBar('腰围',wa?+wa:0,100,85,'cm')+
+    '<div class="infobox">终点锚点：68–69kg / 体脂 15–16% / 脂肪量 10.5–11kg / 去脂体重 57.5kg。过程先锚定 73–75kg 重组（脂肪换肌肉），中期再下探。腰围比体重灵敏——<b>腰围先降就是进展</b>。</div>'+
+    '<div class="bcard"><div class="bn">脂肪量</div><div class="bv">'+(Math.round(d.fat*10)/10)+'<small>kg</small><span class="tag amb" style="margin-left:6px">目标 10.5–11</span></div></div>'+
+    '<div class="bcard"><div class="bn">去脂体重 / FFMI</div><div class="bv">'+(Math.round(d.lbm*10)/10)+'<small>kg</small><span class="tag ok" style="margin-left:6px">目标 57.5</span></div></div>'+
+    '<div class="bcard"><div class="bn">尿酸（'+P.bloodDate+'）</div><div class="bv">'+P.ua+'<small>μmol/L</small><span class="tag '+STC[stOf("ua",P.ua).c]+'">'+stOf("ua",P.ua).t+'</span></div></div>'+
+    '<div class="bcard"><div class="bn">甘油三酯（'+P.bloodDate+'）</div><div class="bv">'+P.tg+'<small>mmol/L</small><span class="tag '+STC[stOf("tg",P.tg).c]+'">'+stOf("tg",P.tg).t+'</span></div></div>'+
+    '<div class="bcard"><div class="bn">舒张压</div><div class="bv">'+(P.bpDia==null?'待填':P.bpDia)+'<small>mmHg</small>'+(P.bpDia&&P.bpDia>=100?'<span class="tag amb">偏高</span>':'<span class="tag ok">闸门内</span>')+'</div></div>';
+  var dt=new Date(),y=dt.getFullYear(),m=dt.getMonth();
   var first=new Date(y,m,1),startPad=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate();
   var h=['一','二','三','四','五','六','日'],cal='<div class="cal">';
   h.forEach(function(x){cal+='<div class="h">'+x+'</div>'});
   for(var i=0;i<startPad;i++)cal+='<div></div>';
   for(var dd=1;dd<=days;dd++){
-    var dt=new Date(y,m,dd),o=dayRec(dt),done=0,total=0,cls='';
+    var dt2=new Date(y,m,dd),o=dayRec(dt2),done=0,total=0,cls='';
     if(o&&o.done)Object.values(o.done).forEach(function(a){(a||[]).forEach(function(v){total++;if(v)done++})});
     if(total){var r=done/total;if(r>=1)cls='l3';else if(r>=.5)cls='l2';else if(r>0)cls='l1';}
-    if(dd===d.getDate())cls+=' td';
+    if(dd===dt.getDate())cls+=' td';
     cal+='<div class="d '+cls+'">'+dd+'</div>';
   }
   cal+='</div><div class="tiny" style="margin-top:6px">颜色越深 = 当天完成度越高（浅→深：部分 / 过半 / 全部）</div>';
   document.getElementById('calBox').innerHTML=cal;
   var entries=[];
   Object.keys(localStorage).filter(function(k){return k.indexOf('rt_')===0&&k.length===13}).forEach(function(k){
-    var o=dayRec(new Date(k.slice(3).replace(/-/g,'/')));
+    var o=dayRec(parseD(k.slice(3)));
     if(o&&o.metrics&&o.metrics.weight)entries.push({d:k.slice(3),w:+o.metrics.weight});});
   entries.sort(function(a,b){return a.d<b.d?-1:1});
   var cbox=document.getElementById('chartBox');
@@ -1062,68 +1904,126 @@ function renderData(){
         return '<circle cx="'+x+'" cy="'+y+'" r="3" fill="'+acc+'"/>';}).join('')+
       '<text x="'+pad+'" y="12" font-size="10" fill="'+sub+'">'+mx.toFixed(1)+'kg</text>'+
       '<text x="'+pad+'" y="'+(H-2)+'" font-size="10" fill="'+sub+'">'+mn.toFixed(1)+'kg</text></svg>'+
-      '<div class="muted">最新 <b>'+entries[entries.length-1].w+'kg</b>'+
-      (wa?' · 腰围 <b>'+wa+'cm</b>':'')+' · 共 '+entries.length+' 条记录</div>';
+      '<div class="muted">最新 <b>'+entries[entries.length-1].w+'kg</b> · 共 '+entries.length+' 条记录</div>';
   }
   var keys=Object.keys(localStorage).filter(function(k){return k.indexOf('rt_')===0&&k.length===13}).sort().reverse();
-  var rows='';
+  var rws='';
   keys.slice(0,20).forEach(function(k){
-    var o=dayRec(new Date(k.slice(3).replace(/-/g,'/')));if(!o)return;
-    var m=o.metrics||{},done=0,total=0;
+    var o=dayRec(parseD(k.slice(3)));if(!o)return;
+    var mt=o.metrics||{},done=0,total=0;
     Object.values(o.done||{}).forEach(function(a){(a||[]).forEach(function(v){total++;if(v)done++})});
-    rows+='<tr><td>'+k.slice(3)+'</td><td>'+(m.weight||'-')+'</td><td>'+(m.waist||'-')+'</td><td>'+
-      (m.sys?m.sys+'/'+(m.dia||'-'):'-')+'</td><td>'+(m.sleep||'-')+'</td><td>'+(m.water||'-')+'</td><td>'+done+'/'+total+'</td></tr>';});
-  document.getElementById('histTable').innerHTML=rows?
-    '<tr><th>日期</th><th>体重</th><th>腰围</th><th>血压</th><th>睡眠</th><th>饮水</th><th>完成</th></tr>'+rows:
+    rws+='<tr><td>'+k.slice(3)+'</td><td>'+(mt.weight||'-')+'</td><td>'+(mt.waist||'-')+'</td><td>'+
+      (mt.sys?mt.sys+'/'+(mt.dia||'-'):'-')+'</td><td>'+(mt.sleep||'-')+'</td><td>'+done+'/'+total+'</td></tr>';});
+  document.getElementById('histTable').innerHTML=rws?
+    '<tr><th>日期</th><th>体重</th><th>腰围</th><th>血压</th><th>睡眠</th><th>完成</th></tr>'+rws:
     '<tr><td class="muted">还没有记录</td></tr>';
 }
 function exportData(){var out={};
-  Object.keys(localStorage).filter(function(k){return k.indexOf('rt_')===0}).forEach(function(k){out[k]=JSON.parse(localStorage.getItem(k))});
+  Object.keys(localStorage).filter(function(k){return k.indexOf('rt_')===0||k===PKEY}).forEach(function(k){try{out[k]=JSON.parse(localStorage.getItem(k))}catch(e){}});
   var blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='抗阻打卡导出.json';a.click();}
-function clearData(){if(!confirm('确定清空全部本地记录？不可恢复。'))return;
-  Object.keys(localStorage).filter(function(k){return k.indexOf('rt_')===0&&k!=='rt_theme'}).forEach(function(k){localStorage.removeItem(k)});
-  renderData();renderToday();}
+function clearData(){if(!confirm('确定清空全部本地记录与参数？（不可恢复）'))return;
+  Object.keys(localStorage).filter(function(k){return k.indexOf('rt_')===0&&k!=='rt_theme'||k===PKEY}).forEach(function(k){localStorage.removeItem(k)});
+  DB=JSON.parse(JSON.stringify(DEF));saveDB();renderData();renderToday();}
 
 /* ================= 打印周表 ================= */
 function printWeek(){
-  var ph=phaseOf(new Date()),now=new Date();
+  var ph=phaseOf(new Date()),now=new Date(),pk=PHKEY[ph];
   var html='<div class="ph">抗阻训练周打卡表 · '+PH_FULL[ph]+'</div>'+
-  '<div class="ps">完整流程：热身 → 主训 → 冷身拉伸（分步做法见 App 卡片）· 晨间 6:00–6:30（有氧+低负荷）· 晚间 20:00–20:30（主抗阻）· 呼吸：发力呼气、绝不憋气</div><table>';
-  ORDER.forEach(function(k,i){
-    var d=DATA[k];
-    html+='<tr><th style="width:66px">'+WD[i+1]+'<br>'+d.theme+'</th><td>';
-    ['am','pm'].forEach(function(slot){
-      var list=(d.ex||[]).filter(function(e){return e.slot===slot});
-      var flow=(slot==='am')
-        ?'热身<span class="pbox"></span> Zone2步行'+d.walk+'分<span class="pbox"></span>'+(k!=='thu'?' 靠墙天使<span class="pbox"></span>':'')+' 拉伸<span class="pbox"></span>'
-        :'热身(含预演)<span class="pbox"></span> 冷身拉伸<span class="pbox"></span>';
-      html+='<div style="margin:3px 0"><b>'+(slot==='am'?'晨间':'晚间')+'流程：</b>'+flow+'</div>'+
-        '<div style="margin:3px 0"><b>'+(slot==='am'?'晨间动作：':'主训动作：')+'</b>'+
-        (list.length?list.map(function(e){return e.name}).join(' · '):'—')+'</div>';
-    });
-    if(d.circuit){
-      html+='<div>轮次：<span class="pbox"></span><span class="pbox"></span><span class="pbox"></span><span class="pbox"></span></div>';
+  '<div class="ps">递增组（50%/75%）→ 正式组 → 拉伸。呼吸：发力呼气、绝不憋气（舒张压 97）。血压 ≥160/100 当天只散步。</div><table>';
+  ORDER.forEach(function(k){
+    var d=DAYS[k];
+    html+='<tr><th style="width:66px">'+d.dw+'<br>'+d.title.replace(/^.*· /,'')+'</th><td>';
+    if(d.place==='rest'){
+      html+='<div><b>'+d.title+'：</b>'+d.note+'</div>';
     }else{
-      ['am','pm'].forEach(function(slot){
-        (d.ex||[]).filter(function(e){return e.slot===slot}).forEach(function(e){
-          var n=setsFor(e,ph,now),boxes='';
-          for(var b=0;b<n;b++)boxes+='<span class="pbox"></span>';
-          html+='<div style="margin:2px 0"><b>'+e.name+'</b> '+e.presc[ph]+' · '+e.load[ph]+boxes+'</div>';});
+      html+='<div><b>热身：</b>'+d.warm.map(function(id){return LIB[id]?LIB[id].name:id;}).join(' → ')+'</div>';
+      d.items.forEach(function(id){
+        var ex=LIB[id],n=setsN(id,ph,now),boxes='';
+        for(var b=0;b<n;b++)boxes+='<span class="pbox"></span>';
+        var pkk=PHKEY[ph];
+        var base=getBase(id);
+        var wtxt=fmtLoad(id,base==null?null:base*(isDeload(now)?0.7:1));
+        html+='<div style="margin:2px 0"><b>'+ex.name+'</b> '+wtxt+' · '+n+' 组'+(ex[pkk]?' × '+(Array.isArray(ex[pkk].reps[0])?ex[pkk].reps[0]:ex[pkk].reps[0]+'次'):'')+' · 休 '+(ex[pkk]?ex[pkk].rest:'60')+'s '+boxes+'</div>';
       });
+      html+='<div><b>拉伸：</b>'+(d.stretch||[]).map(function(id){return LIB[id]?LIB[id].name:id;}).join(' → ')+(d.stretchNote?'；'+d.stretchNote:'')+'</div>';
     }
     html+='</td></tr>';
   });
-  html+='<tr><th>周六<br>有氧</th><td>Zone 2 轻松步行 <b>60 分钟</b><span class="pbox"></span>　晚上是每周唯一放纵餐</td></tr>'+
-    '<tr><th>周日<br>恢复</th><td>恢复散步 30 分<span class="pbox"></span> 冷身拉伸<span class="pbox"></span> 泡沫轴放松 5 分<span class="pbox"></span></td></tr>';
-  html+='</table><div class="ps" style="margin-top:8px">安全红线：胸闷/头晕/关节锐痛立即停止；当日血压 ≥160/100 只散步不做抗阻。</div>';
+  html+='</table><div class="ps" style="margin-top:8px">加重规则：连续 2 次标准完成全部组×次且 RPE≤7 → 参数页该动作 +1 档。减量周：组数减半、重量 70%。</div>';
   document.getElementById('print-area').innerHTML=html;
   window.print();}
 
+/* ================= 参数页 ================= */
+function renderParams(){
+  var P=DB.profile;
+  var num=function(k,label,step,ph){return '<label>'+label+'<input type="number" step="'+(step||'0.1')+'" data-pk="'+k+'" value="'+(P[k]==null?'':P[k])+'" placeholder="'+(ph||'')+'"></label>';};
+  var lift=function(k,label,ph){return '<label>'+label+'<input type="number" step="2.5" data-lk="'+k+'" value="'+(DB.lifts[k]==null?'':DB.lifts[k])+'" placeholder="'+(ph||'⏳ 待回填')+'"></label>';};
+  var bc=function(k){var st=stOf(k,P[k]);return '<span class="tag '+STC[st.c]+'">'+st.t+'</span>';};
+  document.getElementById('paramBox').innerHTML=
+  '<div class="card"><h2 class="sec">身体指标</h2><div class="inrow">'+
+  num('weight','体重 kg')+
+  num('bf','体脂率 %')+
+  num('height','身高 cm')+
+  num('waist','腰围 cm','0.5','待测')+
+  num('bpSys','收缩压','1','待测')+
+  num('bpDia','舒张压','1')+
+  '</div></div>'+
+  '<div class="card"><h2 class="sec">血液指标（上次 '+P.bloodDate+'）</h2><div class="inrow">'+
+  num('ua','尿酸 μmol/L','0.1')+bc('ua')+
+  num('tc','总胆固醇','0.01')+bc('tc')+
+  num('tg','甘油三酯','0.01')+bc('tg')+
+  num('ldl','LDL','0.01')+bc('ldl')+
+  num('hdl','HDL','0.01')+bc('hdl')+
+  '<label class="fullw">检测日期<input type="date" data-pk="bloodDate" value="'+P.bloodDate+'"></label>'+
+  '</div><div class="infobox">尿酸与 TG 是本方案的两大代谢闸门：尿酸决定减重速度红线（≤0.5kg/周），TG 决定饮食禁令（酒精/果糖）。</div></div>'+
+  '<div class="card"><h2 class="sec">器械参数</h2><div class="inrow">'+
+  num('smithBar','史密斯空杆 kg','1')+
+  num('plateStep','史密斯挂片档 kg','2.5')+
+  num('dumbStep','哑铃最小档 kg','0.5')+
+  '<label class="fullw">训练起始日（周一）<input type="date" data-pk="weekStart" value="'+P.weekStart+'"></label>'+
+  '</div><div class="infobox">递增组与正式组重量按档位取整：史密斯 '+P.plateStep+'kg / 固定器械 2.5kg / 哑铃 '+P.dumbStep+'kg——保证每个数字在器械上真调得到。</div></div>'+
+  '<div class="card"><h2 class="sec">各动作当前工作重量</h2>'+
+  '<div class="muted" style="margin-bottom:8px">带 ⏳ 的是建议起始值，第一次实际训练后用真实数字回填。改这里 → 今日组表、计划页、打印表全部重算。</div>'+
+  '<div class="inrow">'+
+  lift('smithSquat','史密斯深蹲 总负荷','15杆+10×2=35')+
+  lift('legPress','腿举 总负荷','⏳ 建议40')+
+  lift('legCurl','坐姿腿弯举','⏳ 建议15')+
+  lift('pulldown','高位下拉')+
+  lift('row','坐姿划船')+
+  lift('chestPress','推胸机 每侧kg')+
+  lift('shoulderPressM','肩推机 每侧kg','⏳ 建议15')+
+  lift('triceps','绳索三头','⏳ 建议15')+
+  lift('coreCable','绳索卷腹','⏳ 建议15')+
+  lift('rdl','罗马尼亚硬拉 合计')+
+  lift('gluteBridge','臀桥 负重')+
+  lift('floorPress','地板卧推 合计')+
+  lift('dbRow','单臂划船 单臂')+
+  lift('shoulderPress','肩推 合计')+
+  lift('lateralRaise','侧平举 合计')+
+  lift('bicepCurl','弯举 合计')+
+  lift('calf','提踵 负重')+
+  '</div><div class="infobox">弹力带阻力固定「中阻力」，以能标准完成次数为准。</div></div>'+
+  '<button class="btn ghost" onclick="resetAll()">恢复默认值（清空记录与修改）</button>';
+  document.querySelectorAll('#s-param [data-pk]').forEach(function(n){n.onchange=function(){
+    var k=n.dataset.pk,v=n.value;
+    DB.profile[k]=(k==='bloodDate'||k==='weekStart')?v:(v===''?null:+v);
+    saveDB();renderPlan();renderDiet();renderData();
+  };});
+  document.querySelectorAll('#s-param [data-lk]').forEach(function(n){n.onchange=function(){
+    var k=n.dataset.lk,v=n.value;
+    DB.lifts[k]=(v===''?null:+v);
+    saveDB();renderPlan();renderToday();
+  };});
+}
+window.resetAll=function(){
+  if(!confirm('确认清空所有修改与记录，恢复默认值？（不可恢复）'))return;
+  DB=JSON.parse(JSON.stringify(DEF));saveDB();renderParams();renderPlan();renderToday();};
+
 /* ================= 初始化 ================= */
-renderPlan();renderMenu();calcDiet();
-show('s-today');        // 渲染今日 + 设置标题/高亮 tab
-btSync();               // 仅在计时器运行时才轮询，省电
+renderDiet();renderPlan();renderLib();
+show('s-today');
+document.getElementById('ftWeek').textContent='起始 '+DB.profile.weekStart+' · 晚间单练 · 周末健身房';
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(e){})});}
 </script>
 </body>

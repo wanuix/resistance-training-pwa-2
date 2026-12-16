@@ -1,13 +1,13 @@
 {
-  "name": "34岁男·抗阻训练打卡（一年计划）",
+  "name": "抗阻训练打卡 · 每组明细（一年计划）",
   "short_name": "抗阻打卡",
-  "description": "居家抗阻训练逐项打卡 / 饮食 / 分期计划，适配代谢指标",
+  "description": "抗阻训练逐组明细打卡 / 动态参数 / 逐组排量 / 饮食 / 分期计划，居家×健身房，适配血压·尿酸·血脂指标",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f7f9fb",
-  "theme_color": "#2e7d32",
+  "theme_color": "#0b1220",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

@@ -118,6 +118,7 @@ html[data-theme=light] .btag.home{background:#e0f2fe}
 .cal .d.rs .dot{color:var(--warn)}
 .cal .d.tr{background:var(--acc-soft);color:var(--ink)}
 .cal .d.rs{background:rgba(251,191,36,.1)}
+.cal .d.dl::after{content:'减';position:absolute;bottom:2px;left:4px;font-size:8.5px;line-height:1;font-weight:700;color:var(--warn)}
 .cal .d.past{opacity:.42}
 .cal .d.sel{outline:2px solid var(--acc);outline-offset:1px;font-weight:800}
 .cal .d.td{outline:2px solid var(--info)}
@@ -1408,7 +1409,7 @@ function renderPlan(){
     var dt2=new Date(calY,calM,dd),k2=dayKey(dt2);
     var isPast=iso(dt2)<todayIso,isToday=iso(dt2)===todayIso;
     var cls='';
-    if(k2&&dayFor(k2,dt2).place!=='rest')cls+=' tr';
+    if(k2&&dayFor(k2,dt2).place!=='rest'){cls+=' tr';if(isDeload(dt2))cls+=' dl';}
     else if(k2)cls+=' rs';
     if(isPast)cls+=' past';
     if(isToday)cls+=' td';
@@ -1418,7 +1419,7 @@ function renderPlan(){
       +(dot?'<span class="dot">'+dot+'</span>':'')+'<span class="n">'+dd+'</span></div>';
   }
   cal+='</div><div class="tiny" style="margin-top:8px">'
-    +'<span class="lg-dot tr"></span>训练日　<span class="lg-dot rs"></span>恢复/休息　点任意一天看完整课表</div>';
+    +'<span class="lg-dot tr"></span>训练日　<span class="lg-dot rs"></span>恢复/休息　<b style="color:var(--warn)">减</b>=减量周（组数自动减半 · 重量 70%）　点任意一天看完整课表</div>';
   document.getElementById('planCal').innerHTML=cal;
   document.getElementById('planDay').innerHTML=renderPlanDay(PLAN_SEL);
 }

@@ -601,8 +601,26 @@ var LIB={
     cue:'抬到<b>与肩同高即停</b>；想象「用肘引领」而不是用手腕拎；靠墙站可纠正摆荡。',
     breathing:'抬起呼气、下放吸气（3 秒）',
     caution:['<b>重量过大必然耸肩借力</b>——4–6kg 就够，宁可轻','抬过肩高会让斜方接管'],errors:['耸肩','摆荡借力','抬过肩']},
+  pushup:{name:'俯卧撑',en:'Push-up',icon:'push',anim:'pushup',unit:'body',base:null,ramp:0,
+    s1:{sets:3,reps:[8,8,10],rest:75,rpe:['6','7','7']},
+    s2:{sets:3,reps:[12,12,12],rest:75,rpe:['7','7','7']},
+    s3:{sets:3,reps:[15,15,15],rest:75,rpe:['7','8','8']},
+    target:'胸 · 三头 · 前锯肌',
+    setup:'双手撑地略宽于肩，手腕在肩正下方；脚尖点地，肩-髋-踝成一条直线。标准做不了就先把双手垫高（沙发扶手/桌沿），高度以能标准完成 8 次为准。',
+    cue:'<b>身体是一块板</b>：全程腰腹锁紧，塌腰或撅臀立即结束本组；下降时<b>上臂与躯干夹角约 45°</b>（同地板卧推，不外展到 90°），胸口离地一拳即停马上推起；推起时肩胛不向前拱（不耸肩探肩）。',
+    breathing:'下降吸气、推起呼气，全程不憋气',
+    caution:['塌腰是核心先失败的信号——改做上斜俯卧撑，宁高勿塌','手腕疼改拳撑或俯卧撑架','肩前侧刺痛立即停'],errors:['塌腰','肘外展 90°','半程幅度']},
+  bsSplit:{name:'哑铃保加利亚分腿蹲',en:'Bulgarian Split Squat',icon:'squat',anim:'bssplit',unit:'db1',base:'bsSplit',ramp:0,
+    s1:{sets:3,reps:['8/侧','8/侧','10/侧'],rest:90,rpe:['6','7','7']},
+    s2:{sets:3,reps:['10/侧','10/侧','12/侧'],rest:90,rpe:['7','7','8']},
+    s3:{sets:3,reps:['12/侧','12/侧','12/侧'],rest:90,rpe:['7','8','8']},
+    target:'股四头 · 臀 · 平衡',
+    setup:'背对稳固的椅子/沙发，后脚背搭在椅面上（高度≈小腿长）；前脚向前迈一大步站稳；双手各持一哑铃垂在体侧。平衡不稳可先徒手、或一手扶椅背。',
+    cue:'<b>整个身体垂直下沉</b>——想象坐一部往下开的电梯，不是向前弓身；前膝对准脚尖方向、前移不超过脚尖太远；重心压在前脚跟，<b>后腿只负责平衡不发力蹬起</b>；躯干全程挺直。',
+    breathing:'下沉吸气、站起呼气',
+    caution:['后脚凳面高过小腿会拉伤腹股沟','前膝内扣立即停','先徒手找到平衡再上重量'],errors:['身体前倾','前膝内扣','后腿发力蹬起']},
   legPress:{name:'腿举',en:'Leg Press',icon:'squat',anim:'legpress',unit:'mach',base:'legPress',ramp:1,
-    s1:{sets:3,reps:[12,12,12],rest:150,rpe:['6','7','7']},
+    s1:{sets:4,reps:[12,12,12,12],rest:150,rpe:['6','7','7','7']},
     s2:{sets:4,reps:[12,10,10,8],rest:150,rpe:['7','7','8','8']},
     s3:{sets:4,reps:[10,8,8,8],rest:150,rpe:['7','8','8','8']},
     target:'股四头 · 臀 · 腘绳',
@@ -827,8 +845,8 @@ var DAYS={
   warm:['march','catcow','hipHinge','bandShoulder'],
   stretch:['latStretch','hamStretch','gluteStretch','hipFlexStretch'],
   stretchNote:'泡沫轴：背、臀各滚 60 秒'},
- wed:{dw:'周三',title:'居家 B · 推 + 拉 + 肩',dur:'约40min',place:'home',
-  items:['floorPress','dbRow','bandPD','shoulderPress','lateralRaise','plfrog'],
+ wed:{dw:'周三',title:'居家 B · 推 + 拉 + 肩（+股四头）',dur:'约45min',place:'home',
+  items:['floorPress','dbRow','bandPD','shoulderPress','lateralRaise','bsSplit','plfrog'],
   warm:['march','catcow','kneepushup','bandShoulder'],
   stretch:['chestStretch','latStretch','deltStretch','hipFlexStretch'],
   stretchNote:''},
@@ -851,6 +869,31 @@ var DAYS={
 };
 var TRAIN_KEYS=['mon','wed','sat','sun'];
 var ORDER=['mon','tue','wed','thu','fri','sat','sun'];
+/* ============ 前期（1–12 周）专属课表：3 练 ============
+   前期降为每周 3 练（周一居家A / 周三居家B / 周六健身房，周日恢复），
+   周一/周三主题对调：保住胸、肩、三头、中背每周 2 次频率。
+   中期起自动回到上面 DAYS 的 4 练结构。 */
+var DAYS_S1={
+ mon:{dw:'周一',title:'居家 A · 推 + 拉 + 核心',dur:'约40min',place:'home',
+  items:['floorPress','dbRow','shoulderPress','deadbug','sideBridge'],
+  warm:['march','catcow','kneepushup','bandShoulder'],
+  stretch:['chestStretch','latStretch','deltStretch','hipFlexStretch'],
+  stretchNote:''},
+ wed:{dw:'周三',title:'居家 B · 后链 + 拉 + 肩（+股四头）',dur:'约50min',place:'home',
+  items:['hipHinge','rdl','gluteBridge','pullupNeg','lateralRaise','pushup','bsSplit'],
+  warm:['march','catcow','hipHinge','bandShoulder'],
+  stretch:['latStretch','hamStretch','gluteStretch','hipFlexStretch'],
+  stretchNote:'泡沫轴：背、臀各滚 60 秒'},
+ sat:Object.assign({},DAYS.sat,{title:'健身房 A · 下肢 + 背',dur:'约70min',
+  items:['legPress','smithSquat','legCurl','pulldown','row','calf','coreCable']}),
+ sun:{dw:'周日',title:'主动恢复 · 拉伸或快走',dur:'20–25min',place:'rest',
+  note:'前期（1–12 周）周日不安排训练：一周 3 练足以让新手稳定变强，多出来的这一天用来恢复与散步。中期起本日恢复健身房 B 课（上肢主导）。'}
+};
+/* 任何渲染入口取当天课表，禁止直接读 DAYS[ k ]（否则前期会错误显示 4 练结构） */
+function dayFor(k,d){if(!k)return DAYS[k];var ph=phaseOf(d||new Date());return (ph==='s'&&DAYS_S1[k])?DAYS_S1[k]:DAYS[k];}
+/* 本周训练日数：前期 3 次，中期起 4 次 */
+var TRAIN_KEYS_S=['mon','wed','sat'];
+function trainKeysOf(d){return phaseOf(d)==='s'?TRAIN_KEYS_S:TRAIN_KEYS;}
 
 /* ================= 重量计算 ================= */
 function stepFor(id){
@@ -924,7 +967,7 @@ function isActive(d){var o=dayRec(d);if(!o)return false;var dn=false;
 function calcStreak(){var n=0,d=new Date();if(!isActive(d))d.setDate(d.getDate()-1);
   while(isActive(d)){n++;d.setDate(d.getDate()-1)}return n;}
 function weekDone(){var d=new Date(),mon=new Date(d);mon.setDate(d.getDate()-((d.getDay()+6)%7));var n=0;
-  TRAIN_KEYS.forEach(function(k){var i=ORDER.indexOf(k);var t=new Date(mon);t.setDate(mon.getDate()+i);if(isActive(t))n++});return n;}
+  trainKeysOf(d).forEach(function(k){var i=ORDER.indexOf(k);var t=new Date(mon);t.setDate(mon.getDate()+i);if(isActive(t))n++});return n;}
 function lastDone(exId){var d=new Date();
   for(var i=1;i<=60;i++){var t=new Date(d);t.setDate(d.getDate()-i);var o=dayRec(t);
     if(o&&o.done&&o.done[exId]){var a=o.done[exId]||[],c=0;a.forEach(function(v){if(v)c++});
@@ -973,14 +1016,14 @@ function show(id){
   var now=new Date(),ph=phaseOf(now),wi=weekInfo();
   if(id==='s-today'){
     var k=dayKey(now);
-    document.getElementById('hdTitle').textContent=k?(WD[now.getDay()]+' · '+DAYS[k].title.replace(/^.*· /,'')):'今日休息 · 主动恢复';
+    document.getElementById('hdTitle').textContent=k?(WD[now.getDay()]+' · '+dayFor(k,now).title.replace(/^.*· /,'')):'今日休息 · 主动恢复';
     document.getElementById('hdSub').textContent=now.getFullYear()+'年'+(now.getMonth()+1)+'月'+now.getDate()+'日 · '+WD[now.getDay()]+' · '+PH_FULL[ph];
   }else if(id==='s-plan'){
     document.getElementById('hdTitle').textContent='训练计划';
     document.getElementById('hdSub').textContent=PH_FULL[ph]+' · 起始 '+DB.profile.weekStart;
   }else if(id==='s-lib'){
     document.getElementById('hdTitle').textContent='动作库';
-    document.getElementById('hdSub').textContent='41 个动作 · 动画 · 做法 · 防伤 · 逐组明细';
+    document.getElementById('hdSub').textContent='43 个动作 · 动画 · 做法 · 防伤 · 逐组明细';
   }else if(id==='s-diet'){
     document.getElementById('hdTitle').textContent='饮食方案';
     document.getElementById('hdSub').textContent='按体重动态 · 增肌重组 · 控 TG 与尿酸';
@@ -1107,7 +1150,7 @@ function segBlock(no,key,title,sub,total,done,inner,openDefault){
 function renderToday(){
   var now=new Date(),ph=phaseOf(now),k=dayKey(now),saved=loadToday()||{done:{},flows:{},metrics:{}};
   saved.flows=saved.flows||{};
-  document.getElementById('hdTitle').textContent=k?(WD[now.getDay()]+' · '+DAYS[k].title.replace(/^.*· /,'')):'今日休息 · 主动恢复';
+  document.getElementById('hdTitle').textContent=k?(WD[now.getDay()]+' · '+dayFor(k,now).title.replace(/^.*· /,'')):'今日休息 · 主动恢复';
   document.getElementById('hdSub').textContent=now.getFullYear()+'年'+(now.getMonth()+1)+'月'+now.getDate()+'日 · '+WD[now.getDay()]+' · '+PH_FULL[ph];
   var left=Math.ceil((parseD(DB.profile.weekStart)-now)/86400000);
   var wi=weekInfo();
@@ -1115,7 +1158,7 @@ function renderToday(){
     (left>0?'<div class="banner">计划始于 <b>'+DB.profile.weekStart+'（周一）</b>，还有 '+left+' 天。可用这段时间熟悉动作库与递增组模式。</div>':'')
     +(wi.deload&&wi.started?'<div class="banner" style="border-color:var(--warn);color:var(--warn);background:rgba(251,191,36,.1)">🔧 <b>本周是减量周</b>（第 '+wi.wk+' 周）：组数已自动减半，重量按 70%，RPE ≤7。减量是为了撑满 52 周。</div>':'');
   var os=segOpenState(),body='';
-  if(!k||DAYS[k].place==='rest'){
+  if(!k||dayFor(k,now).place==='rest'){
     var sat=(now.getDay()===6);
     body='<div class="banner">'+(sat?'今天是健身房日——如果你今天去了健身房，按「计划」页周六卡片执行；没去则按恢复流程。':'主动恢复日：让身体吸收这一周的训练，恢复才是变强的时刻。')+'</div>'+
       '<div class="block"><div class="bhead"><div><div class="bt">'+(sat?'健身房日（可选）':'主动恢复日')+'</div>'+
@@ -1127,7 +1170,7 @@ function renderToday(){
         '自然呼吸',['恢复日的目的是让身体变强，不是消耗——忍住不加量'],saved)+
       '</div></div>';
   }else{
-    var t=DAYS[k];
+    var t=dayFor(k,now);
     var dDone=saved.done||{},fDone=saved.flows||{};
     var cntDone=function(ids){
       var tot=0,dn=0;
@@ -1188,7 +1231,7 @@ function renderToday(){
         if(rest>0)startRest(rest);
       }
       persistDone();updateRing(collectDone());
-      if(k&&DAYS[k]&&DAYS[k].place!=='rest')renderSegNumbers(ph,now,k);
+      if(k&&dayFor(k,now)&&dayFor(k,now).place!=='rest')renderSegNumbers(ph,now,k);
     };
   });
   if(saved.metrics){['mWeight','mWaist','mBf','mSleep','mSys','mDia','mWater','mNote'].forEach(function(id){
@@ -1198,7 +1241,7 @@ function renderToday(){
 }
 /* 打勾后只刷新三个分段标题的进度数字，不重排整页（避免折叠状态与滚动位置丢失） */
 function renderSegNumbers(ph,now,k){
-  var t=DAYS[k],saved=loadToday()||{done:{},flows:{}};
+  var t=dayFor(k,now),saved=loadToday()||{done:{},flows:{}};
   var dD=saved.done||{},fD=saved.flows||{};
   var calc=function(ids){
     var tot=0,dn=0;
@@ -1236,7 +1279,7 @@ function persistDone(){
   localStorage.setItem(key,JSON.stringify(saved));}
 /* 分段（热身/正式/拉伸）各自计数，供段标题进度使用 */
 function segCounts(k,ph,now,state){
-  var t=DAYS[k];if(!t)return [{tot:0,dn:0},{tot:0,dn:0},{tot:0,dn:0}];
+  var t=dayFor(k,now);if(!t)return [{tot:0,dn:0},{tot:0,dn:0},{tot:0,dn:0}];
   var dD=(state&&state.done)||{},fD=(state&&state.flows)||{};
   var calc=function(ids){
     var tot=0,dn=0;
@@ -1252,9 +1295,10 @@ function segCounts(k,ph,now,state){
 }
 function updateRing(state){
   var now=new Date(),ph=phaseOf(now),k=dayKey(now),total=0,done=0;
-  if(k&&DAYS[k].place!=='rest'){
-    DAYS[k].items.forEach(function(id){total+=setsN(id,ph,now)});
-    total+=(DAYS[k].warm||[]).length+((DAYS[k].stretch||[]).length);
+  if(k&&dayFor(k,now).place!=='rest'){
+    var td=dayFor(k,now);
+    td.items.forEach(function(id){total+=setsN(id,ph,now)});
+    total+=(td.warm||[]).length+((td.stretch||[]).length);
   }else{total=1;} /* 休息日只有一张「恢复快走」胶囊，分母必须同为 1 */
   if(state&&state.done)Object.values(state.done).forEach(function(a){(a||[]).forEach(function(v){if(v)done++})});
   if(state&&state.flows)Object.values(state.flows).forEach(function(v){if(v)done++});
@@ -1270,7 +1314,7 @@ function updateRing(state){
   document.getElementById('ringSub').textContent=PH_FULL[ph];
   var wi=weekInfo();
   document.getElementById('heroChips').innerHTML=
-    '<span class="chip">本周 <b>'+weekDone()+'/'+TRAIN_KEYS.length+'</b> 次</span>'+
+    '<span class="chip">本周 <b>'+weekDone()+'/'+trainKeysOf(new Date()).length+'</b> 次</span>'+
     '<span class="chip">连续打卡 <b>'+calcStreak()+'</b> 天</span>'+
     '<span class="chip">阶段 <b>'+PH_TXT[ph]+'</b></span>'+
     (wi.deload&&wi.started?'<span class="chip" style="color:var(--warn);border-color:var(--warn)">本周 <b>减量周</b></span>':'');
@@ -1338,7 +1382,7 @@ function renderPlan(){
   var todayK=dayKey(now)||'';
   var wkb='<div class="wkb">';
   ORDER.forEach(function(k){
-    var d=DAYS[k];
+    var d=dayFor(k,now);
     var cls=d.place==='rest'?'rst':'gym';
     if(k===todayK)cls+=' td';
     var glyph=d.place==='rest'?(d.title.indexOf('完全休息')>=0?'—':'↗'):'●';
@@ -1364,12 +1408,12 @@ function renderPlan(){
     var dt2=new Date(calY,calM,dd),k2=dayKey(dt2);
     var isPast=iso(dt2)<todayIso,isToday=iso(dt2)===todayIso;
     var cls='';
-    if(k2&&DAYS[k2].place!=='rest')cls+=' tr';
+    if(k2&&dayFor(k2,dt2).place!=='rest')cls+=' tr';
     else if(k2)cls+=' rs';
     if(isPast)cls+=' past';
     if(isToday)cls+=' td';
     if(iso(dt2)===PLAN_SEL)cls+=' sel';
-    var dot=k2?(DAYS[k2].place==='rest'?(DAYS[k2].title.indexOf('完全休息')>=0?'':'↗'):'●'):'';
+    var dot=k2?(dayFor(k2,dt2).place==='rest'?(dayFor(k2,dt2).title.indexOf('完全休息')>=0?'':'↗'):'●'):'';
     cal+='<div class="d'+cls+'" onclick="planPick(\''+iso(dt2)+'\')">'
       +(dot?'<span class="dot">'+dot+'</span>':'')+'<span class="n">'+dd+'</span></div>';
   }
@@ -1405,12 +1449,12 @@ function renderPlanDay(dstr){
     +(isToday?'<span class="tag ok" style="margin-left:6px">今天</span>':'')
     +(isPast?'<span class="tag gy" style="margin-left:6px">已过</span>':'')
     +'<div class="tiny" style="margin-top:2px">'+PH_FULL[ph]+(isDeload(dt)?' · <b style="color:var(--warn)">减量周</b>':'')+'</div></div></div>';
-  if(!k||DAYS[k].place==='rest'){
-    var d=DAYS[k]||{title:'完全休息',note:'让身体吸收这一周的刺激。睡够 7–8 小时，这是单项影响最大的恢复变量。'};
+  if(!k||dayFor(k,dt).place==='rest'){
+    var d=dayFor(k,dt)||{title:'完全休息',note:'让身体吸收这一周的刺激。睡够 7–8 小时，这是单项影响最大的恢复变量。'};
     return '<div class="card" style="margin-top:10px">'+head
       +'<div class="banner" style="margin-top:8px"><b>'+d.title+'</b>'+(d.note?'：'+d.note:'')+'</div></div>';
   }
-  var t=DAYS[k];
+  var t=dayFor(k,dt);
   var warmList=(t.warm||[]).map(function(id){return LIB[id]?LIB[id].name:id}).join(' → ');
   var stretchList=(t.stretch||[]).map(function(id){return LIB[id]?LIB[id].name:id}).join(' → ');
   var itemsHtml=t.items.map(function(id){
@@ -1446,7 +1490,7 @@ function renderPlanDay(dstr){
 }
 
 /* ══ 动作库（独立 tab） ══ */
-var LIB_LIST=['smithSquat','legPress','legCurl','chestPress','pulldown','row','shoulderPressM','calf','rdl','floorPress','dbRow','gluteBridge','shoulderPress','lateralRaise','bicepCurl','triceps','coreCable','hipHinge','deadbug','sideBridge','plfrog','pullupNeg','bandPD','march','catcow','kneepushup','hip9090','bandShoulder','extRot','wallAngel','foamExt','treadmillWarm','barWarm','latStretch','hamStretch','gluteStretch','hipFlexStretch','chestStretch','quadStretch','deltStretch','tricepStretch'];
+var LIB_LIST=['smithSquat','legPress','legCurl','bsSplit','chestPress','pulldown','row','shoulderPressM','calf','rdl','floorPress','pushup','dbRow','gluteBridge','shoulderPress','lateralRaise','bicepCurl','triceps','coreCable','hipHinge','deadbug','sideBridge','plfrog','pullupNeg','bandPD','march','catcow','kneepushup','hip9090','bandShoulder','extRot','wallAngel','foamExt','treadmillWarm','barWarm','latStretch','hamStretch','gluteStretch','hipFlexStretch','chestStretch','quadStretch','deltStretch','tricepStretch'];
 function libZone(id){var z=LIB[id].zone;return (!z||z==='core')?'main':z;}
 function renderLib(){
   var ph=phaseOf(new Date());
@@ -1602,7 +1646,11 @@ var POSES={
   /* 绳索卷腹：跪姿，卷脊柱而非弯髋（微幅） */
   corecable:{dur:4.4,kbend:1,abend:1,A:{hip:[142,150],lean:6,foot:[176,GY],footAng:90,hand:[130,58]},B:{hip:[142,150],lean:34,foot:[176,GY],footAng:90,hand:[132,92]}},
   /* 平板支撑：前臂撑地静态保持 */
-  plank:{dur:4.6,abend:-1,A:{hip:[150,172],lean:-78,foot:[204,GY],footAng:90,elbow:[92,GY],hand:[68,GY]},B:{hip:[150,168],lean:-78,foot:[204,GY],footAng:90,elbow:[92,GY],hand:[68,GY]}}
+  plank:{dur:4.6,abend:-1,A:{hip:[150,172],lean:-78,foot:[204,GY],footAng:90,elbow:[92,GY],hand:[68,GY]},B:{hip:[150,168],lean:-78,foot:[204,GY],footAng:90,elbow:[92,GY],hand:[68,GY]}},
+  /* 俯卧撑：脚尖支点斜板，A 直臂支撑 → B 胸近地肘后弯 */
+  pushup:{dur:4.4,abend:-1,kbend:1,A:{hip:[150,164],lean:-70,foot:[200,GY],footAng:90,hand:[100,GY]},B:{hip:[150,180],lean:-80,foot:[200,GY],footAng:90,hand:[100,GY]}},
+  /* 保加利亚分腿蹲：前腿走 rig，后腿+凳子在 opsFor 补画 */
+  bssplit:{dur:5.0,kbend:1,abend:1,A:{hip:[140,118],lean:3,foot:[172,GY],footAng:90,hand:[142,122]},B:{hip:[140,158],lean:5,foot:[172,GY],footAng:90,hand:[148,162]}}
 };
 function atPose(id,u){
   var d=POSES[id],a=d.A,b=d.B||d.A;
@@ -1730,10 +1778,14 @@ function opsFor(id,p){
   if(id==='corecable'){C([142,30],4,'mach');L([142,30],[252,30],'rail');L([252,30],[252,196],'rail');
     L(p.hn,[142,30],'thin');T([196,60],'卷脊柱不是弯髋');}
   if(id==='plank'){L([16,GY],[70,GY],'mach');T([196,60],'肩-髋-踝一条直线');L([52,GY],[62,GY-8],'rail');}
+  if(id==='pushup'){L([16,GY],[264,GY],'ground');T([196,60],'肩-髋-踝一块板不塌腰');T([196,78],'肘约45°，胸口离地一拳');T([196,96],'做不了就垫高双手');}
+  if(id==='bssplit'){L([80,158],[122,158],'mach');L([86,158],[86,GY],'rail');L([116,158],[116,GY],'rail');T([66,150],'凳');
+    L(p.hip,[p.hip[0]-26,p.hip[1]+22],'bone2');L([p.hip[0]-26,p.hip[1]+22],[92,158],'bone2');
+    T([196,60],'后脚背搭凳，身体垂直下沉');T([196,78],'前膝对脚尖，重心前脚跟');T([196,96],'躯干挺直，哑铃垂在体侧');}
   L(p.hip,p.sh,'bone');L(p.hip,p.kn,'bone');L(p.kn,p.an,'bone');L(p.an,p.to,'bone');
   L(p.sh,p.el,'bone');L(p.el,p.hn,'bone');C(p.hd,11,'head');
   if(POSES[id].front&&p.el2){L(p.sh,p.el2,'bone2');L(p.el2,p.hn2,'bone2');C(p.hn2,6,'dumb');}
-  var dumb=['smithsquat','rdl','dbrow','floorpress','shoulderpress','lateralraise','glutebridge'];
+  var dumb=['smithsquat','rdl','dbrow','floorpress','shoulderpress','lateralraise','glutebridge','bssplit'];
   if(dumb.indexOf(id)>=0)C(p.hn,6.5,'dumb');
   if(id==='legpress'||id==='legcurl')C(p.an,3.2,'accD');
   C(p.el,2.5,'accD');
@@ -1932,7 +1984,7 @@ function printWeek(){
   var html='<div class="ph">抗阻训练周打卡表 · '+PH_FULL[ph]+'</div>'+
   '<div class="ps">递增组（50%/75%）→ 正式组 → 拉伸。呼吸：发力呼气、绝不憋气（舒张压 97）。血压 ≥160/100 当天只散步。</div><table>';
   ORDER.forEach(function(k){
-    var d=DAYS[k];
+    var d=dayFor(k,now);
     html+='<tr><th style="width:66px">'+d.dw+'<br>'+d.title.replace(/^.*· /,'')+'</th><td>';
     if(d.place==='rest'){
       html+='<div><b>'+d.title+'：</b>'+d.note+'</div>';
@@ -1997,6 +2049,7 @@ function renderParams(){
   lift('coreCable','绳索卷腹','⏳ 建议15')+
   lift('rdl','罗马尼亚硬拉 合计')+
   lift('gluteBridge','臀桥 负重')+
+  lift('bsSplit','保加利亚分腿蹲 单手','⏳ 建议4')+
   lift('floorPress','地板卧推 合计')+
   lift('dbRow','单臂划船 单臂')+
   lift('shoulderPress','肩推 合计')+
@@ -2023,7 +2076,7 @@ window.resetAll=function(){
 /* ================= 初始化 ================= */
 renderDiet();renderPlan();renderLib();
 show('s-today');
-document.getElementById('ftWeek').textContent='起始 '+DB.profile.weekStart+' · 晚间单练 · 周末健身房';
+document.getElementById('ftWeek').textContent='起始 '+DB.profile.weekStart+' · 前期 3 练 · 中期起 4 练（周末健身房）';
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(e){})});}
 </script>
 </body>

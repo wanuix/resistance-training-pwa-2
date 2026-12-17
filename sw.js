@@ -3,7 +3,7 @@
    - 导航请求（HTML）走 network-first —— 保证发版后能拿到新版本，离线才回落缓存
    - 静态资源走 cache-first —— 图标等不变文件快速响应
 */
-const CACHE = 'rt-pwa-v10';
+const CACHE = 'rt-pwa-v11';
 const SHELL = [
   './',
   './index.html',

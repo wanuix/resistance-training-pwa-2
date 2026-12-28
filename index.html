@@ -32,7 +32,8 @@ html[data-theme=light]{
 html,body{margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,sans-serif;
   background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65;
-  padding-bottom:calc(76px + env(safe-area-inset-bottom));transition:background .25s,color .25s}
+  padding-bottom:calc(76px + env(safe-area-inset-bottom));transition:background .25s,color .25s;
+  overflow-x:hidden}
 #wrap{max-width:560px;margin:0 auto;padding:0 14px}
 header{padding:calc(14px + env(safe-area-inset-top)) 2px 10px}
 .hd-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -46,8 +47,8 @@ h2.sec{font-size:15px;font-weight:700;margin:18px 2px 2px;display:flex;align-ite
 h2.sec svg{width:16px;height:16px;color:var(--acc)}
 .muted{color:var(--sub);font-size:12.5px}
 .tiny{color:var(--faint);font-size:11.5px}
-.hero{display:flex;align-items:center;gap:16px}
-.hero .num{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.hero{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:10px 0}
+.hero .num{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
 .chiprow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{background:var(--chip);border:1px solid var(--line);color:var(--sub);font-size:11.5px;padding:3px 9px;border-radius:8px}
 .chip b{color:var(--ink);font-weight:600}
@@ -73,27 +74,18 @@ ul.tight li,ol.tight li{margin:4px 0}
 .btag.home{background:rgba(56,189,248,.13);color:var(--info)}
 html[data-theme=light] .btag.home{background:#e0f2fe}
 .bbody{padding:6px 12px 12px}
-/* ══ 分段层级：一级标题（热身/正式/拉伸）+ 二级动作 ══ */
-.seg-hd{display:flex;align-items:center;gap:10px;padding:14px 2px 8px;cursor:pointer;user-select:none}
-.seg-hd:first-child{padding-top:4px}
-.seg-no{flex:none;width:26px;height:26px;border-radius:8px;background:var(--chip);color:var(--sub);
-  display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;
-  font-variant-numeric:tabular-nums;letter-spacing:.4px}
-.seg-hd.on .seg-no{background:var(--acc);color:var(--acc-ink)}
-.seg-tx{flex:1;min-width:0}
-.seg-t{font-size:15.5px;font-weight:800;letter-spacing:.2px;display:flex;align-items:center;gap:7px}
-.seg-s{font-size:11.5px;color:var(--sub);margin-top:1px}
-.seg-p{flex:none;font-size:12px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums;
-  background:var(--chip);border-radius:999px;padding:3px 10px}
-.seg-p.full{background:var(--acc-soft);color:var(--acc)}
-.seg-chev{flex:none;color:var(--faint);font-size:12px;transition:transform .22s}
+/* ══ 段头=极简一行：标签·进度 ——细线—— ▾（无徽章/无副标题/无药丸，内容优先） ══ */
+.seg-hd{display:flex;align-items:center;gap:8px;padding:5px 0 4px;cursor:pointer;user-select:none}
+.seg-hd:first-child{padding-top:0}
+.seg-t{flex:none;font-size:12px;font-weight:800;color:var(--sub);letter-spacing:.3px}
+.seg-hd.on .seg-t{color:var(--acc)}
+.seg-hd:after{content:'';flex:1;height:1px;background:var(--line);min-width:12px}
+.seg-chev{flex:none;color:var(--faint);font-size:11px;transition:transform .22s}
 .seg.open .seg-chev{transform:rotate(180deg)}
 .seg-bd{padding:2px 0 4px}
 .seg:not(.open)>.seg-bd{display:none}
-.seg{border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}
+.seg{border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:4px}
 .seg:last-child{border-bottom:none;margin-bottom:0}
-.seg-prog{height:3px;background:var(--chip);border-radius:3px;overflow:hidden;margin:0 2px 10px}
-.seg-prog i{display:block;height:100%;background:var(--acc);border-radius:3px;transition:width .35s}
 /* ══ 一周骨架：7 格视觉条 ══ */
 .wkb{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0 4px}
 .wkb .c{border:1px solid var(--line);border-radius:10px;padding:8px 2px 7px;text-align:center;background:var(--card2)}
@@ -133,11 +125,7 @@ html[data-theme=light] .btag.home{background:#e0f2fe}
 .pday-sec .no{width:22px;height:22px;border-radius:7px;background:var(--chip);color:var(--sub);
   font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
 .pday-sec .ct{margin-left:auto;font-size:11px;font-weight:600;color:var(--sub)}
-.ex{border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin:9px 0;background:var(--card2)}
-.ex-head{display:flex;gap:10px;align-items:flex-start}
-.ex-ico{width:38px;height:38px;border-radius:11px;background:var(--acc-soft);color:var(--acc);
-  display:flex;align-items:center;justify-content:center;flex:none}
-.ex-ico svg{width:21px;height:21px}
+.ex{border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin:7px 0;background:var(--card2)}
 .ex-title{font-size:14.5px;font-weight:700}
 .ex-en{font-size:10.5px;color:var(--faint);font-weight:400;margin-left:5px}
 .ex-meta{color:var(--sub);font-size:11.5px;margin-top:2px}
@@ -164,6 +152,24 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:"▾";color:var(--faint)}
 details[open] summary:after{content:"▴"}
 details ol{margin:8px 0 4px;padding-left:19px;font-size:13px}
+details.v6x{border-top:none;padding-top:0;margin-top:6px;background:var(--chip);border-radius:10px;padding:7px 9px}
+details.v6x summary{font-size:12px;color:var(--sub)}
+details.v6x[open] summary{margin-bottom:3px}
+/* ══ 卡片结构：标题行常驻 + 「⚠ 注意」折叠条（点开看详情）+ 逐组表/打卡常驻 ══ */
+details.exd{border-top:none;padding-top:0;margin-top:0}
+.ex-hrow{display:flex;align-items:center;gap:8px;padding:0 0 5px}
+summary.ex-k{color:var(--sub);font-size:12px;font-weight:600;line-height:1.5;
+  padding:6px 0 7px;border-top:1px dashed var(--line);cursor:pointer;user-select:none;
+  display:flex;align-items:flex-start;gap:6px}
+summary.ex-k .k-t{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+summary.ex-k .k-ai{color:var(--warn);font-weight:700}
+summary.ex-k:after{flex:none;line-height:1.5}
+details.exd[open]>summary.ex-k{border-bottom:1px dashed var(--line);margin-bottom:7px}
+.ex-tt{flex:1;min-width:0;font-size:14px;font-weight:700}
+.ex-tt .ex-en{font-size:10.5px;color:var(--faint);font-weight:400;margin-left:5px}
+.ex-badge{flex:none;font-size:11px;font-weight:700;color:var(--sub);background:var(--chip);
+  border-radius:999px;padding:3px 9px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ex-info{padding-top:2px}
 .howto-note{font-size:12.5px;color:var(--sub)}
 .line-br{font-size:12.5px;color:var(--info);margin-top:6px}
 .line-ca{font-size:12.5px;color:var(--warn);margin-top:4px}
@@ -178,9 +184,10 @@ details ol{margin:8px 0 4px;padding-left:19px;font-size:13px}
 .btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
 .btn.sm{padding:9px;font-size:13px;width:auto}
 .okmsg{text-align:center;color:var(--acc);font-size:13px;font-weight:600;min-height:20px;margin-top:8px}
-.setst{margin:10px 0 4px;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:12.2px}
-.str{display:grid;grid-template-columns:50px 1fr 60px 66px 50px;align-items:center}
-.str>div{padding:6px 8px;border-bottom:1px solid var(--line)}
+.setst{margin:8px 0 2px;border:1px solid var(--line);border-radius:12px;overflow-x:auto;
+  -webkit-overflow-scrolling:touch;font-size:11.6px}
+.str{display:grid;grid-template-columns:40px minmax(0,1fr) 46px 54px 42px;align-items:center}
+.str>div{padding:5px 5px;border-bottom:1px solid var(--line);min-width:0}
 .str:last-child>div{border-bottom:none}
 .str.hd{background:var(--card2);font-size:10.5px;color:var(--sub)}
 .str.ramp{background:rgba(56,189,248,.07)}
@@ -205,11 +212,12 @@ details ol{margin:8px 0 4px;padding-left:19px;font-size:13px}
 .cal .d.td{outline:2px solid var(--acc)}
 html[data-theme=light] .cal .d.l1{background:#a7f3d0}
 html[data-theme=light] .cal .d.l2{background:#6ee7b7}
-.seg{display:flex;gap:6px;background:var(--card2);border:1px solid var(--line);
+/* 动作库筛选条（旧名 .seg 与今日页段落容器重名，会把段落挤成左右两列 —— 禁止改回） */
+.segctl{display:flex;gap:6px;background:var(--card2);border:1px solid var(--line);
   border-radius:12px;padding:4px;margin:12px 0}
-.seg button{flex:1;border:none;background:transparent;color:var(--sub);font-size:13px;font-weight:600;
+.segctl button{flex:1;border:none;background:transparent;color:var(--sub);font-size:13px;font-weight:600;
   padding:8px;border-radius:9px;cursor:pointer}
-.seg button.on{background:var(--acc);color:var(--acc-ink)}
+.segctl button.on{background:var(--acc);color:var(--acc-ink)}
 .daycard{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--card);overflow:hidden}
 .dayh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 13px;cursor:pointer;user-select:none}
 .dayh .dc{flex:1;min-width:0}
@@ -284,7 +292,7 @@ section.on{display:block;animation:fade .22s}
 <section id="s-today" class="on">
   <div id="preBanner"></div>
   <div class="card hero">
-    <svg id="ring" width="86" height="86" viewBox="0 0 86 86"></svg>
+    <svg id="ring" width="64" height="64" viewBox="0 0 86 86"></svg>
     <div style="flex:1">
       <div class="num" id="ringTxt">0 / 0 项</div>
       <div class="muted" id="ringSub">—</div>
@@ -363,7 +371,7 @@ section.on{display:block;animation:fade .22s}
 
 <section id="s-lib">
   <div class="infobox" style="margin-top:4px">全部 <b id="libCount">41</b> 个动作：正式训练主项 + 热身激活 + 拉伸放松。展开任一动作可看<b>骨骼动画、分步做法、呼吸、防伤要点与逐组明细</b>。</div>
-  <div class="seg" id="libFilterWrap">
+  <div class="segctl" id="libFilterWrap">
     <button class="on" data-lf="all" onclick="libFilter('all')">全部</button>
     <button data-lf="main" onclick="libFilter('main')">正式训练</button>
     <button data-lf="warm" onclick="libFilter('warm')">热身</button>
@@ -464,7 +472,7 @@ var DEF={
   profile:{age:34,height:173,weight:73,bf:25,waist:null,
     bpSys:null,bpDia:97,
     ua:444.9,tc:3.94,tg:3.58,ldl:1.97,hdl:1.15,bloodDate:'2026-10-22',
-    smithBar:15,plateStep:5,dumbStep:2,weekStart:'2026-12-21'},
+    smithBar:15,plateStep:5,dumbStep:2,weekStart:'2026-12-26'},
   lifts:{
     smithSquat:35,legPress:40,legCurl:15,pulldown:25,row:25,
     chestPress:10,shoulderPressM:15,triceps:15,coreCable:15,
@@ -624,8 +632,8 @@ var LIB={
     s1:{sets:4,reps:[12,12,12,12],rest:150,rpe:['6','7','7','7']},
     s2:{sets:4,reps:[12,10,10,8],rest:150,rpe:['7','7','8','8']},
     s3:{sets:4,reps:[10,8,8,8],rest:150,rpe:['7','8','8','8']},
-    target:'股四头 · 臀 · 腘绳',
-    setup:'座调到「膝屈 90° 时腰仍贴紧靠背」——<b>腰一离开靠背就是座位太近</b>；双脚与肩同宽踩踏板中上部。',
+    target:'股四头（主）· 臀（协同）',
+    setup:'座调到「膝屈 90° 时腰仍贴紧靠背」——<b>腰一离开靠背就是座位太近</b>；双脚与肩同宽、全脚掌踩踏板中下 1/3（膝主导，主打卡股四头）。',
     cue:'<b>回落到膝盖弯成约 90° 就止住</b>（再深臀部就会离开靠背），臀不离背；蹬起时膝盖留一点弯曲、不锁死；全程膝盖方向跟脚尖一致。',
     breathing:'蹬起呼气、回落吸气（3 秒），不靠惯性弹',
     caution:['<b>回落过深臀离背→腰椎受压</b>，这是腿举最常见的腰痛来源','膝锁死+大重量=超伸风险','不要用手推膝盖帮忙'],errors:['座位太近','只蹬半程','脚位过高/过低']},
@@ -664,14 +672,15 @@ var LIB={
     cue:'拉向<b>肚脐</b>不是胸口；最紧时<b>肩胛向中间夹 1 秒</b>；躯干摆动 ≤10°。',
     breathing:'拉回呼气、送出吸气（3 秒）',
     caution:['大幅摇摆借力=练腰了','耸肩拉会喧宾夺主给斜方上部','回放时弓背'],errors:['腰后仰带重量','肘外张','回放弓背']},
-  calf:{name:'站姿提踵',en:'Calf Raise',icon:'calf',anim:'calf',unit:'db',base:'calf',ramp:0,
+  calf:{name:'哑铃站姿提踵',en:'DB Calf Raise',icon:'calf',anim:'calf',unit:'db',base:'calf',ramp:0,
     s1:{sets:2,reps:[15,15],rest:60,rpe:['6','6']},
     s2:{sets:3,reps:[15,15,15],rest:60,rpe:['7','7','7']},
     s3:{sets:3,reps:[15,15,20],rest:60,rpe:['7','8','8']},
     target:'小腿三头肌',
-    cue:'踮到<b>最高点停 2 秒</b>；下放到脚跟低于平面有拉伸感；3 秒下 2 秒上。',
+    setup:'前脚掌踩在杠铃片/台阶边缘、<b>脚跟悬空</b>；双手各持哑铃垂在体侧（乐刻普通门店无专用提踵机，此为默认做法）。',
+    cue:'踮到<b>最高点停 2 秒</b>；下放到<b>脚跟低于平面</b>、小腿有拉伸感；3 秒下 2 秒上，全程膝盖不弯。',
     breathing:'踮起呼气、下放吸气',
-    caution:['弹震式快做只练跟腱弹性不练肌肉','幅度不足等于白练'],errors:['幅度不足','过快','屈膝借力']},
+    caution:['弹震式快做只练跟腱弹性不练肌肉','幅度不足等于白练','有史密斯机可改杠压斜方+垫片垫前脚掌的史密斯版'],errors:['幅度不足','过快','屈膝借力']},
   chestPress:{name:'坐姿推胸机',en:'Seated Chest Press',icon:'push',anim:'chestpress',unit:'perSide',base:'chestPress',ramp:1,
     s1:{sets:3,reps:[12,12,12],rest:120,rpe:['6','7','7']},
     s2:{sets:4,reps:[12,10,10,8],rest:120,rpe:['7','7','8','8']},
@@ -773,8 +782,8 @@ var LIB={
     s1:{sets:1,reps:['见当日计划'],rest:60,rpe:['4']},s2:null,s3:null,
     target:'第一个正式动作前必做',
     steps:["找到今天<b>第一个正式动作</b>的工作重量（参数页）","用空杆（或该重量的 50%）标准做 8 次","加到 75% 做 5 次，间歇 60 秒","然后开始第一正式组——这是防第一组拉伤的关键"],
-    cue:'用<b>空杆（或工作重量的 50%）做 8 次、75% 做 5 次</b>，认真走完整动作轨迹。这是防止第一组就拉伤的关键，<b>最容易漏</b>。',
-    breathing:'发力呼气、还原吸气',caution:['递增组不是正式组——别在这里逞强加重量'],errors:['直接上工作重量','递增组做到力竭']},
+    cue:'用<b>空杆（或工作重量的 50%）做 8 次、75% 做 5 次</b>，认真走完整动作轨迹。这是防止第一组就拉伤的关键，<b>最容易漏</b>。<b>脚位/握距/姿势必须与正式组完全一致</b>——热身练错姿势＝把错误动作模式带进正式组。',
+    breathing:'发力呼气、还原吸气',caution:['递增组不是正式组——别在这里逞强加重量','热身姿势 ≠ 正式姿势 = 白热身，错误模式会被固定'],errors:['直接上工作重量','递增组做到力竭','热身与正式动作姿势不一致']},
   /* —— 拉伸与放松（zone:stretch）—— */
   latStretch:{name:'背阔肌拉伸',en:'Lat Stretch',icon:'stretch',anim:'latstretch',zone:'stretch',unit:'time',base:null,ramp:0,
     s1:{sets:1,reps:['30s×2'],rest:15,rpe:['2']},s2:null,s3:null,
@@ -838,6 +847,117 @@ var LIB={
     cue:'前臂撑地，肘在肩正下方；收腹、夹臀，<b>肩-髋-踝成一条直线</b>；正常呼吸不憋气。腰一塌或臀一翘立刻结束。',
     breathing:'全程自然呼吸，绝不憋气',caution:['30 秒标准 &gt; 2 分钟塌腰'],errors:['塌腰','撅臀','憋气']}
 };
+
+/* ================= v6 器械精细化扩展（8 段式动作卡 · 2026-12-28 方案 v2） =================
+   motto=口诀；t=[主,协同,稳定]；setup=分步调机器（健身房动作）；
+   ok/bad=自检信号；vr=变式表。未覆盖的动作自动回退旧卡，互不影响。
+   器械核对基准：乐刻通用门店（蹬腿机/史密斯架/坐式曲腿训练器/龙门架/坐姿划船；无专用提踵机）。 */
+var V6={
+  legPress:{motto:'腰贴座 → 脚踩板中下 → 蹬到快直不锁死 → 回落 90° 臀不离座',
+    t:['股四头','臀大肌','核心贴座'],
+    setup:['座调到「膝屈 90° 时腰骶仍贴紧靠背」——腰一离靠背就是座太近','首次只装空滑板蹬 5 次感受滑板自重（机身有标注），再上配重','手握两侧把手、头枕贴实'],
+    ok:'大腿前侧灼烧感；臀全程贴座；腰贴靠背',
+    bad:'腰拱起离背（座太近/回落太深）、膝内扣、脚跟翘起',
+    vr:['标准中距·踏板中下 1/3 ✅（前期唯一用——股四头主导）','窄距·板中下 → 偏股外侧肌，进阶期偶尔（膝压↑慎用）','宽距 1.5 肩宽·略外八 → 偏内收肌+臀','高足位·板上部 → 偏臀+腘绳（想单独强化臀时）']},
+  smithSquat:{motto:'杆压斜方不压颈 → 脚比杆前一脚掌 → 屈髋向后坐 → 蹲到大腿平',
+    t:['股四头·臀大肌','腘绳','核心抗屈伸'],
+    setup:['杆托调到站立略踮脚就能取放','安全销调到「最低点下方 5cm」——顶不起来直接放杠走人','空杆 15kg 先做 8 次轨迹热身'],
+    ok:'臀和大腿前侧都紧、脚跟不离地',
+    bad:'膝内扣（想「把地面向外掰开」）、脚跟离地（垫 2cm 杠铃片）、先抬臀再起身',
+    vr:['标准：脚比杆前约一脚掌 ✅（前期唯一用）','脚更靠前 → 臀腘绳占比升（进阶期）','脚几乎在杆正下 → 股四头占比升（进阶期）']},
+  legCurl:{motto:'膝窝卡座缘 → 膝轴对准转轴 → 卷到顶停 1 秒 → 放回 3 秒',
+    t:['腘绳肌','腓肠肌（屈膝段）'],
+    setup:['座高调到膝窝正好卡在座垫边缘、膝轴对准转轴红点','踝垫压在脚跟上方小腿下段（不在踝骨上）','大腿压杆压紧'],
+    ok:'大腿后侧全程紧、臀不离座',
+    bad:'臀抬起借力（降重量）、腰后仰、回放落底哐当',
+    vr:['坐姿腿弯举 ✅（乐刻「坐式曲腿训练器」标配）','俯卧式机型：踝垫同位，收下巴不抬头、髋骨贴紧垫面']},
+  pulldown:{motto:'大腿卡紧 → 先沉肩 → 杆拉到锁骨~胸口上沿 → 肘尖朝地',
+    t:['背阔·大圆肌','二头','核心'],
+    setup:['大腿垫调到压紧大腿（起身时垫子能刮到大腿为准）','选长直杆、正握略宽于肩','配重轻档起步'],
+    ok:'腋窝下侧强烈收缩、躯干几乎不动',
+    bad:'后仰超 15° 甩腰、耸肩（斜方抢戏）、颈后拉（禁止）',
+    vr:['正握略宽肩 ✅（默认·背阔宽度）','窄距反握 → 背阔下部+二头（进阶期轮换）','中立握把 → 肩最友好（肩不适时替换）']},
+  row:{motto:'胸顶住 → 拉向肚脐 → 肩胛夹 1 秒 → 送出 3 秒',
+    t:['中背菱形·斜方中下','背阔·二头','竖脊肌'],
+    setup:['选 V 型窄把（中立握）——最贴「中背」目标','座高让把手与胸口中下部齐平、手臂前伸时躯干垂直','有胸垫则顶住胸口'],
+    ok:'两块肩胛中间酸胀、躯干像被钉住',
+    bad:'腰大幅后仰甩重量、耸肩、回放时弓背塌腰',
+    vr:['V 把中立握 ✅（默认·中背厚度）','长直杆宽正握 → 上背阔/大圆（进阶期轮换）']},
+  calf:{motto:'前脚掌踩实 → 踮到最高停 2 秒 → 脚跟落到低于平面 → 膝不弯',
+    t:['小腿三头肌（腓肠+比目鱼）'],
+    setup:['找一片杠铃片或台阶横放地上','双手各持哑铃垂体侧（或单手持铃另一手扶稳定物）','前脚掌踩实、脚跟悬空'],
+    ok:'小腿后侧中段灼烧、幅度满',
+    bad:'弹震式快踹、幅度只有一半、屈膝借力',
+    vr:['哑铃站姿双腿 ✅（乐刻无专用提踵机的默认做法）','史密斯提踵：杠压斜方、垫片垫前脚掌（有史密斯时可用）','徒手单腿扶架（无哑铃时）']},
+  coreCable:{motto:'绳挂最高位 → 跪稳 → 脊柱一节节卷下来，不是弯髋鞠躬',
+    t:['腹直肌','腹斜肌'],
+    setup:['滑轮调到最高位','装绳柄/三角柄','离绳索约一步跪地（跪垫上），双手举柄在头侧'],
+    ok:'腹直肌一节节收、臀部位置全程不变',
+    bad:'髋前屈变鞠躬（腹肌没参与）、手臂拉代替卷、憋气',
+    vr:['跪姿高位绳索卷腹 ✅（龙门架标配做法）','垫上徒手卷腹（门店无龙门架时）']},
+  floorPress:{motto:'肘角 45° 像箭插腋窝 → 大臂轻触地即推 → 前臂垂直地面',
+    t:['胸大肌','三头前束','肩袖·核心'],
+    ok:'胸外沿紧、肩胛全程压地',
+    bad:'大臂砸地卸力、肘外展 90°、哑铃偏头侧'},
+  dbRow:{motto:'拉到「裤兜口」→ 肩胛后收 → 再下放',
+    t:['背阔','中背菱形肌','核心抗旋'],
+    ok:'背阔和肩胛中间都酸、肩膀与地面平行',
+    bad:'身体扭转、拉向胸口、下放太快'},
+  shoulderPress:{motto:'肋骨不外翻 → 贴耳侧垂直轨迹 → 下到肘略低于肩',
+    t:['三角前中束','三头','核心抗过伸'],
+    ok:'肩前中束灼烧、腰背不挺',
+    bad:'挺腰借力、轨迹画弧、下放过深'},
+  deadbug:{motto:'腰下垫纸全程不被抽出 → 对侧手脚慢伸慢收',
+    t:['核心稳定（腹横肌）'],
+    ok:'纸不被抽出、慢速有对抗',
+    bad:'腰拱起离地、手脚甩'},
+  sideBridge:{motto:'肘在肩正下方 → 身体夹成直线 → 下方腰侧主动收紧',
+    t:['腹斜肌·腰方肌','臀中肌'],
+    ok:'下方腰侧酸胀、髋不塌不翘',
+    bad:'塌髋、耸肩、憋气'},
+  hipHinge:{motto:'臀向后顶碰墙 → 膝角几乎不变 → 背全程中立',
+    t:['动作模式（RDL 地基）'],
+    ok:'腘绳有拉伸感、臀能碰到墙',
+    bad:'屈膝变深蹲、弓背'},
+  rdl:{motto:'哑铃贴腿走 → 膝角锁微屈 → 下到膝下一掌就停',
+    t:['腘绳·臀','竖脊肌','核心'],
+    ok:'大腿后侧强烈拉伸、膝角不变',
+    bad:'弓背下放、膝大幅前移、哑铃离身'},
+  gluteBridge:{motto:'先骨盆后倾 → 再顶髋 → 顶到一线夹臀 2 秒',
+    t:['臀大肌','腘绳','核心'],
+    ok:'臀酸腰不酸、肩髋膝一线',
+    bad:'用腰顶、顶过高过伸、脚离臀太远'},
+  pullupNeg:{motto:'5 秒匀速下放 → 低于 3 秒该组作废',
+    t:['背阔·大圆肌','二头','握力'],
+    ok:'背阔持续紧张满 5 秒、全程可控',
+    bad:'失控速降、耸肩、中途松核心'},
+  lateralRaise:{motto:'肘引领 → 抬到与肩平即停 → 宁轻勿甩',
+    t:['三角中束'],
+    ok:'肩外沿灼烧、躯干不动',
+    bad:'耸肩借力、抬过肩、摆荡'},
+  pushup:{motto:'全身一块板 → 肘角 45° → 胸口离地一拳即推',
+    t:['胸·三头','前锯肌','肩袖·核心'],
+    ok:'肩髋踝一条线、胸口离地一拳即推起',
+    bad:'塌腰撅臀、肘外展 90°、半程幅度'},
+  bsSplit:{motto:'身体垂直下沉如坐电梯 → 重心压前脚跟 → 后腿只管平衡',
+    t:['股四头·臀','腘绳','平衡'],
+    ok:'前腿前后侧都紧、躯干垂直',
+    bad:'身体前倾弓身、前膝内扣、后腿蹬起'}
+};
+/* 8 段式扩展渲染：口诀+目标肌群在首层；调机器/自检/变式收进二级折叠「精细化指南」 */
+function v6Html(id){
+  var v=V6[id];if(!v)return '';
+  var h='';
+  if(v.motto)h+='<div class="line-br"><b>口诀：</b>'+v.motto+'</div>';
+  if(v.t)h+='<div class="line-br"><b>目标肌群</b>——主：<b>'+v.t[0]+'</b>'+(v.t[1]?'｜协同：'+v.t[1]:'')+(v.t[2]?'｜稳定：'+v.t[2]:'')+'</div>';
+  var extra='';
+  if(v.setup&&v.setup.length)extra+='<div class="line-br"><b>调机器（按顺序）：</b><ol class="tight">'+v.setup.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></div>';
+  if(v.ok)extra+='<div class="line-br">✅ 练对了：'+v.ok+'</div>';
+  if(v.bad)extra+='<div class="line-ca">❌ 练错了：'+v.bad+'</div>';
+  if(v.vr&&v.vr.length)extra+='<div class="line-br"><b>变式表：</b><ol class="tight">'+v.vr.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></div>';
+  if(extra)h+='<details class="v6x"><summary>⭐ 精细化指南 · 调机器 / 自检 / 变式</summary>'+extra+'</details>';
+  return h;
+}
 
 /* ================= 每日课表 ================= */
 var DAYS={
@@ -934,7 +1054,7 @@ function buildRows(id,ph,d){
   var base=getBase(id),rows=[];
   if(dd.ramp&&base!=null){
     /* 递增组同样要随减量周下调，否则减量周反而比正式组更重 */
-    rows.push({ramp:1,g:'递增①',w:fmtLoad(id,base*0.5*wm),rep:ph==='s1'?10:8,rest:'45s',rpe:'4',nt:'唤醒目标肌群'});
+    rows.push({ramp:1,g:'递增①',w:fmtLoad(id,base*0.5*wm),rep:ph==='s1'?10:8,rest:'45s',rpe:'4',nt:'唤醒目标肌群 · <b>脚位/握距/姿势与正式组完全一致</b>'});
     rows.push({ramp:1,g:'递增②',w:fmtLoad(id,base*0.75*wm),rep:ph==='s1'?6:5,rest:'60s',rpe:'5',nt:'逐步接近工作重量'});
   }
   for(var i=0;i<nW;i++){
@@ -1058,6 +1178,16 @@ function beep(){try{var ctx=new (window.AudioContext||window.webkitAudioContext)
 
 /* ================= 今日渲染 ================= */
 var FLOWWARM='<ul class="tight">{{items}}</ul>';
+/* 卡片两件套：常驻标题行（动作名+药丸） + 「⚠ 注意」折叠条（summary，点开看完整详情） */
+function exTitleRow(name,en,badge){
+  return '<div class="ex-hrow"><div class="ex-tt">'+name+(en?'<span class="ex-en">'+en+'</span>':'')+'</div>'
+    +(badge?'<span class="ex-badge">'+badge+'</span>':'')+'</div>';
+}
+function exFoldSummary(caution){
+  var inner=caution?'<span class="k-ai">⚠ 注意：</span>'+caution
+    :'点开看做法 · 动画 · 呼吸 · 防伤';
+  return '<summary class="ex-k"><span class="k-t">'+inner+'</span></summary>';
+}
 function exBlock(id,ph,now,saved){
   var ex=LIB[id],P2=ex[PHKEY[ph]],sets=setsN(id,ph,now),done=(saved.done[id]||[]),pills='';
   if(!P2)return '';
@@ -1067,53 +1197,55 @@ function exBlock(id,ph,now,saved){
   var perHand=(ex.unit==='db'&&base!=null)?('（每手 '+fmtLoad(id,base/2*wm).replace('kg','')+'kg ×2）'):'';
   var loadTxt=(base!=null)?('工作重量 '+fmtLoad(id,base*wm)+perHand):fmtLoad(id,null);
   var ls=lastDone(id);
-  var html='<div class="ex"><div class="ex-head"><div class="ex-ico">'+(ICONS[ex.icon]||ICONS.core)+'</div><div style="flex:1">'+
-    '<div class="ex-title">'+ex.name+'<span class="ex-en">'+ex.en+'</span></div>'+
-    '<div class="ex-meta">'+ex.target+(ex.s1Only?' · W9 起撤':'')+'</div></div></div>'+
-    '<div class="rx">'+
-    '<span class="rxtag p">'+loadTxt+'</span>'+
-    '<span class="rxtag l">'+sets+' 组 × '+(Array.isArray(P2.reps[0])?P2.reps[0]:P2.reps[0]+' 次')+' · 休 '+P2.rest+'s</span>'+
-    (isDeload(now)?'<span class="rxtag w">减量周 · '+sets+' 组 @70%</span>':'')+'</div>'+
-    (ls?'<div class="lastdone">上次 '+ls.date+'：完成 '+ls.done+'/'+ls.total+' 组</div>':'')+
-    table+
-    '<div class="sets">'+pills+'</div>'+
-    '<details><summary>怎么做 · 呼吸 · 防受伤</summary>'+
-    (ex.setup?'<div class="line-br">起始设置：'+ex.setup+'</div>':'')+
-    '<div class="line-br">贯穿要点：'+ex.cue+'</div>'+
-    '<div class="line-br">呼吸：'+ex.breathing+'</div>'+
-    (ex.caution||[]).map(function(c){return '<div class="line-ca">注意：'+c+'</div>'}).join('')+
-    (ex.errors?'<div class="line-ca">常见错误：'+ex.errors.join(' / ')+'</div>':'')+
-    '</details></div>';
+  var html='<div class="ex">'
+    /* 标题行常驻 + 「⚠ 注意」折叠条：详情全部收进，常驻只有 标题+折叠条+逐组表+打卡药丸 */
+    +exTitleRow(ex.name,ex.en,sets+' 组 · 休 '+P2.rest+'s')
+    +'<details class="exd">'+exFoldSummary((ex.caution||[])[0])
+    +'<div class="ex-info">'
+    +'<div class="ex-meta">'+ex.target+(ex.s1Only?' · W9 起撤':'')+'</div>'
+    +'<div class="rx">'
+    +'<span class="rxtag p">'+loadTxt+'</span>'
+    +'<span class="rxtag l">'+sets+' 组 × '+(Array.isArray(P2.reps[0])?P2.reps[0]:P2.reps[0]+' 次')+'</span>'
+    +(isDeload(now)?'<span class="rxtag w">减量周 · '+sets+' 组 @70%</span>':'')+'</div>'
+    +(ls?'<div class="lastdone">上次 '+ls.date+'：完成 '+ls.done+'/'+ls.total+' 组</div>':'')
+    +v6Html(id)
+    +(ex.setup?'<div class="line-br">起始设置：'+ex.setup+'</div>':'')
+    +'<div class="line-br">贯穿要点：'+ex.cue+'</div>'
+    +'<div class="line-br">呼吸：'+ex.breathing+'</div>'
+    +(ex.caution||[]).map(function(c){return '<div class="line-ca">注意：'+c+'</div>'}).join('')
+    +(ex.errors?'<div class="line-ca">常见错误：'+ex.errors.join(' / ')+'</div>':'')
+    +'</div></details>'
+    +table+
+    '<div class="sets">'+pills+'</div></div>';
   return html;
 }
 function flowCard(id,icon,name,en,meta,dur,howto,br,cau,saved){
   var done=(saved&&saved.flows&&saved.flows[id]);
-  return '<div class="ex"><div class="ex-head"><div class="ex-ico">'+(ICONS[icon]||ICONS.core)+'</div><div style="flex:1">'+
-    '<div class="ex-title">'+name+'<span class="ex-en">'+en+'</span></div>'+
-    '<div class="ex-meta">'+meta+'</div></div></div>'+
-    '<div class="rx"><span class="rxtag p">'+dur+'</span></div>'+
-    '<div class="sets"><div class="set flow '+(done?'done':'')+'" data-flow="'+id+'">完成</div></div>'+
-    '<details><summary>怎么做 · 呼吸 · 要点</summary><ol>'+
-    howto.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol>'+
-    '<div class="line-br">呼吸：'+br+'</div>'+
-    (cau||[]).map(function(c){return '<div class="line-ca">注意：'+c+'</div>'}).join('')+
-    '</details></div>';
+  return '<div class="ex">'
+    +exTitleRow(name,en,dur)
+    +'<details class="exd">'+exFoldSummary((cau||[])[0])
+    +'<div class="ex-info"><div class="ex-meta">'+meta+'</div><ol>'
+    +howto.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol>'
+    +'<div class="line-br">呼吸：'+br+'</div>'
+    +(cau||[]).map(function(c){return '<div class="line-ca">注意：'+c+'</div>'}).join('')
+    +'</div></details>'
+    +'<div class="sets"><div class="set flow '+(done?'done':'')+'" data-flow="'+id+'">完成</div></div></div>';
 }
 function eduCard(id,saved,doseTxt){
   var ex=LIB[id],done=(saved&&saved.flows&&saved.flows[id]);
   var pill='<div class="sets"><div class="set flow '+(done?'done':'')+'" data-flow="'+id+'">完成</div></div>';
   var anim=ex.anim?'<div class="ab" data-anim="'+ex.anim+'" style="padding:18px 6px 2px"><div class="lb">动作示意 · 实时骨骼动画</div><div class="fw" id="twa_'+id+'"></div>'+
     '<div class="hint"><span><i class="dk"></i>深色点＝注意的关节</span><span><i class="dk"></i>动画循环播放</span></div></div>':'';
-  return '<div class="ex"><div class="ex-head"><div class="ex-ico">'+(ICONS[ex.icon]||ICONS.core)+'</div><div style="flex:1">'+
-    '<div class="ex-title">'+ex.name+'<span class="ex-en">'+ex.en+'</span></div>'+
-    '<div class="ex-meta">'+ex.target+(doseTxt?' · '+doseTxt:'')+'</div></div></div>'+
-    '<details data-tanim="'+id+'"><summary>怎么做 · 动作示意 · 呼吸 · 防受伤</summary>'+
-    anim+
+  return '<div class="ex">'
+    +exTitleRow(ex.name,ex.en,doseTxt)
+    +'<details class="exd" data-tanim="'+id+'">'+exFoldSummary((ex.caution||[])[0])
+    +'<div class="ex-info"><div class="ex-meta">'+ex.target+'</div>'
+    +anim+
     '<ol class="tight">'+(ex.steps||[]).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol>'+
     '<div class="line-br"><b>呼吸：</b>'+ex.breathing+'</div>'+
     (ex.caution||[]).map(function(c){return '<div class="line-ca">注意：'+c+'</div>'}).join('')+
     (ex.errors?'<div class="line-ca">常见错误：'+ex.errors.join(' / ')+'</div>':'')+
-    '</details>'+
+    '</div></details>'+
     pill+'</div>';
 }
 function warmExCard(id,saved){
@@ -1134,18 +1266,14 @@ function stretchCard(d,saved){
 var SEGKEY='rt_segopen';
 function segOpenState(){try{return JSON.parse(localStorage.getItem(SEGKEY))||{};}catch(e){return {}}}
 function segSaveState(o){try{localStorage.setItem(SEGKEY,JSON.stringify(o));}catch(e){}}
-/* 渲染一个一级段落：序号 + 名称 + 段内进度 + 折叠 */
+/* 渲染一个一级段落：极简一行段头（标签·进度 嵌在细线上），点行折叠，内容直接跟在下面 */
 function segBlock(no,key,title,sub,total,done,inner,openDefault){
   var open=(typeof openDefault==='boolean')?openDefault:true;
-  var pct=total?Math.round(done/total*100):0;
-  return '<div class="seg'+(open?' open':'')+'" data-seg="'+key+'">'
+  return '<div class="seg'+(open?' open':'')+'" data-seg="'+key+'" data-title="'+title+'">'
     +'<div class="seg-hd'+(done>=total&&total>0?' on':'')+'" data-segtoggle="'+key+'">'
-    +'<div class="seg-no">'+no+'</div>'
-    +'<div class="seg-tx"><div class="seg-t">'+title+'</div><div class="seg-s">'+sub+'</div></div>'
-    +'<div class="seg-p'+(done>=total&&total>0?' full':'')+'">'+done+'/'+total+'</div>'
+    +'<div class="seg-t">'+title+(total?' · '+done+'/'+total+(done>=total?' ✓':''):'')+'</div>'
     +'<div class="seg-chev">▾</div></div>'
     +'<div class="seg-bd">'
-    +'<div class="seg-prog"><i style="width:'+pct+'%"></i></div>'
     +inner+'</div></div>';
 }
 function renderToday(){
@@ -1193,10 +1321,12 @@ function renderToday(){
     var s=cntDone(t.stretch||[]);
     var stInner=stretchCard(t,saved);
 
+    /* 智能默认：用户手动切换过的段落尊重其选择；否则已完成段自动折叠，主训练段默认展开 */
+    var segDef=function(key,dn,tot){return os[key]!==undefined?os[key]:!(key!=='main'&&tot>0&&dn>=tot);};
     var segsHtml=
-      segBlock('01','warm','热身','动态激活 · 6–10 分钟　微微出汗、目标肌群「醒」了',w.tot,w.dn,warmInner,os.warm!==false)
-      +segBlock('02','main','正式训练','逐组明细 · 每个动作的每组重量/次数/间歇',m.tot,m.dn,mainInner,os.main!==false)
-      +segBlock('03','stretch','拉伸','静态收尾 · 6–8 分钟　每个动作 30 秒 × 2 次',s.tot,s.dn,stInner,os.stretch!==false);
+      segBlock('01','warm','热身','动态激活 · 6–10 分钟　微微出汗、目标肌群「醒」了',w.tot,w.dn,warmInner,segDef('warm',w.dn,w.tot))
+      +segBlock('02','main','正式训练','逐组明细 · 每个动作的每组重量/次数/间歇',m.tot,m.dn,mainInner,segDef('main',m.dn,m.tot))
+      +segBlock('03','stretch','拉伸','静态收尾 · 6–8 分钟　每个动作 30 秒 × 2 次',s.tot,s.dn,stInner,segDef('stretch',s.dn,s.tot));
 
     body='<div class="block"><div class="bhead"><div><div class="bt">'+t.title+'</div>'+
       '<div class="bs">'+(t.place==='home'?'居家 · 哑铃/弹力带/引体吊杆':'健身房 · 固定器械')+' · '+t.dur+'</div></div>'+
@@ -1258,11 +1388,9 @@ function renderSegNumbers(ph,now,k){
     var wrap=document.querySelector('#blocks .seg[data-seg="'+pair[0]+'"]');
     if(!wrap)return;
     var r=calc(pair[1]);
-    var pill=wrap.querySelector('.seg-p');
-    if(pill){pill.textContent=r.dn+'/'+r.tot;
-      pill.classList.toggle('full',r.dn>=r.tot&&r.tot>0);}
-    var bar=wrap.querySelector('.seg-prog i');
-    if(bar)bar.style.width=(r.tot?Math.round(r.dn/r.tot*100):0)+'%';
+    /* 极简段头：打卡后实时刷新「标签 · dn/tot ✓」 */
+    var lab=wrap.querySelector('.seg-t');
+    if(lab)lab.textContent=(wrap.dataset.title||'')+' · '+r.dn+'/'+r.tot+(r.dn>=r.tot&&r.tot>0?' ✓':'');
     var hd=wrap.querySelector('.seg-hd');
     if(hd)hd.classList.toggle('on',r.dn>=r.tot&&r.tot>0);
   });
@@ -1461,19 +1589,19 @@ function renderPlanDay(dstr){
   var itemsHtml=t.items.map(function(id){
     var ex=LIB[id],base=getBase(id),pk3=PHKEY[ph];
     var wt=(base!=null)?fmtLoad(id,base*(isDeload(dt)?0.7:1)):fmtLoad(id,null);
-    return '<div class="ex"><div class="ex-head"><div class="ex-ico">'+(ICONS[ex.icon]||ICONS.core)+'</div><div style="flex:1">'
-      +'<div class="ex-title">'+ex.name+'<span class="ex-en">'+ex.en+'</span></div>'
-      +'<div class="ex-meta">'+ex.target+'</div></div></div>'
-      +'<div class="rx"><span class="rxtag p">'+wt+'</span>'
-      +'<span class="rxtag l">'+setsN(id,ph,dt)+' 组 · 休 '+(ex[pk3]?ex[pk3].rest:60)+'s</span></div>'
-      +renderSetTable(id,ph,dt)
-      +'<details><summary>怎么做 · 呼吸 · 防受伤</summary>'
+    return '<div class="ex">'
+      +exTitleRow(ex.name,ex.en,setsN(id,ph,dt)+' 组 · 休 '+(ex[pk3]?ex[pk3].rest:60)+'s')
+      +'<details class="exd">'+exFoldSummary((ex.caution||[])[0])
+      +'<div class="ex-info"><div class="ex-meta">'+ex.target+'</div>'
+      +'<div class="rx"><span class="rxtag p">'+wt+'</span></div>'
+      +v6Html(id)
       +(ex.setup?'<div class="line-br">起始设置：'+ex.setup+'</div>':'')
       +'<div class="line-br">贯穿要点：'+ex.cue+'</div>'
       +'<div class="line-br">呼吸：'+ex.breathing+'</div>'
       +(ex.caution||[]).map(function(c){return '<div class="line-ca">注意：'+c+'</div>'}).join('')
       +(ex.errors?'<div class="line-ca">常见错误：'+ex.errors.join(' / ')+'</div>':'')
-      +'</details></div>';
+      +'</div></details>'
+      +renderSetTable(id,ph,dt)+'</div>';
   }).join('');
   var totalSets=t.items.reduce(function(a,id){return a+setsN(id,ph,dt)},0);
   return '<div class="card" style="margin-top:10px">'+head
@@ -1507,11 +1635,13 @@ function renderLib(){
       var phTags=['s','m','l'].map(function(pp){
         var p2=ex[PHKEY[pp]];
         return '<span class="rxtag l">'+PH_TXT[pp]+' '+(p2?p2.sets+'×'+(Array.isArray(p2.reps[0])?p2.reps[0]:p2.reps[0]+'次'):(ex.s1Only&&pp==='s'?'仅短期':'—'))+'</span>';}).join('');
-      lib+='<div class="ex"><div class="ex-head"><div class="ex-ico">'+(ICONS[ex.icon]||ICONS.core)+'</div><div style="flex:1">'
-        +'<div class="ex-title">'+ex.name+'<span class="ex-en">'+ex.en+'</span></div>'
-        +'<div class="ex-meta">'+ex.target+(base!=null?' · 当前 '+fmtLoad(id,base):' · '+fmtLoad(id,null))+'</div></div></div>'
+      lib+='<div class="ex">'
+        +exTitleRow(ex.name,ex.en,(base!=null?fmtLoad(id,base):fmtLoad(id,null)))
+        +'<details class="exd" data-lib="'+id+'">'+exFoldSummary((ex.caution||[])[0])
+        +'<div class="ex-info">'
+        +'<div class="ex-meta">'+ex.target+(base!=null?' · 当前 '+fmtLoad(id,base):' · '+fmtLoad(id,null))+'</div>'
         +'<div class="rx">'+phTags+'</div>'
-        +'<details data-lib="'+id+'"><summary>动作示意 · 怎么做 · 逐组明细 · 防伤</summary>'
+        +v6Html(id)
         +'<div class="ab" id="abw_'+id+'"><div class="lb">动作示意 · 实时骨骼动画</div><div class="fw" id="fw_'+id+'"></div></div>'
         +'<div id="dt_'+id+'"></div>'
         +(ex.setup?'<div class="line-br">起始设置：'+ex.setup+'</div>':'')
@@ -1520,7 +1650,7 @@ function renderLib(){
         +'<div class="line-br">呼吸：'+ex.breathing+'</div>'
         +(ex.caution||[]).map(function(c){return '<div class="line-ca">注意：'+c+'</div>'}).join('')
         +(ex.errors?'<div class="line-ca">常见错误：'+ex.errors.join(' / ')+'</div>':'')
-        +'</details></div>';
+        +'</div></details></div>';
     });
   });
   lib+='<div class="warnbox">红灯 · 前 3 个月不碰：杠铃自由深蹲、杠铃卧推、杠铃硬拉、爆发/跳跃类、任何憋气顶的动作。不是怕你受伤，是<b>学习顺序</b>：固定轨迹容错高，先学会「感受哪块肌肉在发力」。</div>';
